@@ -170,7 +170,7 @@ def clients_block():
     # Drop a logo at assets/clients/<slug>.png (or .svg) and it replaces the text automatically.
     tiles = "".join(
         f'<div class="logo-tile"><img src="assets/clients/{slug(c)}.png" alt="{c}" loading="lazy" '
-        f'onerror="if(!this.dataset.t){{this.dataset.t=1;this.src=this.src.replace(\'.png\',\'.svg\')}}else this.remove()"><span>{c}</span></div>'
+        f'onerror="var e=[\'.svg\',\'.jpg\'],t=+this.dataset.t||0;if(t<e.length){{this.dataset.t=t+1;this.src=this.src.replace(/\\.(png|svg|jpg)$/,e[t])}}else this.remove()"><span>{c}</span></div>'
         for c in clients)
     return f"""<section class="clients">
   <h2 class="reveal">Trust built through collaboration</h2>

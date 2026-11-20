@@ -133,7 +133,7 @@ main{position:relative;z-index:2;background:#fff}
 .clients .sub{margin:16px 0 36px;font-weight:600;color:#4a5164;max-width:520px}
 .logo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
 .logo-tile{background:#fff;border:2px solid var(--ink);border-radius:16px;min-height:96px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-weight:800;letter-spacing:-.02em;font-size:17px;transition:.2s}
-a.logo-tile:hover,.logo-tile:hover{background:var(--ink);color:#fff}
+.logo-tile:hover{border-color:var(--blue);transform:translateY(-3px)}
 
 /* ---------- inner pages ---------- */
 .page-hero{position:relative;padding:170px clamp(20px,4vw,56px) 70px;background:var(--soft);overflow:hidden;
