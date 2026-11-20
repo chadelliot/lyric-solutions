@@ -169,7 +169,7 @@ def inline_cta(h="Looking for a Salesforce team that speaks your language?"):
 clients = ["Ethos Labs", "Eon Clinics", "Purdy Products", "W8LESS", "ACO", "University of Southern California",
            "Twenty & Oak", "Cogknition", "GES", "goodcounsel", "Mediamint"]
 # Industries are shown on hover. Left blank where not yet verified (Ethos Labs, W8LESS).
-INDUSTRY = {"Eon Clinics": "Dental implants", "Purdy Products": "Foodservice cleaning supplies", "ACO": "Commercial real estate",
+INDUSTRY = {"W8LESS": "Business strategy consulting", "Eon Clinics": "Dental implants", "Purdy Products": "Foodservice cleaning supplies", "ACO": "Commercial real estate",
             "University of Southern California": "Higher education", "Twenty & Oak": "Hardwood & vinyl flooring",
             "Cogknition": "Analytics & market research", "GES": "Trade show & exhibition management",
             "goodcounsel": "Legal services", "Mediamint": "Revenue operations"}
