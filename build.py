@@ -76,6 +76,21 @@ def art_notes(items, w=200, h=140, s=0.6):
                 f'viewBox="-25 0 110 140" overflow="visible">{inner}</svg>')
     return f'<svg viewBox="0 0 {w} {h}" aria-hidden="true">{ls}{out}</svg>'
 
+EDGE = {
+    1: [("eighth", "up", "L", 8, 110, -14), ("pair", "down", "R", 55, 150, 10), ("quarter", "up", "R", 4, 80, 18)],
+    2: [("sixteenth", "down", "R", 12, 120, 12), ("half", "up", "L", 62, 100, -10), ("pair", "up", "L", 6, 140, 8)],
+    3: [("whole", "up", "L", 18, 90, 0), ("eighth", "down", "R", 62, 130, -12), ("quarter", "up", "L", 66, 90, 14)],
+}
+
+def edge(i):
+    """Notes that straddle a card's side edges: part inside the card, part out on the page."""
+    html = ""
+    for kind, d, side, t, size, rot in EDGE[i]:
+        pos = "right:calc(100% - 22px)" if side == "L" else "left:calc(100% - 22px)"
+        html += (f'<div class="edge" style="top:{t}%;{pos};width:{size*110/140:.0f}px;height:{size}px;transform:rotate({rot}deg)">'
+                 f'{note_svg(kind, d, "currentColor", "currentColor", "width:100%;height:100%")}</div>')
+    return html
+
 def bgnotes(color, seed=1, n=3):
     """Static, monochrome notes used as quiet background texture inside the stack cards."""
     return scatter(color, seed, n, 80, 220, (-8, 92), (-10, 86), (.07, .14), "bgnotes")
@@ -245,7 +260,6 @@ ecg = f"""<svg class="ecg" viewBox="0 0 400 300" aria-hidden="true">
 home = f"""
 <div class="hero-wrap">
 <section class="hero">
-  <canvas id="wave" aria-hidden="true"></canvas>
   <span class="sticker">CRM Tuned for Performance</span>
   <h1>Lyric Solutions</h1>
   <p class="lede">Salesforce solutions that perform. Get out of spreadsheets and get in control of your business.</p>
@@ -259,19 +273,19 @@ home = f"""
 <section class="stack">
   {scatter(INK, 5, 22, 70, 170, (-3, 95), (1, 97), (.05, .09), "stack-notes")}
   <article class="sc dark first" data-dk>
-    <div class="bg"></div>{bgnotes("#fff", 11, 4)}
+    <div class="bg"></div>{bgnotes("#fff", 11, 4)}{edge(1)}
     <div class="txt"><span class="lbl">Salesforce Implementation</span><h2>Where strategy meets Salesforce: the art of implementation</h2><p>We roadmap and execute the Salesforce piece of your growth plan, shaped around how your business really operates.</p><a class="go" href="what-we-do.html#implementation">See implementation</a></div>
     <div class="panel">{anim}</div>
   </article>
   <div class="gap"></div>
   <article class="sc light">
-    {bgnotes(INK, 23, 4)}
+    {bgnotes(INK, 23, 4)}{edge(2)}
     <div class="txt"><span class="lbl">Industry focus</span><h2>Built for healthcare and life sciences</h2><p>Complex relationships, regulated data and long cycles: Salesforce tuned for the people who run them.</p><a class="go" href="who-we-help.html">Who we help</a></div>
     <div class="panel media">{ecg}{video("healthcare-life-sciences")}</div>
   </article>
   <div class="gap"></div>
   <article class="sc blue" data-dk>
-    {bgnotes("#fff", 37, 4)}
+    {bgnotes("#fff", 37, 4)}{edge(3)}
     <div class="txt"><span class="lbl">Managed services</span><h2>Keep Salesforce in tune after launch</h2><p>Ongoing administration, support and improvement as your business changes.</p><a class="go" href="what-we-do.html#managed">See managed services</a></div>
     <div class="panel media">{dash}{video("managed-services")}</div>
   </article>

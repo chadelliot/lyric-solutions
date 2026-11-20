@@ -18,43 +18,6 @@
   function sizeFoot() { if (foot && main) main.style.marginBottom = foot.offsetHeight + 'px'; }
   sizeFoot(); window.addEventListener('resize', sizeFoot); window.addEventListener('load', sizeFoot);
 
-  // ---------- line-field canvas ----------
-  var cv = $('#wave');
-  if (cv) {
-    var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var mx = -999, my = -999, tmx = -999, visible = true, t0 = performance.now();
-    var gap = 44;
-    function resize() {
-      var r = cv.getBoundingClientRect(); W = r.width; H = r.height;
-      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(0);
-    }
-    function draw(t) {
-      ctx.clearRect(0, 0, W, H);
-      ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(11,15,26,.16)';
-      var n = Math.ceil(W / gap) + 2;
-      for (var i = 0; i < n; i++) {
-        var x0 = i * gap - gap / 2;
-        ctx.beginPath();
-        for (var y = 0; y <= H; y += 14) {
-          var dx = Math.sin(y * 0.006 + i * 0.5 + t * 0.0006) * 5;
-          var dy = y - my, dxm = x0 - mx, d2 = dxm * dxm + dy * dy;
-          var pull = Math.exp(-d2 / 26000) * 34;
-          dx += (mx - x0) / (Math.abs(mx - x0) + 1) * -pull;
-          if (y === 0) ctx.moveTo(x0 + dx, y); else ctx.lineTo(x0 + dx, y);
-        }
-        ctx.stroke();
-      }
-    }
-    var hero = cv.parentElement;
-    hero.addEventListener('mousemove', function (e) {
-      var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
-    });
-    hero.addEventListener('mouseleave', function () { mx = -999; my = -999; });
-    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(hero);
-    window.addEventListener('resize', resize); resize();
-    if (!reduce) (function loop(now) { if (visible) draw(now - t0); requestAnimationFrame(loop); })(0);
-  }
-
   // ---------- stack: first card grows from full-bleed to card ----------
   // The backdrop (not a scaled copy of the content) expands, so nothing is rasterised at huge size and nothing flickers.
   var stack = $('.stack'), first = stack && $('.sc.first', stack), bg = first && $('.bg', first);
