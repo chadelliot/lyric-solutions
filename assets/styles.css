@@ -218,7 +218,7 @@ main{position:relative;z-index:2;background:#fff}
 .piano.hide{opacity:0;pointer-events:none}
 .logo-tile{position:relative;gap:8px;flex-direction:column}
 .logo-tile img{max-height:46px;max-width:78%;object-fit:contain}
-.logo-tile img + span{display:none}
+.logo-tile img + .fb{display:none}
 .roadmap,.dash{color:#fff}
 .roadmap text{font:800 10px var(--font);letter-spacing:.14em;fill:#fff}
 .roadmap .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 8s linear infinite}
@@ -236,3 +236,19 @@ main{position:relative;z-index:2;background:#fff}
 .dash .ring{stroke-dasharray:1;stroke-dashoffset:.75;animation:rg 4.5s ease-in-out infinite alternate}
 @keyframes rg{0%{stroke-dashoffset:.95}100%{stroke-dashoffset:.3}}
 @media(prefers-reduced-motion:reduce){.roadmap .draw{animation:none;stroke-dashoffset:0}.nd{animation:none;opacity:1}.dash .bar,.dash .spark,.dash .ring{animation:none;stroke-dashoffset:0}}
+
+/* client hover: name in white, industry in light gray */
+.logo-tile{overflow:hidden}
+.logo-tile .hv{position:absolute;inset:0;background:var(--ink);color:#fff;border-radius:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;opacity:0;transition:opacity .25s;gap:4px}
+.logo-tile .hv b{font-weight:800;font-size:17px;letter-spacing:-.02em;line-height:1.1}
+.logo-tile .hv i{font-style:normal;font-weight:500;font-size:12px;color:#c5c9d4;line-height:1.25}
+.logo-tile:hover .hv,.logo-tile:focus-within .hv{opacity:1}
+.logo-tile:hover{transform:none}
+/* page-background notes behind the stack */
+.stack-notes{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.ecg{color:var(--ink)}
+.ecg .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw5 5s linear infinite}
+@keyframes draw5{0%{stroke-dashoffset:1;opacity:1}70%{stroke-dashoffset:0}90%{stroke-dashoffset:0;opacity:1}97%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:1;opacity:0}}
+.ecg .pop{animation:popn 5s ease-out infinite;opacity:0}
+@keyframes popn{0%,62%{opacity:0}72%,90%{opacity:1}97%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.ecg .draw{animation:none;stroke-dashoffset:0}.ecg .pop{animation:none;opacity:1}}

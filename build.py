@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds the static Lyric Solutions site. Run: python3 build.py  then  python3 -m http.server 8123"""
-import os, re
+import os, re, random
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CAL = "https://calendly.com/lyricsolutions/introductions_and_salesforce_plans"
@@ -76,17 +76,23 @@ def art_notes(items, w=200, h=140, s=0.6):
                 f'viewBox="-25 0 110 140" overflow="visible">{inner}</svg>')
     return f'<svg viewBox="0 0 {w} {h}" aria-hidden="true">{ls}{out}</svg>'
 
-def bgnotes(color):
+def bgnotes(color, seed=1, n=3):
     """Static, monochrome notes used as quiet background texture inside the stack cards."""
-    items = [("eighth", "up", 3, 8, 120, -12, .07), ("pair", "down", 27, 64, 150, 8, .06),
-             ("quarter", "up", 56, 4, 90, 14, .06), ("sixteenth", "down", 82, 62, 170, -8, .09),
-             ("half", "up", -1, 62, 110, 10, .05), ("pair", "up", 70, -9, 240, 10, .13),
-             ("eighth", "up", 40, 66, 220, -6, .10), ("whole", "up", 90, 30, 70, 0, .07)]
+    return scatter(color, seed, n, 80, 220, (-8, 92), (-10, 86), (.07, .14), "bgnotes")
+
+def scatter(color, seed, n, smin, smax, xr, yr, opr, cls):
+    """Randomly (but repeatably) scatter monochrome notes."""
+    rnd = random.Random(seed)
+    kinds = ["whole", "half", "quarter", "eighth", "sixteenth", "pair"]
     html = ""
-    for kind, d, l, t, size, rot, op in items:
-        html += (f'<div style="position:absolute;left:{l}%;top:{t}%;width:{size*110/140:.0f}px;height:{size}px;'
-                 f'transform:rotate({rot}deg);opacity:{op}">{note_svg(kind, d, "currentColor", "currentColor", "width:100%;height:100%")}</div>')
-    return f'<div class="bgnotes" style="color:{color}" aria-hidden="true">{html}</div>'
+    for _ in range(n):
+        kind, d = rnd.choice(kinds), rnd.choice(["up", "down"])
+        size = rnd.randint(smin, smax)
+        l, t = rnd.uniform(*xr), rnd.uniform(*yr)
+        rot, op = rnd.uniform(-28, 28), rnd.uniform(*opr)
+        html += (f'<div style="position:absolute;left:{l:.1f}%;top:{t:.1f}%;width:{size*110/140:.0f}px;height:{size}px;'
+                 f'transform:rotate({rot:.0f}deg);opacity:{op:.3f}">{note_svg(kind, d, "currentColor", "currentColor", "width:100%;height:100%")}</div>')
+    return f'<div class="{cls}" style="color:{color}" aria-hidden="true">{html}</div>'
 
 def shape(kind, c1=INK, c2=BLUE):                # simple shapes kept for the Approach stepper
     s = {
@@ -162,6 +168,11 @@ def inline_cta(h="Looking for a Salesforce team that speaks your language?"):
 
 clients = ["Ethos Labs", "Eon Clinics", "Purdy Products", "W8LESS", "ACO", "University of Southern California",
            "Twenty & Oak", "Cogknition", "GES", "goodcounsel", "Mediamint"]
+# Industries are shown on hover. Left blank where not yet verified (Ethos Labs, W8LESS).
+INDUSTRY = {"Eon Clinics": "Dental implants", "Purdy Products": "Foodservice cleaning supplies", "ACO": "Commercial real estate",
+            "University of Southern California": "Higher education", "Twenty & Oak": "Hardwood & vinyl flooring",
+            "Cogknition": "Analytics & market research", "GES": "Trade show & exhibition management",
+            "goodcounsel": "Legal services", "Mediamint": "Revenue operations"}
 
 def slug(n):
     return re.sub(r"[^a-z0-9]+", "-", n.lower()).strip("-")
@@ -170,7 +181,8 @@ def clients_block():
     # Drop a logo at assets/clients/<slug>.png (or .svg) and it replaces the text automatically.
     tiles = "".join(
         f'<div class="logo-tile"><img src="assets/clients/{slug(c)}.png" alt="{c}" loading="lazy" '
-        f'onerror="var e=[\'.svg\',\'.jpg\'],t=+this.dataset.t||0;if(t<e.length){{this.dataset.t=t+1;this.src=this.src.replace(/\\.(png|svg|jpg)$/,e[t])}}else this.remove()"><span>{c}</span></div>'
+        f'onerror="var e=[\'.svg\',\'.jpg\'],t=+this.dataset.t||0;if(t<e.length){{this.dataset.t=t+1;this.src=this.src.replace(/\\.(png|svg|jpg)$/,e[t])}}else this.remove()"><span class="fb">{c}</span>'
+        f'<span class="hv"><b>{c}</b>{"<i>" + INDUSTRY[c] + "</i>" if c in INDUSTRY else ""}</span></div>'
         for c in clients)
     return f"""<section class="clients">
   <h2 class="reveal">Trust built through collaboration</h2>
@@ -219,6 +231,17 @@ dash = f"""<svg class="dash" viewBox="0 0 400 300" aria-hidden="true">
   <circle class="ring" cx="82" cy="205" r="30" fill="none" stroke="#6e9be0" stroke-width="10" stroke-linecap="round" pathLength="1" transform="rotate(-90 82 205)"/>
 </svg>"""
 
+# Heartbeat that resolves into a note: healthcare rhythm meets music
+_ecg_path = "M0 150L80 150L100 150L116 118L132 176L150 56L170 214L188 150L250 150L268 134L286 150L330 150"
+_pop = note_inner("pair", "up", "currentColor", BLUE)
+ecg = f"""<svg class="ecg" viewBox="0 0 400 300" aria-hidden="true">
+  <g stroke="currentColor" stroke-width="1" opacity=".2">{"".join(f'<line x1="0" x2="400" y1="{60+i*45}" y2="{60+i*45}"/>' for i in range(5))}</g>
+  <path d="{_ecg_path}" fill="none" stroke="currentColor" stroke-width="2" opacity=".22"/>
+  <path id="ep" class="draw" pathLength="1" d="{_ecg_path}" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle r="6" fill="#0d3f88"><animateMotion dur="5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.7;1"><mpath href="#ep"/></animateMotion></circle>
+  <svg class="pop" x="316" y="55" width="77" height="98" viewBox="-25 0 110 140" overflow="visible">{_pop}</svg>
+</svg>"""
+
 home = f"""
 <div class="hero-wrap">
 <section class="hero">
@@ -234,20 +257,21 @@ home = f"""
 </div>
 
 <section class="stack">
+  {scatter(INK, 5, 22, 70, 170, (-3, 95), (1, 97), (.05, .09), "stack-notes")}
   <article class="sc dark first" data-dk>
-    <div class="bg"></div>{bgnotes("#fff")}
+    <div class="bg"></div>{bgnotes("#fff", 11, 4)}
     <div class="txt"><span class="lbl">Salesforce Implementation</span><h2>Where strategy meets Salesforce: the art of implementation</h2><p>We roadmap and execute the Salesforce piece of your growth plan, shaped around how your business really operates.</p><a class="go" href="what-we-do.html#implementation">See implementation</a></div>
     <div class="panel">{anim}</div>
   </article>
   <div class="gap"></div>
   <article class="sc light">
-    {bgnotes(INK)}
+    {bgnotes(INK, 23, 4)}
     <div class="txt"><span class="lbl">Industry focus</span><h2>Built for healthcare and life sciences</h2><p>Complex relationships, regulated data and long cycles: Salesforce tuned for the people who run them.</p><a class="go" href="who-we-help.html">Who we help</a></div>
-    <div class="panel media">{art_notes([("pair", 1, .3), ("quarter", 3, .7)], 400, 300, .9)}{video("healthcare-life-sciences")}</div>
+    <div class="panel media">{ecg}{video("healthcare-life-sciences")}</div>
   </article>
   <div class="gap"></div>
   <article class="sc blue" data-dk>
-    {bgnotes("#fff")}
+    {bgnotes("#fff", 37, 4)}
     <div class="txt"><span class="lbl">Managed services</span><h2>Keep Salesforce in tune after launch</h2><p>Ongoing administration, support and improvement as your business changes.</p><a class="go" href="what-we-do.html#managed">See managed services</a></div>
     <div class="panel media">{dash}{video("managed-services")}</div>
   </article>
