@@ -56,18 +56,44 @@
   }
 
   // ---------- stack: first card grows from full-bleed to card ----------
-  var stack = $('.stack'), first = stack && $('.sc', stack);
-  if (stack && first && !reduce) {
+  // The backdrop (not a scaled copy of the content) expands, so nothing is rasterised at huge size and nothing flickers.
+  var stack = $('.stack'), first = stack && $('.sc.first', stack), bg = first && $('.bg', first);
+  if (stack && first && bg) {
     var upd = function () {
+      if (reduce) { return; }
       var vh = window.innerHeight, r = first.getBoundingClientRect();
-      // progress 0 when card top enters bottom of viewport, 1 when it reaches its sticky top
       var p = Math.min(Math.max(1 - (r.top - 84) / (vh * 0.9), 0), 1);
       var e = 1 - Math.pow(1 - p, 3);
-      var s = 2.4 - 1.4 * e;
-      first.style.transform = 'scale(' + s.toFixed(3) + ')';
-      first.style.borderRadius = (25 + (1 - e) * 10) + 'px';
+      var ex = (1 - e) * Math.max(window.innerWidth, vh) * 0.7;
+      bg.style.inset = (-ex).toFixed(1) + 'px';
+      bg.style.borderRadius = (25 * e).toFixed(1) + 'px';
     };
     window.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+  }
+
+  // optional videos: fade in only if the file exists
+  $$('.vid').forEach(function (v) {
+    v.addEventListener('loadeddata', function () { v.classList.add('ok'); if (v.play) v.play().catch(function () {}); });
+  });
+
+  // header logo turns white over dark sections
+  var hdr = $('.site-header'), ticking = false;
+  function tint() {
+    ticking = false;
+    var els = document.elementsFromPoint(90, 40), dark = false;
+    for (var i = 0; i < els.length; i++) {
+      if (els[i].closest('.site-header')) continue;
+      dark = !!els[i].closest('[data-dk]'); break;
+    }
+    hdr.classList.toggle('dark', dark);
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(tint); } }, { passive: true });
+  window.addEventListener('resize', tint); tint();
+
+  // piano stays clear of the last section (and therefore the footer's own keys)
+  var lastSec = main && main.lastElementChild, pnl = $('.piano');
+  if (lastSec && pnl) {
+    new IntersectionObserver(function (es) { pnl.classList.toggle('hide', es[0].isIntersecting); }, { threshold: 0 }).observe(lastSec);
   }
 
   // ---------- playable piano ----------
