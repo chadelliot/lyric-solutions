@@ -467,3 +467,21 @@ html{overflow-x:clip}
   .fan{display:flex;justify-content:center;gap:6px;overflow:visible;padding:0 6px;height:auto;scroll-snap-type:none;bottom:calc(var(--cw) * -.5)}
   .cover{box-shadow:1px 1px 0 rgba(0,0,0,.5),0 6px 14px rgba(0,0,0,.35)}
 }
+
+/* ================= round 7: stable, slow hover; legible name ================= */
+.cimg.muted{filter:grayscale(.65) contrast(.92) brightness(1.2)}
+.cover,.cover:hover,.cover:focus-visible{transform:translate(calc(var(--x) * var(--step)),0);box-shadow:none;border-radius:0}
+.cover:hover,.cover:focus-visible{z-index:40 !important}
+.tilt{position:absolute;inset:0;display:block;border-radius:3px;transform-origin:50% 100%;transform:rotate(var(--r));
+  transition:transform .8s cubic-bezier(.22,.8,.3,1),box-shadow .8s ease;
+  box-shadow:1px 1px 0 rgba(0,0,0,.5),2px 2px 0 rgba(0,0,0,.32),3px 3px 0 rgba(0,0,0,.18),0 16px 34px rgba(0,0,0,.38)}
+.cover:hover .tilt,.cover:focus-visible .tilt{transform:translateY(-6px) rotate(0deg) scale(1.12);
+  box-shadow:1px 1px 0 rgba(0,0,0,.5),2px 2px 0 rgba(0,0,0,.32),3px 3px 0 rgba(0,0,0,.18),0 24px 44px rgba(0,0,0,.42)}
+.clbl{top:auto;bottom:calc(100% + 26px);transform:none;font:800 22px/1 var(--font);letter-spacing:-.01em;text-transform:uppercase;color:#0b0f1a;opacity:0;transition:opacity .6s ease .1s}
+.cover:hover .clbl,.cover:focus-visible .clbl{opacity:1}
+@media(max-width:899px){
+  .cover,.cover:hover{transform:none}
+  .tilt{box-shadow:1px 1px 0 rgba(0,0,0,.5),0 6px 14px rgba(0,0,0,.35)}
+  .cover:hover .tilt{transform:rotate(var(--r))}
+  .clbl{display:none}
+}

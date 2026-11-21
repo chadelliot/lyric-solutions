@@ -168,65 +168,57 @@ def sleeve(n, base, grade, tex, cuts, typ):
 ART = "LYRIC SOLUTIONS"
 
 def cover_sleeve(n, sid):
-    """Six different albums: different material, layout, typography and die-cut details."""
+    """Six different albums. The 'LYRIC SOLUTIONS' credit is always small; the service title is the hero."""
     title = COVER_TITLE[sid].upper()
     words = title.split()
     l1, l2 = (words[0], " ".join(words[1:])) if len(words) > 1 else (words[0], "")
+    credit = lambda x, y, fill, anchor="start", cls="osw": T(x, y, ART, 7.5, cls, fill, anchor, 'letter-spacing=".24em"')
     if n == 0:   # scratched school-desk wood, pencil slot and thumb hole
         base = '<img class="cimg raw" src="assets/covers/wood.jpg" alt="" loading="lazy">'
         grade = "background:#e8832a;mix-blend-mode:color;opacity:.9"
         slot = ('<rect x="46" y="9" width="116" height="15" rx="7.5" fill="FILL" stroke="rgba(255,255,255,.3)" stroke-width=".8"/>'
                 '<circle cx="198" cy="16" r="13" fill="FILL" stroke="rgba(255,255,255,.3)" stroke-width=".8"/>')
-        sz = fit(24, 150, ART, .47)
-        typ = T(188, 172, ART, sz, "osw", CREAM, "end") + T(188, 172 + sz + 3, title, fit(sz, 150, title, .47), "osw", CREAM, "end")
+        sz = fit(30, 164, title, .47)
+        typ = credit(14, 44, CREAM) + T(188, 188, title, sz, "osw b", CREAM, "end")
         return sleeve(n, base, grade, "tex-paper", cutout(n, slot), typ)
-    if n == 1:   # two-tone blocks; the type changes colour where the blocks meet
+    if n == 1:   # two-tone blocks
         v = "#7B5CF0"
         base = (f'<svg class="cbase" viewBox="0 0 200 200" preserveAspectRatio="none"><rect width="200" height="200" fill="{v}"/>'
-                f'<rect width="200" height="118" fill="#ece6d6"/></svg>')
+                f'<rect width="200" height="136" fill="#ece6d6"/></svg>')
         sz = fit(46, 168, l1, .5)
-        y1, y2 = 84, 84 + sz + 2
-        txt = (T(16, y1, l1, sz, "osw b", INK_) + T(16, y2, l2, sz, "osw b", INK_, extra='clip-path="url(#cl1)"') +
-               T(16, y2, l2, sz, "osw b", "#ece6d6", extra='clip-path="url(#cl2)"') +
-               T(16, 22, ART, 8.5, "osw", INK_, extra='letter-spacing=".22em"'))
-        defs = '<defs><clipPath id="cl1"><rect width="200" height="118"/></clipPath><clipPath id="cl2"><rect y="118" width="200" height="82"/></clipPath></defs>'
-        return sleeve(n, base, "background:transparent", "tex-linen", defs, txt)
-    if n == 2:   # botanical shapes on linen
-        leaves = "".join(
-            f'<g transform="translate({x} {y}) rotate({r}) scale({sc})"><path d="M0 0C6 -34 46 -52 84 -40C80 -6 40 18 0 0Z" fill="{c}"/>'
-            f'<path d="M0 0L-16 10" stroke="{c}" stroke-width="3" fill="none"/></g>'
-            for x, y, r, sc, c in [(104, 38, 70, 1.0, "#2ec99f"), (36, 120, -10, .9, "#1a8a6c"), (150, 128, 120, 1.0, "#22a984"),
-                                   (92, 98, 18, .7, "#3fdcb0"), (10, 28, 40, .6, "#177a5f")])
-        base = f'<svg class="cbase" viewBox="0 0 200 200" preserveAspectRatio="none"><rect width="200" height="200" fill="#0c4a3a"/>{leaves}</svg>'
-        typ = (T(14, 38, "LYRIC", 30, "ser", "#d9f5e8") + T(14, 66, "SOLUTIONS", fit(30, 172, "SOLUTIONS", .6), "ser", "#d9f5e8") +
-               T(186, 186, title, fit(36, 172, title, .6), "ser", "#d9f5e8", "end"))
-        return sleeve(n, base, "background:transparent", "tex-linen strong", "", typ)
+        typ = (credit(16, 24, INK_) + T(16, 80, l1, sz, "osw b", INK_) + T(16, 80 + sz + 4, l2, sz, "osw b", INK_))
+        return sleeve(n, base, "background:transparent", "tex-linen", "", typ)
+    if n == 2:   # green: studio microphone photograph
+        base = '<img class="cimg raw" src="assets/covers/mic.jpg" alt="" loading="lazy">'
+        grade = "background:#1FB58F;mix-blend-mode:color;opacity:.95"
+        typ = credit(14, 22, "#d9f5e8") + T(14, 186, title, fit(40, 172, title, .6), "ser", "#d9f5e8")
+        return sleeve(n, base, grade, "tex-paper", "", typ)
     if n == 3:   # moody turntable photograph, thumb notch cut into the top edge
         base = '<img class="cimg raw" src="assets/covers/vinyl.jpg" alt="" loading="lazy">'
         grade = "background:linear-gradient(160deg,#f2b632,#7a3d0b);mix-blend-mode:color;opacity:.95"
         notch = ('<path d="M76 -1a24 24 0 0 0 48 0z" fill="FILL" stroke="rgba(255,255,255,.3)" stroke-width=".8"/>'
                  '<path d="M82 0a18 18 0 0 0 36 0" fill="none" stroke="rgba(255,255,255,.18)" stroke-width=".6"/>'
                  '<path d="M88 0a12 12 0 0 0 24 0" fill="none" stroke="rgba(255,255,255,.12)" stroke-width=".6"/>')
-        typ = (T(14, 158, ART, fit(26, 172, ART, .72), "wide", "#fbe9bf") + T(15, 178, title, fit(12, 172, title, .74), "wide", "#fbe9bf",
-               extra='letter-spacing=".06em"'))
+        sz = fit(34, 172, l2, .72)
+        typ = credit(14, 22, "#fbe9bf", cls="wide") + T(14, 156, l1, sz, "wide", "#fbe9bf") + T(14, 156 + sz + 3, l2, sz, "wide", "#fbe9bf")
         return sleeve(n, base, grade, "tex-paper", cutout(n, notch), typ)
     if n == 4:   # concert crowd, printed halftone, side opening
         base = '<img class="cimg raw" src="assets/covers/crowd.jpg" alt="" loading="lazy">'
         grade = "background:#e8478b;mix-blend-mode:color;opacity:.95"
-        side = ('<rect x="188" y="46" width="22" height="86" rx="8" fill="FILL" stroke="rgba(255,255,255,.3)" stroke-width=".8"/>')
-        typ = (T(100, 60, l1, fit(44, 164, l1, .5), "osw b", "#fff1f6", "middle") + T(100, 60 + fit(44, 164, l1, .5) + 2, l2, fit(44, 164, l2, .5), "osw b", "#fff1f6", "middle") +
-               T(14, 190, ART, 8.5, "osw", "#fff1f6", extra='letter-spacing=".22em"'))
+        side = '<rect x="188" y="46" width="22" height="86" rx="8" fill="FILL" stroke="rgba(255,255,255,.3)" stroke-width=".8"/>'
+        sz = fit(44, 164, l1, .5)
+        typ = (T(100, 62, l1, sz, "osw b", "#fff1f6", "middle") + T(100, 62 + sz + 2, l2, fit(44, 164, l2, .5), "osw b", "#fff1f6", "middle") +
+               credit(14, 190, "#fff1f6"))
         return sleeve(n, base, grade, "tex-halftone", cutout(n, side), typ)
-    # n == 5: flat illustrated bar chart on blue linen, masking tape on the corner
-    hs = [34, 52, 44, 74, 62, 96]
-    bars = "".join(f'<rect x="{18 + i*29}" y="{128 - h}" width="19" height="{h}" rx="2" fill="#f3ede0"/>' for i, h in enumerate(hs))
-    line = '<polyline points="27,84 56,70 85,78 114,48 143,58 172,24" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
-    base = (f'<svg class="cbase" viewBox="0 0 200 200" preserveAspectRatio="none"><rect width="200" height="200" fill="#184f93"/>'
-            f'<line x1="10" x2="190" y1="130" y2="130" stroke="#f3ede0" stroke-width="2"/>{bars}{line}</svg>')
+    # n == 5: muted monochrome console photograph, big title running across the bottom
+    base = '<img class="cimg raw muted" src="assets/covers/console.jpg" alt="" loading="lazy">'
+    grade = "background:#244f8f;mix-blend-mode:color;opacity:.92"
     tape = '<g transform="rotate(-38 22 14)"><rect x="-14" y="2" width="70" height="24" fill="#e9dfc2" opacity=".82"/><rect x="-14" y="2" width="70" height="24" fill="none" stroke="rgba(0,0,0,.12)"/></g>'
-    typ = (T(14, 160, l1, fit(30, 172, l1, .5), "osw b", CREAM) + T(14, 160 + fit(30, 172, l1, .5) + 2, l2, fit(30, 172, l2, .5), "osw b", CREAM) +
-           T(186, 18, ART, 8.5, "osw", CREAM, "end", 'letter-spacing=".22em"') + tape)
-    return sleeve(n, base, "background:transparent", "tex-linen", "", typ)
+    sz = fit(50, 178, l1, .5)
+    typ = (credit(186, 18, CREAM, "end") + T(10, 150, l1, sz, "osw b", CREAM) + T(10, 150 + sz + 2, l2, fit(50, 178, l2, .5), "osw b", CREAM) + tape)
+    shade_ = ('<defs><linearGradient id="shd5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06142c" stop-opacity="0"/>'
+              '<stop offset="1" stop-color="#06142c" stop-opacity=".85"/></linearGradient></defs><rect y="70" width="200" height="130" fill="url(#shd5)"/>')
+    return sleeve(n, base, grade, "tex-paper", shade_, typ)
 
 def svc_anim(sid, color):
     """Small, simple looping animation per service (colour comes from --c)."""
@@ -341,7 +333,7 @@ fan_items = ""
 TILT = [-4, 3, -2, 4, -3, 2]
 for n, (i, t, one, nk, li) in enumerate(SERVICES):
     fan_items += (f'<a class="cover" href="what-we-do.html#{i}" style="--x:{n-2.5:.2f};--r:{TILT[n]}deg" aria-label="{t}">'
-                  f'{cover_sleeve(n, i)}<span class="clbl">{t}</span></a>')
+                  f'<span class="tilt">{cover_sleeve(n, i)}</span><span class="clbl">{t}</span></a>')
 cards = fan_items
 
 badge = ('<div class="badge" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="c" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs>'
