@@ -574,3 +574,15 @@ html.loaded .promo{animation:promoIn .8s cubic-bezier(.2,.8,.2,1) .4s forwards}
 .promo{width:min(380px,calc(100vw - 32px));bottom:12px;padding:10px 14px 10px 10px}
 .promo .pc{flex-basis:72px;height:72px}.promo h2{font-size:17px;margin:3px 0 8px}
 .rel-wrap + .cta-inline{padding-top:clamp(120px,14vw,170px)}
+
+/* ================= round 11: quiet hero texture ================= */
+.hero-art{position:absolute !important;inset:0;overflow:hidden;pointer-events:none;z-index:0 !important;color:var(--ink)}
+.hero-art .rec{position:absolute;left:-130px;bottom:-170px;width:540px;height:540px;opacity:.08}
+.hero-art .eq{position:absolute;right:0;bottom:0;width:min(48vw,700px);height:42%;opacity:.075}
+.hero-art .grunge{position:absolute;inset:0;mix-blend-mode:multiply;opacity:.42;
+  -webkit-mask-image:linear-gradient(to top,#000 0,rgba(0,0,0,.6) 28%,transparent 60%);mask-image:linear-gradient(to top,#000 0,rgba(0,0,0,.6) 28%,transparent 60%);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900' preserveAspectRatio='none'><filter id='g' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='4' seed='4'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .12  0 0 0 0 .17  0 0 0 1.6 -.62'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");background-size:100% 100%}
+.hero-art .grain2{position:absolute;inset:0;mix-blend-mode:multiply;opacity:.4;
+  -webkit-mask-image:linear-gradient(to top,#000 0,transparent 52%);mask-image:linear-gradient(to top,#000 0,transparent 52%);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .22  0 0 0 0 .28  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+@media(max-width:899px){.hero-art .rec{width:340px;height:340px;left:-110px;bottom:-110px}.hero-art .eq{width:80vw;height:30%}}

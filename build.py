@@ -383,9 +383,20 @@ ecg = f"""<svg class="ecg" viewBox="0 0 400 300" aria-hidden="true">
   <svg class="pop" x="316" y="55" width="77" height="98" viewBox="-25 0 110 140" overflow="visible">{_pop}</svg>
 </svg>"""
 
+# Quiet monochrome music texture for the hero background (record grooves + equaliser bars + grunge)
+_rings = "".join(f'<circle cx="200" cy="200" r="{r}" fill="none" stroke="currentColor" stroke-width="{1.1 if r % 20 == 0 else .55}"/>' for r in range(62, 199, 4))
+HERO_REC = (f'<svg class="rec" viewBox="0 0 400 400"><circle cx="200" cy="200" r="199" fill="none" stroke="currentColor" stroke-width="2"/>{_rings}'
+            '<circle cx="200" cy="200" r="52" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="200" cy="200" r="44" fill="none" stroke="currentColor" stroke-width=".8"/>'
+            '<circle cx="200" cy="200" r="5" fill="currentColor"/><path d="M70 120A150 150 0 0 1 150 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg>')
+_bars = "".join(
+    f'<rect x="{i*12}" y="{150 - h:.0f}" width="6" height="{h:.0f}" rx="3"/>'
+    for i, h in enumerate(18 + 112 * abs(math.sin(i * .41) * math.cos(i * .13 + 1) * .7 + math.sin(i * .9) * .3) for i in range(56)))
+HERO_EQ = f'<svg class="eq" viewBox="0 0 672 150" preserveAspectRatio="xMaxYMax slice" fill="currentColor">{_bars}</svg>'
+
 home = f"""
 <div class="hero-wrap">
 <section class="hero">
+  <div class="hero-art" aria-hidden="true">{HERO_REC}{HERO_EQ}<i class="grunge"></i><i class="grain2"></i></div>
   <span class="sticker">CRM Tuned for Performance</span>
   <h1>Lyric Solutions</h1>
   <p class="lede">Salesforce solutions that perform. Get out of spreadsheets and get in control of your business.</p>
