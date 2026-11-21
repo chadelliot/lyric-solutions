@@ -551,3 +551,26 @@ html.loaded .promo{animation:promoIn .8s cubic-bezier(.2,.8,.2,1) .4s forwards}
 .promo .pe{color:#5b6377}
 .promo .pcta{background:var(--ink);color:#fff}.promo .pcta:hover{background:var(--blue);color:#fff}
 .promo .x{color:var(--ink)}
+
+/* ================= round 10 ================= */
+/* spinning badge: back at the top right, level with the sticker */
+.badge{right:4% !important;left:auto !important;top:104px !important;bottom:auto !important;width:clamp(72px,6.4vw,96px)}
+@media(min-width:1000px){.badge{right:4% !important;left:auto !important;top:104px !important;bottom:auto !important}}
+/* hand-drawn arrow + handwritten caption */
+.pointer{gap:0;margin-top:8px;font-family:'Caveat','Figtree',cursive;font-weight:700;font-size:30px;text-transform:none;letter-spacing:0;line-height:1}
+.pointer svg{width:60px;height:80px;margin-top:-2px;margin-left:34px;overflow:visible}
+/* service page header */
+.svc-hero{grid-template-columns:1fr;gap:0;padding:130px clamp(20px,4vw,56px) 70px}
+.crumbrow{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.crumbrow .crumb{margin:0}
+.album.xs{width:56px;flex:0 0 56px}
+.album.xs .tilt{box-shadow:1px 1px 0 rgba(0,0,0,.5),0 6px 14px rgba(0,0,0,.28)}
+.album.xs:hover .tilt{transform:translateY(-3px) rotate(0deg) scale(1.08)}
+/* related albums hang over the dark CTA, like the home hero */
+.rel-wrap{position:relative;z-index:3;background:var(--soft);height:calc(var(--cw) * .5 + 70px);--cw:clamp(100px,10.5vw,152px)}
+.rel-cap{position:absolute;left:clamp(20px,4vw,56px);top:6px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#5b6377}
+.rel-wrap .fan{bottom:calc(var(--cw) * -.5)}
+@media(max-width:899px){.rel-wrap{--cw:14.4vw;height:calc(var(--cw) * .5 + 60px)}}
+.promo{width:min(380px,calc(100vw - 32px));bottom:12px;padding:10px 14px 10px 10px}
+.promo .pc{flex-basis:72px;height:72px}.promo h2{font-size:17px;margin:3px 0 8px}
+.rel-wrap + .cta-inline{padding-top:clamp(120px,14vw,170px)}

@@ -77,17 +77,20 @@ def art_notes(items, w=200, h=140, s=0.6, c2=BLUE):
                 f'viewBox="-25 0 110 140" overflow="visible">{inner}</svg>')
     return f'<svg viewBox="0 0 {w} {h}" aria-hidden="true">{ls}{out}</svg>'
 
-EDGE = {
-    1: [("eighth", "up", "L", 8, 110, -14), ("pair", "down", "R", 55, 150, 10), ("quarter", "up", "R", 4, 80, 18)],
-    2: [("sixteenth", "down", "R", 12, 120, 12), ("half", "up", "L", 62, 100, -10), ("pair", "up", "L", 6, 140, 8)],
-    3: [("whole", "up", "L", 18, 90, 0), ("eighth", "down", "R", 62, 130, -12), ("quarter", "up", "L", 66, 90, 14)],
+EDGE = {  # (kind, stem, side, top %, size, rotation, px outside the card edge)
+    1: [("eighth", "up", "L", 6, 110, -14, -22), ("quarter", "down", "L", 42, 80, 10, 54), ("pair", "up", "L", 70, 120, -8, -8),
+        ("pair", "down", "R", 52, 150, 10, -22), ("quarter", "up", "R", 4, 80, 18, 64), ("half", "up", "R", 80, 95, -12, 30)],
+    2: [("sixteenth", "down", "R", 10, 120, 12, -22), ("half", "up", "L", 60, 100, -10, -22), ("pair", "up", "L", 4, 140, 8, 50),
+        ("quarter", "up", "R", 54, 90, -6, 58), ("whole", "up", "L", 36, 70, 0, 96), ("eighth", "down", "R", 82, 110, 14, 14)],
+    3: [("whole", "up", "L", 16, 90, 0, -22), ("eighth", "down", "R", 60, 130, -12, -22), ("quarter", "up", "L", 64, 90, 14, 60),
+        ("pair", "up", "R", 6, 130, 8, 70), ("sixteenth", "down", "L", 36, 100, -9, 8), ("half", "up", "R", 84, 90, 12, 26)],
 }
 
 def edge(i):
-    """Notes that straddle a card's side edges: part inside the card, part out on the page."""
+    """Notes that travel with a card and sit around it (some tucked under its edge, some out in the margin)."""
     html = ""
-    for kind, d, side, t, size, rot in EDGE[i]:
-        pos = "right:calc(100% - 22px)" if side == "L" else "left:calc(100% - 22px)"
+    for kind, d, side, t, size, rot, out in EDGE[i]:
+        pos = f"right:calc(100% + {out}px)" if side == "L" else f"left:calc(100% + {out}px)"
         html += (f'<div class="edge" style="top:{t}%;{pos};width:{size*110/140:.0f}px;height:{size}px;transform:rotate({rot}deg)">'
                  f'{note_svg(kind, d, "currentColor", "currentColor", "width:100%;height:100%")}</div>')
     return html
@@ -257,7 +260,7 @@ def page(filename, title, desc, body, active="", promo=True):
 <title>{title} | Lyric Solutions</title>
 <meta name="description" content="{desc}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&family=DM+Serif+Display&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <script>try{{if(sessionStorage.getItem("lsSeen"))document.documentElement.classList.add("no-loader")}}catch(e){{}}</script>
 <link rel="stylesheet" href="assets/styles.css?v={VER}">
 <script defer src="assets/main.js?v={VER}"></script>
@@ -386,14 +389,13 @@ home = f"""
   <span class="sticker">CRM Tuned for Performance</span>
   <h1>Lyric Solutions</h1>
   <p class="lede">Salesforce solutions that perform. Get out of spreadsheets and get in control of your business.</p>
-  <a class="pointer" href="what-we-do.html"><span>Flip through our catalog</span><svg viewBox="0 0 80 110" aria-hidden="true"><path d="M14 6C46 8 72 38 62 92" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M47 76L62 96L76 74" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="pointer" href="what-we-do.html"><span>Flip through our catalog</span><svg viewBox="0 0 90 120" aria-hidden="true"><defs><filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs><g filter="url(#rough)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8C30 2 62 14 66 44C69 66 58 84 60 100" stroke-width="3.6"/><path d="M15 11C34 7 60 18 64 46C67 68 60 82 62 98" stroke-width="1.6" opacity=".55"/><path d="M42 84C50 90 56 98 61 108C67 98 74 90 82 82" stroke-width="3.6"/><path d="M44 87C51 92 57 100 62 106" stroke-width="1.5" opacity=".55"/></g></svg></a>
   {badge}
   <div class="fan">{cards}</div>
 </section>
 </div>
 
 <section class="stack">
-  {scatter(INK, 5, 22, 70, 170, (-3, 95), (1, 97), (.05, .09), "stack-notes")}
   <article class="sc dark first" data-dk>
     <div class="bg"></div>{bgnotes("#fff", 11, 4)}{edge(1)}
     <div class="txt"><span class="lbl">Salesforce Implementation</span><h2>Where strategy meets Salesforce: the art of implementation</h2><p>We roadmap and execute the Salesforce piece of your growth plan, shaped around how your business really operates.</p><a class="go" href="service-implementation.html">See implementation</a></div>
@@ -504,19 +506,21 @@ for n, (i, t, one, nk, li) in enumerate(SERVICES):
     li_inc = "".join(f"<li>{x}</li>" for x in pg["inc"])
     li_fit = "".join(f"<li>{x}</li>" for x in pg["fit"])
     steps = "".join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in STEPS)
-    related = "".join(f'<div class="rel">{album(m, j, "sm")}<span>{COVER_TITLE[j]}</span></div>' for m, (j, *_r) in enumerate(SERVICES) if j != i)
+    others = [(m, j) for m, (j, *_r) in enumerate(SERVICES) if j != i]
+    related = "".join(f'<a class="cover" href="service-{j}.html" style="--x:{k-2:.2f};--r:{TILT[m]}deg" aria-label="{COVER_TITLE[j]}">'
+                      f'<span class="tilt">{cover_sleeve(m, j)}</span><span class="clbl">{COVER_TITLE[j]}</span></a>' for k, (m, j) in enumerate(others))
     body = f"""
 <section class="svc-hero">
-  <div class="sh-l"><p class="crumb"><a href="what-we-do.html">What We Do</a> / {COVER_TITLE[i]}</p><h1>{t}</h1><p class="tagline">{pg["tag"]}</p>
-    <div class="btns" style="justify-content:flex-start"><a class="btn dark" href="{CAL}" target="_blank" rel="noopener">Schedule time to talk</a><a class="btn line" href="what-we-do.html">All services</a></div></div>
-  <div class="sh-r"><div class="album big" style="--r:{TILT[n]}deg"><span class="tilt">{cover_sleeve(n, i)}</span></div></div>
+  <div class="crumbrow">{album(n, i, "xs")}<p class="crumb"><a href="what-we-do.html">What We Do</a> / {COVER_TITLE[i]}</p></div>
+  <h1>{t}</h1><p class="tagline">{pg["tag"]}</p>
+  <div class="btns" style="justify-content:flex-start"><a class="btn dark" href="{CAL}" target="_blank" rel="noopener">Schedule time to talk</a><a class="btn line" href="what-we-do.html">All services</a></div>
 </section>
 <section class="svc-sec"><h2>Overview</h2><div><p class="lead">{pg["intro"]}</p></div></section>
 <section class="svc-sec alt"><h2>What’s included</h2><ul class="ticks">{li_inc}</ul></section>
 <section class="svc-sec"><h2>How it works</h2><ol class="steps">{steps}</ol></section>
 <section class="svc-sec alt"><h2>A good fit when</h2><div><ul class="ticks">{li_fit}</ul>
   <p class="todo">Details to confirm with Tony: deliverables, typical timeline, plans and pricing, and a client example for this service.</p></div></section>
-<section class="svc-sec related"><h2>More from Lyric</h2><div class="rel-row">{related}</div></section>
+<div class="rel-wrap"><p class="rel-cap">More from Lyric</p><div class="fan">{related}</div></div>
 {inline_cta("Let’s talk about " + COVER_TITLE[i].lower() + ".")}
 """
     page(f"service-{i}.html", t, one + ". " + pg["intro"][:110], body, "what-we-do.html")
