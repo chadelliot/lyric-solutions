@@ -3,3 +3,9 @@ Photos from Pexels (free for commercial use, no attribution required):
   hc-doctors-devices.jpg       pexels.com/photo/medical-professionals-looking-at-the-screen-of-the-tablet-while-sitting-next-to-each-other-5327655/
   ls-scientist-microscope.jpg  pexels.com/photo/scientist-in-lab-coat-using-microscope-and-laptop-8940359/ (id 8940359)
   ls-scientists-computer.jpg   pexels.com/photo/two-scientists-in-lab-coats-working-on-a-computer-8532869/ (id 8532869; currently unused)
+
+Videos (Pexels, free for commercial use) in assets/media/video/:
+  doctor-laptop.mp4 (7195643), medical-team.mp4 (5453568), pharmacy-lab.mp4 (8657331),
+  researcher-lab.mp4 (8863360), scientist-microscope.mp4 (32402606)
+Cover photos in assets/covers/ (Pexels photo ids): piano 37005816, console 4889280, mic 4988132,
+  vinyl 6521626, crowd 38780318, guitar 2016810

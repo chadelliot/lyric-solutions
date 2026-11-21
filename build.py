@@ -148,28 +148,53 @@ def shade(hex_, f):
         r, g, b = (int(v + (255 - v) * t) for v in (r, g, b))
     return f"#{r:02x}{g:02x}{b:02x}"
 
-def cover(n, sid, nk, li, color):
-    """A square 'album cover' for a service."""
-    dark, light = shade(color, .72), shade(color, 1.4)
-    decor = [
-        f'<circle cx="150" cy="150" r="84" fill="{dark}"/>',
-        "".join(f'<rect x="{-40+i*34}" y="-20" width="14" height="260" fill="{dark}" transform="rotate(25 100 100)"/>' for i in range(8)),
-        f'<path d="M20 112a80 80 0 0 1 160 0z" fill="{dark}"/>',
-        "".join(f'<circle cx="52" cy="160" r="{r}" fill="none" stroke="{dark}" stroke-width="12"/>' for r in (30, 56, 82, 108)),
-        "".join(f'<circle cx="{14+x*22}" cy="{14+y*22}" r="3" fill="{light}" opacity=".55"/>' for x in range(9) for y in range(9)),
-        f'<path d="M200 0V200H0z" fill="{dark}" opacity=".6"/>',
-    ][n % 6]
-    ys = [58 + 14 * k for k in range(5)]
-    lines = "".join(f'<line x1="0" x2="200" y1="{y}" y2="{y}" stroke="#fff" stroke-width="1.5" opacity=".6"/>' for y in ys)
-    d = "down" if li <= 2 else "up"
-    nt = (f'<svg x="56" y="{ys[li]-56}" width="88" height="112" viewBox="-25 0 110 140" overflow="visible">'
-          f'{note_inner(nk, d, "#ffffff", "#ffffff")}</svg>')
+PHOTO = {"implementation": "piano", "platform": "console", "training": "mic",
+         "managed": "vinyl", "marketing": "crowd", "analysis": "guitar"}
+
+def cover_sleeve(n, sid):
+    """A photographic, duotone 'album sleeve' with a different layout per service.
+    Titles are centred on the part of the cover that stays visible in the overlapping fan."""
+    cream, ink = "#f5efe3", "#0b0f1a"
     words = COVER_TITLE[sid].upper().split()
-    lines_t = [" ".join(words[:1]), " ".join(words[1:])] if len(words) > 1 else [words[0]]
-    ttl = "".join(f'<tspan x="14" y="{158 + 20*k}">{t}</tspan>' for k, t in enumerate(lines_t) if t)
-    return (f'<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="{color}"/>{decor}{lines}{nt}'
-            f'<text x="14" y="22" class="ct">LYRIC SOLUTIONS</text><text x="186" y="22" text-anchor="end" class="ct">0{n+1}</text>'
-            f'<text class="cn">{ttl}</text></svg>')
+    l1, l2 = (words[0], " ".join(words[1:])) if len(words) > 1 else (words[0], "")
+    cx = 68 if n <= 2 else (100 if n == 3 else 132)
+    def fs(base, avail):
+        return round(min(base, avail / (0.66 * max(len(l1), len(l2), 1))), 1)
+    def two(y1, y2, size, fill):
+        out = f'<text class="cm h" x="{cx}" y="{y1}" text-anchor="middle" fill="{fill}" style="font-size:{size}px">{l1}</text>'
+        if l2:
+            out += f'<text class="cm h" x="{cx}" y="{y2}" text-anchor="middle" fill="{fill}" style="font-size:{size}px">{l2}</text>'
+        return out
+    tiny = (f'<text class="cm t" x="14" y="17">LYRIC SOLUTIONS</text>'
+            f'<text class="cm t" x="186" y="17" text-anchor="end">LS-00{n+1}</text>')
+    v = n % 6
+    if v == 0:      # circle label
+        sz = fs(19, 88)
+        shape = f'<circle cx="{cx}" cy="136" r="56" fill="{cream}"/>' + two(132 if l2 else 142, 132 + sz + 3, sz, ink)
+    elif v == 1:    # banner across the bottom
+        sz = fs(19, 124)
+        shape = (f'<rect y="140" width="200" height="60" fill="{cream}"/>' + two(164 if l2 else 172, 164 + sz + 2, sz, ink)
+                 + f'<text class="cm t" x="{cx}" y="192" text-anchor="middle" fill="{ink}">STEREO · 33⅓ RPM</text>')
+    elif v == 2:    # arch frame
+        sz = fs(19, 112)
+        shape = (f'<path d="M{cx-52} 196V106a52 52 0 0 1 104 0V196" fill="none" stroke="{cream}" stroke-width="2.5"/>'
+                 + two(40, 40 + sz + 3, sz, cream))
+    elif v == 3:    # diagonal ribbon
+        sz = fs(17, 150)
+        shape = (f'<polygon points="0,150 200,106 200,164 0,208" fill="{cream}"/>'
+                 f'<text class="cm h2" transform="rotate(-12 100 160)" x="100" y="166" text-anchor="middle" fill="{ink}" style="font-size:{sz}px">{l1} {l2}</text>')
+    elif v == 4:    # big stacked type + tag
+        sz = fs(24, 124)
+        shape = (two(52, 52 + sz + 3, sz, cream) + f'<rect x="{cx-18}" y="{52 + sz + 14}" width="36" height="3" fill="{cream}"/>'
+                 f'<rect x="{cx+30}" y="150" width="40" height="36" fill="{cream}"/><text class="cm t" x="{cx+50}" y="171" text-anchor="middle" fill="{ink}">STEREO</text>')
+    else:           # ring
+        sz = fs(19, 124)
+        shape = f'<circle cx="{cx}" cy="92" r="58" fill="none" stroke="{cream}" stroke-width="2"/>' + two(170 if l2 else 178, 170 + sz + 3, sz, cream)
+    return (f'<span class="sleeve" style="--cc:{COLOR[sid]};--cd:{shade(COLOR[sid], .5)}">'
+            f'<img class="cimg" src="assets/covers/{PHOTO[sid]}.jpg" alt="" loading="lazy">'
+            f'<i class="ctint"></i><i class="clift"></i>'
+            f'<svg class="cshape" viewBox="0 0 200 200" aria-hidden="true">{tiny}{shape}</svg>'
+            f'<i class="cgrain"></i><i class="cgloss"></i></span>')
 
 def svc_anim(sid, color):
     """Small, simple looping animation per service (colour comes from --c)."""
@@ -243,7 +268,7 @@ def page(filename, title, desc, body, active="", promo=True):
         f.write(html)
 
 PROMO = (f'<aside class="promo" id="promo" aria-label="Schedule an intro call"><button class="x" type="button" aria-label="Dismiss">×</button>'
-         f'<div class="pc">{cover(0, "implementation", "quarter", 2, COLOR["implementation"])}</div>'
+         f'<div class="pc">{cover_sleeve(0, "implementation")}</div>'
          f'<div class="pt"><p class="pe">Free intro call</p><h2>Let’s tune your Salesforce</h2>'
          f'<a class="pcta" href="{CAL}" target="_blank" rel="noopener">Schedule time</a></div></aside>')
 
@@ -286,7 +311,7 @@ for n, (i, t, one, nk, li) in enumerate(SERVICES):
     x, y, r = k, (abs(k) ** 2) * 2.2, k * 8
     z = 20 - int(abs(k) * 3)
     fan_items += (f'<a class="cover" href="what-we-do.html#{i}" style="--x:{x:.2f};--y:{y:.1f};--r:{r:.1f}deg;z-index:{z}" aria-label="{t}">'
-                  f'{cover(n, i, nk, li, COLOR[i])}<span class="clbl">{t}</span></a>')
+                  f'{cover_sleeve(n, i)}<span class="clbl">{t}</span></a>')
 cards = fan_items
 
 badge = ('<div class="badge" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="c" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs>'
@@ -340,7 +365,6 @@ home = f"""
   {badge}
   <div class="fan">{cards}</div>
 </section>
-<div class="tail"></div>
 </div>
 
 <section class="stack">
@@ -354,7 +378,7 @@ home = f"""
   <article class="sc light">
     {bgnotes(INK, 23, 4)}{edge(2)}
     <div class="txt"><span class="lbl">Industry focus</span><h2>Built for healthcare and life sciences</h2><p>Complex relationships, regulated data and long cycles: Salesforce tuned for the people who run them.</p><a class="go" href="who-we-help.html">Who we help</a></div>
-    <div class="panel media"><img class="slide" src="assets/media/hc-doctors-devices.jpg" alt="Healthcare professionals collaborating on a laptop and tablet" loading="lazy"><img class="slide s2" src="assets/media/ls-scientist-microscope.jpg" alt="Scientist working at a microscope with a laptop beside her" loading="lazy">{video("healthcare-life-sciences")}</div>
+    <div class="panel media"><img class="slide s0" src="assets/media/hc-doctors-devices.jpg" alt="" loading="lazy"><div class="vlist" aria-label="Healthcare and life sciences at work"><video muted playsinline preload="metadata" src="assets/media/video/doctor-laptop.mp4"></video><video muted playsinline preload="metadata" src="assets/media/video/medical-team.mp4"></video><video muted playsinline preload="metadata" src="assets/media/video/scientist-microscope.mp4"></video><video muted playsinline preload="metadata" src="assets/media/video/pharmacy-lab.mp4"></video><video muted playsinline preload="metadata" src="assets/media/video/researcher-lab.mp4"></video></div></div>
   </article>
   <div class="gap"></div>
   <article class="sc blue" data-dk>
@@ -371,7 +395,7 @@ score_items = ""
 for n, (i, t, one, nk, li) in enumerate(SERVICES):
     d = "down" if li <= 2 else "up"
     score_items += (f'<a class="it" href="what-we-do.html#{i}" style="left:{n*100/6:.2f}%;top:{ln_y[li]-65}px" aria-label="{t}">'
-                    f'{note_svg(nk, d, COLOR[i], COLOR[i])}</a>')
+                    f'{note_svg(nk, d, INK, BLUE)}</a>')
 caps = "".join(f'<a href="what-we-do.html#{s[0]}">{s[1]}<small>{s[2]}</small></a>' for s in SERVICES)
 home += f"""
 <section class="score-sec">
@@ -394,9 +418,9 @@ DESC = {
  "marketing": ("Marketing Cloud Account Engagement", "Marketing Cloud Account Engagement to align marketing and sales on one view of the customer."),
  "analysis": ("Advisory", "Independent analysis of your processes and an honest evaluation of the technology options before you commit."),
 }
-rows = "".join(f"""<article class="svc" id="{i}" style="--sc:{COLOR[i]}"><div class="svc-l"><div class="svc-note">{art_notes([(nk, li, .5)], 200, 150, .75, "currentColor")}</div>
+rows = "".join(f"""<article class="svc" id="{i}" style="--sc:{BLUE}"><div class="svc-l"><div class="svc-note">{art_notes([(nk, li, .5)], 200, 150, .75, "currentColor")}</div>
 <h3>{t}</h3><span class="cat">{DESC[i][0]}</span></div>
-<div class="svc-m"><p class="reveal">{DESC[i][1]}</p></div><div class="svc-r">{svc_anim(i, COLOR[i])}</div></article>"""
+<div class="svc-m"><p class="reveal">{DESC[i][1]}</p></div><div class="svc-r">{svc_anim(i, BLUE)}</div></article>"""
                for n, (i, t, _, nk, li) in enumerate(SERVICES, 1))
 wwd = f"""
 <section class="page-hero"><h1>What we do</h1><p>Change management and process automation, with Salesforce at the core.</p></section>

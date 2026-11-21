@@ -39,6 +39,28 @@
     v.addEventListener('loadeddata', function () { v.classList.add('ok'); if (v.play) v.play().catch(function () {}); });
   });
 
+  // stock-video playlist: crossfade through the clips that exist
+  $$('.vlist').forEach(function (list) {
+    var vids = $$('video', list), ready = [], cur = -1, timer = null, visible = true;
+    function show(i) {
+      if (!ready.length) return;
+      var next = ready[i % ready.length];
+      vids.forEach(function (v) { if (v !== next) v.classList.remove('on'); });
+      try { next.currentTime = 0; next.play(); } catch (e) {}
+      next.classList.add('on'); cur = i % ready.length;
+      clearTimeout(timer);
+      timer = setTimeout(function () { if (visible) show(cur + 1); else timer = setTimeout(arguments.callee, 1500); }, 5500);
+    }
+    vids.forEach(function (v) {
+      v.addEventListener('loadeddata', function () { ready.push(v); if (ready.length === 1 && !reduce) show(0); });
+      v.addEventListener('error', function () { v.remove(); });
+    });
+    new IntersectionObserver(function (es) {
+      visible = es[0].isIntersecting;
+      vids.forEach(function (v) { if (!visible && v.pause) v.pause(); else if (visible && v.classList.contains('on')) v.play().catch(function () {}); });
+    }, { threshold: 0.1 }).observe(list);
+  });
+
   // header logo turns white over dark sections
   var hdr = $('.site-header'), ticking = false;
   function tint() {
