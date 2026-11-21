@@ -456,3 +456,14 @@ html{overflow-x:clip}
   .cover:hover{transform:rotate(var(--r))}
   .clbl{display:none}
 }
+
+/* ================= round 6: smaller covers, zoom + name above on hover ================= */
+:root{--cw:clamp(100px,10.5vw,152px)}
+.fan{--step:calc(var(--cw) * 1.1);height:var(--cw)}
+.cover:hover,.cover:focus-visible{transform:translate(calc(var(--x) * var(--step)),-8px) rotate(0deg) scale(1.28)}
+.clbl{top:auto;bottom:calc(100% + 9px);font-size:10px;font-weight:800;letter-spacing:.06em;color:#0b0f1a;text-shadow:none;transform:scale(.78);transform-origin:50% 100%}
+@media(max-width:899px){
+  :root{--cw:14.4vw}
+  .fan{display:flex;justify-content:center;gap:6px;overflow:visible;padding:0 6px;height:auto;scroll-snap-type:none;bottom:calc(var(--cw) * -.5)}
+  .cover{box-shadow:1px 1px 0 rgba(0,0,0,.5),0 6px 14px rgba(0,0,0,.35)}
+}
