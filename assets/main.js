@@ -142,34 +142,42 @@
     window.addEventListener('scroll', fade, { passive: true }); window.addEventListener('resize', fade); fade();
   }
 
-  // Approach: layered sound wave behind the pinned stage
+  // Approach: point-cloud landscape that swells like slow sound waves
   var wv = $('.pin .wave');
   if (wv) {
     var wc = wv.getContext('2d'), WW = 0, WH = 0, wdpr = Math.min(window.devicePixelRatio || 1, 2), wvis = true;
-    var layers = [
-      { a: 0.9, f: 0.0085, s: 0.0011, c: 'rgba(110,155,224,.52)', w: 1.8, p: 0 },
-      { a: 0.65, f: 0.0125, s: -0.0016, c: 'rgba(110,155,224,.34)', w: 1.4, p: 1.7 },
-      { a: 0.45, f: 0.019, s: 0.0021, c: 'rgba(160,190,240,.24)', w: 1.2, p: 3.1 },
-      { a: 0.3, f: 0.03, s: -0.0027, c: 'rgba(160,190,240,.16)', w: 1, p: 4.6 }
-    ];
+    var COLS = 110, ROWS = 36;
     var wsize = function () {
       var r = wv.getBoundingClientRect(); WW = r.width; WH = r.height;
       wv.width = WW * wdpr; wv.height = WH * wdpr; wc.setTransform(wdpr, 0, 0, wdpr, 0, 0); wdraw(0);
     };
     var wdraw = function (t) {
-      // Calm sound-as-particles: two soft rows of dots riding slow, low waves.
       wc.clearRect(0, 0, WW, WH);
-      var mid = WH * 0.56, amp = WH * 0.09, step = 17;
-      var rows = [layers[0], layers[1]];
-      rows.forEach(function (L, li) {
-        wc.fillStyle = li === 0 ? 'rgba(150,182,236,.42)' : 'rgba(150,182,236,.2)';
-        var r = li === 0 ? 1.7 : 1.2;
-        for (var x = 0; x <= WW; x += step) {
-          var env = 0.45 + 0.55 * Math.abs(Math.sin(x * 0.0011 + t * 0.00006 + L.p));
-          var y = mid + Math.sin(x * L.f * 0.7 + t * L.s * 0.55 + L.p) * amp * L.a * env;
-          wc.beginPath(); wc.arc(x, y, r, 0, 6.2832); wc.fill();
+      var hy = WH * 0.34, span = WH - hy, cols = WW < 700 ? 64 : COLS;
+      for (var j = 0; j < ROWS; j++) {
+        var z = (j + 1) / ROWS;                    // 0 far .. 1 near
+        var p = Math.pow(z, 1.7);
+        var ybase = hy + span * (0.04 + 0.96 * p) * 0.92;
+        var spread = WW * (0.5 + 1.1 * p);          // rows widen toward the viewer
+        var hs = (0.012 + 0.2 * p) * WH;            // swell height grows with proximity
+        for (var i = 0; i < cols; i++) {
+          var u = i / (cols - 1) - 0.5;
+          var x = WW / 2 + u * spread;
+          if (x < -10 || x > WW + 10) continue;
+          // slow rolling terrain + a soft ripple travelling out from the centre
+          var h = Math.sin(u * 5.2 + t * 0.00042 + z * 3.1) * 0.55
+                + Math.sin(u * 11 - t * 0.00031 + z * 6.4) * 0.28
+                + Math.sin(z * 9 - t * 0.00055) * 0.22;
+          var d = Math.sqrt(u * u * 1.6 + (z - 0.5) * (z - 0.5));
+          h += Math.sin(d * 14 - t * 0.0009) * Math.exp(-d * 2.4) * 0.9;
+          var y = ybase - h * hs;
+          var peak = Math.max(0, h) * 0.9;
+          var a = Math.min(0.85, 0.1 + 0.45 * p + peak * 0.35);
+          var rad = 0.5 + 1.6 * p + peak * 0.5;
+          wc.fillStyle = peak > 0.55 ? 'rgba(225,236,255,' + a + ')' : 'rgba(130,168,232,' + a + ')';
+          wc.beginPath(); wc.arc(x, y, rad, 0, 6.2832); wc.fill();
         }
-      });
+      }
     };
     new IntersectionObserver(function (es) { wvis = es[0].isIntersecting; }, { threshold: 0 }).observe(wv);
     window.addEventListener('resize', wsize); wsize();

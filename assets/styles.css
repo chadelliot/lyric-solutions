@@ -631,3 +631,6 @@ html.loaded .promo{animation:promoIn .8s cubic-bezier(.2,.8,.2,1) .4s forwards}
 .leader-bio .more{display:inline-block;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em;border-bottom:2px solid var(--ink);color:var(--ink)}
 .leader-bio .more:hover{color:var(--blue);border-color:var(--blue)}
 @media(max-width:899px){.leader{grid-template-columns:1fr}.leader-photo{max-width:280px}}
+
+/* Approach: fade the dot landscape toward the top so it stays clear of the text */
+.stepper .pin .wave{-webkit-mask-image:linear-gradient(to bottom,transparent 8%,#000 55%);mask-image:linear-gradient(to bottom,transparent 8%,#000 55%);opacity:.9}
