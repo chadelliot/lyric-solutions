@@ -612,3 +612,9 @@ html.loaded .promo{animation:promoIn .8s cubic-bezier(.2,.8,.2,1) .4s forwards}
 .badge img{position:absolute;left:50%;top:50%;width:44%;height:auto;transform:translate(-50%,-50%);border-radius:5px;box-shadow:0 3px 10px rgba(11,15,26,.25)}
 .badge text{font-size:9.6px}
 .badge{top:72px !important;right:3.2% !important}
+
+/* ================= round 14: badge fills the open space under "ONS"; blue sticker ================= */
+.badge{top:300px !important;right:10.5% !important;width:clamp(112px,9.4vw,148px) !important}
+.sticker{background:var(--blue)}
+.badge{top:392px !important;right:11% !important}
+.badge{top:calc(50% + 14px) !important}
