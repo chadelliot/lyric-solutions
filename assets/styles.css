@@ -427,3 +427,32 @@ html{overflow-x:clip}
 .vlist video.on{opacity:1}
 .fan{position:absolute !important}
 .cimg{filter:grayscale(1) contrast(1.05) brightness(1.55)}
+
+/* ================= round 5: unique sleeves, even row ================= */
+:root{--cw:clamp(120px,13vw,200px)}
+.fan{--step:calc(var(--cw) * 1.08);height:calc(var(--cw) * 1.2)}
+.cover{z-index:5 !important;transform:translate(calc(var(--x) * var(--step)),0) rotate(var(--r))}
+.cover:hover,.cover:focus-visible{z-index:40 !important;transform:translate(calc(var(--x) * var(--step)),-28px) rotate(0deg) scale(1.06)}
+.cimg.raw{filter:saturate(1.05) contrast(1.1)}
+.cbase{width:100%;height:100%}
+.grade{pointer-events:none}
+.cm.osw,.osw{font-family:'Oswald','Figtree',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+.osw.b{font-weight:700;letter-spacing:0}
+.cm.ser,.ser{font-family:'DM Serif Display',Georgia,serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+.cm.wide,.wide{font-family:'Figtree',sans-serif;font-weight:600;text-transform:uppercase}
+.tex{pointer-events:none}
+.tex-linen{mix-blend-mode:overlay;opacity:.6;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='l'><feTurbulence type='fractalNoise' baseFrequency='.012 .85' numOctaves='2' result='a'/><feTurbulence type='fractalNoise' baseFrequency='.85 .012' numOctaves='2' result='b'/><feBlend in='a' in2='b' mode='multiply'/><feColorMatrix values='1.8 0 0 0 -.4  1.8 0 0 0 -.4  1.8 0 0 0 -.4  0 0 0 0 1'/></filter><rect width='100%' height='100%' filter='url(%23l)'/></svg>");background-size:100% 100%}
+.tex-linen.strong{opacity:.85}
+.tex-paper{mix-blend-mode:multiply;opacity:.22;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.05' numOctaves='4'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .42  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>");background-size:100% 100%}
+.tex-halftone{mix-blend-mode:multiply;opacity:.4;background:radial-gradient(circle at 50% 50%,#000 0 34%,transparent 38%) 0 0/5px 5px}
+/* mobile: horizontally scrolling shelf that still hangs over the horizon */
+@media(max-width:899px){
+  :root{--cw:38vw}
+  .fan{display:flex;gap:14px;overflow-x:auto;padding:16px 22px 30px;height:auto;--step:0px;bottom:calc(var(--cw) * -.5);scroll-snap-type:x proximity;scrollbar-width:none}
+  .fan::-webkit-scrollbar{display:none}
+  .cover{position:relative;left:auto;bottom:auto;margin:0;flex:0 0 var(--cw);scroll-snap-align:center;transform:rotate(var(--r))}
+  .cover:hover{transform:rotate(var(--r))}
+  .clbl{display:none}
+}

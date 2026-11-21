@@ -9,3 +9,4 @@ Videos (Pexels, free for commercial use) in assets/media/video/:
   researcher-lab.mp4 (8863360), scientist-microscope.mp4 (32402606)
 Cover photos in assets/covers/ (Pexels photo ids): piano 37005816, console 4889280, mic 4988132,
   vinyl 6521626, crowd 38780318, guitar 2016810
+  wood.jpg  pexels photo 11098223 (scratched wood)
