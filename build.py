@@ -333,7 +333,7 @@ fan_items = ""
 TILT = [-4, 3, -2, 4, -3, 2]
 for n, (i, t, one, nk, li) in enumerate(SERVICES):
     fan_items += (f'<a class="cover" href="what-we-do.html#{i}" style="--x:{n-2.5:.2f};--r:{TILT[n]}deg" aria-label="{t}">'
-                  f'<span class="tilt">{cover_sleeve(n, i)}</span><span class="clbl">{t}</span></a>')
+                  f'<span class="tilt">{cover_sleeve(n, i)}</span><span class="clbl">{COVER_TITLE[i]}</span></a>')
 cards = fan_items
 
 badge = ('<div class="badge" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="c" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs>'
