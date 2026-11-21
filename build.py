@@ -399,7 +399,7 @@ home = f"""
   <div class="hero-art" aria-hidden="true"><i class="grunge"><i class="smoke a"></i><i class="smoke b"></i></i><i class="grain2"></i></div>
   <span class="sticker">CRM Tuned for Performance</span>
   <h1>Lyric Solutions</h1>
-  <p class="lede">Salesforce solutions that perform. Get out of spreadsheets and get in control of your business.</p>
+  <p class="lede">Salesforce solutions that perform. We’ve mastered the art of tuning your business, so every team plays in harmony.</p>
   <a class="pointer" href="what-we-do.html"><span>Flip through our catalog</span><svg viewBox="0 0 90 120" aria-hidden="true"><defs><filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs><g filter="url(#rough)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8C30 2 62 14 66 44C69 66 58 84 60 100" stroke-width="3.6"/><path d="M15 11C34 7 60 18 64 46C67 68 60 82 62 98" stroke-width="1.6" opacity=".55"/><path d="M42 84C50 90 56 98 61 108C67 98 74 90 82 82" stroke-width="3.6"/><path d="M44 87C51 92 57 100 62 106" stroke-width="1.5" opacity=".55"/></g></svg></a>
   {badge}
   <div class="fan">{cards}</div>
@@ -592,8 +592,11 @@ about = f"""
   <div class="val"><span class="k">2</span><h3>Craft over shortcuts</h3><p>Tuned, tested and trained, not just installed.</p></div>
   <div class="val"><span class="k">3</span><h3>Give back</h3><p>Through LyriCares we support causes our team believes in.</p></div>
 </div></section>
-<section class="leader"><div class="leader-photo">{art_notes([("quarter", 1, .5)], 200, 200, .9)}</div>
-<div><h3>Tony Bagdy</h3><p class="role">Lyric Solutions</p><p class="todo">Bio and title to come from Tony. Add a portrait to assets/ and swap the placeholder.</p></div></section>
+<section class="leader"><div class="leader-photo"><img src="assets/tony-bagdy.jpg" alt="Tony Bagdy, President of Lyric Solutions" width="400" height="400"></div>
+<div class="leader-bio"><p class="eyebrow-s">Leadership</p><h3>Tony Bagdy</h3><p class="role">President, Lyric Solutions</p>
+<p>Tony has led Lyric Solutions since 2019 and has been consulting on Salesforce since 2015. He is 4x Salesforce certified, and he guides and executes Salesforce CRM and marketing automation programs for mid-sized organizations, always with growth and efficiency in mind.</p>
+<p>Before Lyric, Tony was Chief Marketing Officer at Zacks Investment Management, where he led B2B marketing with a focus on Salesforce strategy and execution. Earlier he led digital strategy at Feeding America. He is based in Chicago and studied at Dickinson College.</p>
+<p><a class="more" href="https://www.linkedin.com/in/tonybagdy" target="_blank" rel="noopener">Connect with Tony on LinkedIn</a></p></div></section>
 <section class="clients" id="lyricares"><h2>LyriCares</h2><p class="sub">Causes we support.</p><div class="logo-grid">{cause_tiles}</div></section>
 """
 page("about.html", "About Lyric", "Lyric Solutions is an independent Salesforce agency serving healthcare and life sciences.", about, "about.html")

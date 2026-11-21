@@ -618,3 +618,16 @@ html.loaded .promo{animation:promoIn .8s cubic-bezier(.2,.8,.2,1) .4s forwards}
 .sticker{background:var(--blue)}
 .badge{top:392px !important;right:11% !important}
 .badge{top:calc(50% + 14px) !important}
+
+/* ================= round 15: sticker back to black; calmer approach wave ================= */
+.sticker{background:var(--ink)}
+.leader{grid-template-columns:340px 1fr;gap:48px;align-items:start}
+.leader-photo{padding:0;overflow:hidden;aspect-ratio:1;background:var(--soft)}
+.leader-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.leader-bio{max-width:640px}
+.leader-bio .eyebrow-s{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#5b6377;margin-bottom:10px}
+.leader-bio p{font-size:18px;font-weight:500;color:#2b3142;margin-top:14px}
+.leader-bio .role{margin-top:8px;font-weight:700;color:#5b6377;font-size:17px}
+.leader-bio .more{display:inline-block;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em;border-bottom:2px solid var(--ink);color:var(--ink)}
+.leader-bio .more:hover{color:var(--blue);border-color:var(--blue)}
+@media(max-width:899px){.leader{grid-template-columns:1fr}.leader-photo{max-width:280px}}

@@ -157,22 +157,17 @@
       wv.width = WW * wdpr; wv.height = WH * wdpr; wc.setTransform(wdpr, 0, 0, wdpr, 0, 0); wdraw(0);
     };
     var wdraw = function (t) {
-      // Sound as drifting particles: dots ride slow waveforms, with fainter companions that swell and settle.
+      // Calm sound-as-particles: two soft rows of dots riding slow, low waves.
       wc.clearRect(0, 0, WW, WH);
-      var mid = WH * 0.55, amp = WH * 0.15, step = 9;
-      layers.forEach(function (L, li) {
-        var r = 1.1 + (li === 0 ? 0.9 : li === 1 ? 0.5 : 0.2);
-        wc.fillStyle = L.c.replace(/[\d.]+\)$/, function (m) { return Math.min(parseFloat(m) * 1.5, 0.8) + ')'; });
-        for (var x = 0, i = 0; x <= WW; x += step, i++) {
-          var env = 0.3 + 0.7 * Math.abs(Math.sin(x * 0.0016 + t * 0.0001 + L.p));     // slow swelling envelope
-          var wave = Math.sin(x * L.f + t * L.s * 1.1 + L.p) * amp * L.a * env;
-          var y = mid + wave;
+      var mid = WH * 0.56, amp = WH * 0.09, step = 17;
+      var rows = [layers[0], layers[1]];
+      rows.forEach(function (L, li) {
+        wc.fillStyle = li === 0 ? 'rgba(150,182,236,.42)' : 'rgba(150,182,236,.2)';
+        var r = li === 0 ? 1.7 : 1.2;
+        for (var x = 0; x <= WW; x += step) {
+          var env = 0.45 + 0.55 * Math.abs(Math.sin(x * 0.0011 + t * 0.00006 + L.p));
+          var y = mid + Math.sin(x * L.f * 0.7 + t * L.s * 0.55 + L.p) * amp * L.a * env;
           wc.beginPath(); wc.arc(x, y, r, 0, 6.2832); wc.fill();
-          var drift = Math.sin(t * 0.00035 + i * 1.3 + L.p);
-          wc.globalAlpha = 0.45;
-          wc.beginPath(); wc.arc(x + drift * 2, y - wave * 0.28 + drift * 7, r * 0.75, 0, 6.2832); wc.fill();
-          wc.beginPath(); wc.arc(x - drift * 2, y + wave * 0.28 - drift * 7, r * 0.75, 0, 6.2832); wc.fill();
-          wc.globalAlpha = 1;
         }
       });
     };
