@@ -277,7 +277,7 @@ def page(filename, title, desc, body, active="", promo=True):
     <div class="foot-pills"><a class="pill solid" href="{CAL}" target="_blank" rel="noopener">Schedule time</a><a class="pill" href="tel:{PHONE.replace('-', '')}">{PHONE}</a></div>
     <div class="foot-cols">
       <div><h4>Explore</h4>{foot_nav}</div>
-      <div><h4>Services</h4><a href="what-we-do.html#implementation">Implementation</a><a href="what-we-do.html#managed">Managed Services</a><a href="what-we-do.html#marketing">Marketing Automation</a></div>
+      <div><h4>Services</h4><a href="service-implementation.html">Implementation</a><a href="service-managed.html">Managed Services</a><a href="service-marketing.html">Marketing Automation</a></div>
       <div><h4>Follow</h4><a href="https://www.linkedin.com/company/lyricsolutions/" target="_blank" rel="noopener">LinkedIn</a><a href="https://twitter.com/Lyric_Solutions" target="_blank" rel="noopener">Twitter</a></div>
     </div>
   </div>
@@ -332,7 +332,7 @@ import math
 fan_items = ""
 TILT = [-4, 3, -2, 4, -3, 2]
 for n, (i, t, one, nk, li) in enumerate(SERVICES):
-    fan_items += (f'<a class="cover" href="what-we-do.html#{i}" style="--x:{n-2.5:.2f};--r:{TILT[n]}deg" aria-label="{t}">'
+    fan_items += (f'<a class="cover" href="service-{i}.html" style="--x:{n-2.5:.2f};--r:{TILT[n]}deg" aria-label="{t}">'
                   f'<span class="tilt">{cover_sleeve(n, i)}</span><span class="clbl">{COVER_TITLE[i]}</span></a>')
 cards = fan_items
 
@@ -393,7 +393,7 @@ home = f"""
   {scatter(INK, 5, 22, 70, 170, (-3, 95), (1, 97), (.05, .09), "stack-notes")}
   <article class="sc dark first" data-dk>
     <div class="bg"></div>{bgnotes("#fff", 11, 4)}{edge(1)}
-    <div class="txt"><span class="lbl">Salesforce Implementation</span><h2>Where strategy meets Salesforce: the art of implementation</h2><p>We roadmap and execute the Salesforce piece of your growth plan, shaped around how your business really operates.</p><a class="go" href="what-we-do.html#implementation">See implementation</a></div>
+    <div class="txt"><span class="lbl">Salesforce Implementation</span><h2>Where strategy meets Salesforce: the art of implementation</h2><p>We roadmap and execute the Salesforce piece of your growth plan, shaped around how your business really operates.</p><a class="go" href="service-implementation.html">See implementation</a></div>
     <div class="panel">{anim}</div>
   </article>
   <div class="gap"></div>
@@ -405,7 +405,7 @@ home = f"""
   <div class="gap"></div>
   <article class="sc blue" data-dk>
     {bgnotes("#fff", 37, 4)}{edge(3)}
-    <div class="txt"><span class="lbl">Managed services</span><h2>Keep Salesforce in tune after launch</h2><p>Ongoing administration, support and improvement as your business changes.</p><a class="go" href="what-we-do.html#managed">See managed services</a></div>
+    <div class="txt"><span class="lbl">Managed services</span><h2>Keep Salesforce in tune after launch</h2><p>Ongoing administration, support and improvement as your business changes.</p><a class="go" href="service-managed.html">See managed services</a></div>
     <div class="panel media">{dash}{video("managed-services")}</div>
   </article>
 </section>
@@ -416,9 +416,9 @@ score_lines = "".join(f'<span class="ln" style="top:{y}px"></span>' for y in ln_
 score_items = ""
 for n, (i, t, one, nk, li) in enumerate(SERVICES):
     d = "down" if li <= 2 else "up"
-    score_items += (f'<a class="it" href="what-we-do.html#{i}" style="left:{n*100/6:.2f}%;top:{ln_y[li]-65}px" aria-label="{t}">'
+    score_items += (f'<a class="it" href="service-{i}.html" style="left:{n*100/6:.2f}%;top:{ln_y[li]-65}px" aria-label="{t}">'
                     f'{note_svg(nk, d, INK, BLUE)}</a>')
-caps = "".join(f'<a href="what-we-do.html#{s[0]}">{s[1]}<small>{s[2]}</small></a>' for s in SERVICES)
+caps = "".join(f'<a href="service-{s[0]}.html">{s[1]}<small>{s[2]}</small></a>' for s in SERVICES)
 home += f"""
 <section class="score-sec">
   <h2 class="reveal">One score, six movements</h2>
@@ -440,16 +440,84 @@ DESC = {
  "marketing": ("Marketing Cloud Account Engagement", "Marketing Cloud Account Engagement to align marketing and sales on one view of the customer."),
  "analysis": ("Advisory", "Independent analysis of your processes and an honest evaluation of the technology options before you commit."),
 }
-rows = "".join(f"""<article class="svc" id="{i}" style="--sc:{BLUE}"><div class="svc-l"><div class="svc-note">{art_notes([(nk, li, .5)], 200, 150, .75, "currentColor")}</div>
-<h3>{t}</h3><span class="cat">{DESC[i][0]}</span></div>
-<div class="svc-m"><p class="reveal">{DESC[i][1]}</p></div><div class="svc-r">{svc_anim(i, BLUE)}</div></article>"""
-               for n, (i, t, _, nk, li) in enumerate(SERVICES, 1))
+def album(n, sid, cls=""):
+    return (f'<a class="album {cls}" href="service-{sid}.html" style="--r:{TILT[n]}deg" aria-label="{COVER_TITLE[sid]}">'
+            f'<span class="tilt">{cover_sleeve(n, sid)}</span></a>')
+
+rows = "".join(f"""<article class="svc" id="{i}"><div class="svc-l"><h3><a href="service-{i}.html">{t}</a></h3><span class="cat">{DESC[i][0]}</span></div>
+<div class="svc-m"><p class="reveal">{DESC[i][1]}</p><a class="more" href="service-{i}.html">Learn more</a></div><div class="svc-r">{album(n, i)}</div></article>"""
+               for n, (i, t, _, nk, li) in enumerate(SERVICES))
 wwd = f"""
 <section class="page-hero"><h1>What we do</h1><p>Change management and process automation, with Salesforce at the core.</p></section>
 {rows}
 {inline_cta("Not sure which service fits? Start with a conversation.")}
 """
 page("what-we-do.html", "What We Do", "Salesforce implementation, platform app development, training, managed services, marketing automation and business analysis.", wwd, "what-we-do.html")
+
+# ---- one full page per service ------------------------------------------------------------
+PAGES = {
+ "implementation": dict(
+    tag="Roadmapped around your growth plan.",
+    intro="We roadmap and execute the Salesforce component of your growth plan: collaborative blueprinting, build, demonstrations and go-live, shaped around how your business actually operates.",
+    inc=["Business analysis and a Salesforce roadmap tied to your growth plan", "Collaborative blueprinting of requirements, data model and automation",
+         "Build and configuration of Salesforce around your process", "Working demonstrations with your team before anything goes live", "Go-live support and a handoff your people can run"],
+    fit=["You are ready to get out of spreadsheets and into one system", "Your current CRM no longer matches how your teams work", "You want Salesforce planned as part of a bigger growth plan"]),
+ "platform": dict(
+    tag="Custom apps on the Salesforce platform.",
+    intro="Custom applications and process automation built on the Salesforce platform, for the workflows a standard CRM was never designed to carry.",
+    inc=["Custom apps and objects designed around a specific workflow", "Process automation that removes manual hand-offs", "A clean data model your reports can rely on",
+         "Interfaces shaped for the people who use them every day", "Documentation so your admins can maintain what we build"],
+    fit=["A key process still lives in email and spreadsheets", "Standard Salesforce objects do not fit how you work", "You want automation without a pile of one-off workarounds"]),
+ "training": dict(
+    tag="For teams and admins.",
+    intro="Hands-on training so users adopt the system and admins can confidently run it day to day.",
+    inc=["Role-based training for the teams who use Salesforce", "Admin training so you can run and adjust the platform yourselves",
+         "Training built on your own configuration and data", "Quick-reference material your team can come back to"],
+    fit=["Adoption is lagging after a launch", "A new admin needs to get up to speed", "You want your team to feel in control of Salesforce"]),
+ "managed": dict(
+    tag="Ongoing admin and improvement.",
+    intro="Ongoing administration, support and improvements so Salesforce keeps pace as your business evolves.",
+    inc=["Day-to-day administration and user support", "A steady queue of improvements, prioritised with you",
+         "Housekeeping that keeps data and automation healthy", "A regular check-in so Salesforce keeps matching how you work"],
+    fit=["You do not have a full-time Salesforce admin", "Requests are piling up with nobody to own them", "You want Salesforce to keep improving after launch"]),
+ "marketing": dict(
+    tag="Marketing Cloud Account Engagement.",
+    intro="Marketing Cloud Account Engagement to align marketing and sales on one view of the customer.",
+    inc=["Account Engagement set up around your sales process", "Campaign and lead-handling automation that sales can trust",
+         "Shared reporting between marketing and sales", "Guidance on using the platform day to day"],
+    fit=["Marketing and sales work from different lists", "Leads are followed up inconsistently", "You want to see what marketing contributes to revenue"]),
+ "analysis": dict(
+    tag="Process analysis and tech evaluation.",
+    intro="Independent analysis of your processes and an honest evaluation of the technology options before you commit.",
+    inc=["Mapping of how work really flows through your organisation", "Clear findings on where time and information are lost",
+         "An independent comparison of technology options", "A recommendation you can take to your leadership"],
+    fit=["You are weighing Salesforce against other options", "You know something is broken but not exactly what", "You want a second opinion before a large investment"]),
+}
+STEPS = [("Listen", "We learn how your people actually work."), ("Blueprint", "We design the approach with your team and review it together."),
+         ("Compose", "We build and automate, then show you working results early."), ("Perform", "We launch, train and keep improving.")]
+
+for n, (i, t, one, nk, li) in enumerate(SERVICES):
+    pg = PAGES[i]
+    li_inc = "".join(f"<li>{x}</li>" for x in pg["inc"])
+    li_fit = "".join(f"<li>{x}</li>" for x in pg["fit"])
+    steps = "".join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in STEPS)
+    related = "".join(f'<div class="rel">{album(m, j, "sm")}<span>{COVER_TITLE[j]}</span></div>' for m, (j, *_r) in enumerate(SERVICES) if j != i)
+    body = f"""
+<section class="svc-hero">
+  <div class="sh-l"><p class="crumb"><a href="what-we-do.html">What We Do</a> / {COVER_TITLE[i]}</p><h1>{t}</h1><p class="tagline">{pg["tag"]}</p>
+    <div class="btns" style="justify-content:flex-start"><a class="btn dark" href="{CAL}" target="_blank" rel="noopener">Schedule time to talk</a><a class="btn line" href="what-we-do.html">All services</a></div></div>
+  <div class="sh-r"><div class="album big" style="--r:{TILT[n]}deg"><span class="tilt">{cover_sleeve(n, i)}</span></div></div>
+</section>
+<section class="svc-sec"><h2>Overview</h2><div><p class="lead">{pg["intro"]}</p></div></section>
+<section class="svc-sec alt"><h2>What’s included</h2><ul class="ticks">{li_inc}</ul></section>
+<section class="svc-sec"><h2>How it works</h2><ol class="steps">{steps}</ol></section>
+<section class="svc-sec alt"><h2>A good fit when</h2><div><ul class="ticks">{li_fit}</ul>
+  <p class="todo">Details to confirm with Tony: deliverables, typical timeline, plans and pricing, and a client example for this service.</p></div></section>
+<section class="svc-sec related"><h2>More from Lyric</h2><div class="rel-row">{related}</div></section>
+{inline_cta("Let’s talk about " + COVER_TITLE[i].lower() + ".")}
+"""
+    page(f"service-{i}.html", t, one + ". " + pg["intro"][:110], body, "what-we-do.html")
+
 
 # ------------------------------------------------------------ WHO WE HELP ---
 who = f"""

@@ -122,17 +122,23 @@
       wv.width = WW * wdpr; wv.height = WH * wdpr; wc.setTransform(wdpr, 0, 0, wdpr, 0, 0); wdraw(0);
     };
     var wdraw = function (t) {
+      // Sound as drifting particles: dots ride slow waveforms, with fainter companions that swell and settle.
       wc.clearRect(0, 0, WW, WH);
-      var mid = WH * 0.55, amp = WH * 0.16;
-      layers.forEach(function (L) {
-        wc.beginPath(); wc.lineWidth = L.w; wc.strokeStyle = L.c;
-        for (var x = 0; x <= WW; x += 6) {
-          var env = 0.35 + 0.65 * Math.abs(Math.sin(x * 0.0016 + t * 0.0004 + L.p));   // swelling envelope
-          var y = mid + Math.sin(x * L.f + t * L.s * 6 + L.p) * amp * L.a * env
-                      + Math.sin(x * L.f * 2.3 - t * 0.0009) * amp * 0.12 * L.a;
-          if (x === 0) wc.moveTo(x, y); else wc.lineTo(x, y);
+      var mid = WH * 0.55, amp = WH * 0.15, step = 9;
+      layers.forEach(function (L, li) {
+        var r = 1.1 + (li === 0 ? 0.9 : li === 1 ? 0.5 : 0.2);
+        wc.fillStyle = L.c.replace(/[\d.]+\)$/, function (m) { return Math.min(parseFloat(m) * 1.5, 0.8) + ')'; });
+        for (var x = 0, i = 0; x <= WW; x += step, i++) {
+          var env = 0.3 + 0.7 * Math.abs(Math.sin(x * 0.0016 + t * 0.0001 + L.p));     // slow swelling envelope
+          var wave = Math.sin(x * L.f + t * L.s * 1.1 + L.p) * amp * L.a * env;
+          var y = mid + wave;
+          wc.beginPath(); wc.arc(x, y, r, 0, 6.2832); wc.fill();
+          var drift = Math.sin(t * 0.00035 + i * 1.3 + L.p);
+          wc.globalAlpha = 0.45;
+          wc.beginPath(); wc.arc(x + drift * 2, y - wave * 0.28 + drift * 7, r * 0.75, 0, 6.2832); wc.fill();
+          wc.beginPath(); wc.arc(x - drift * 2, y + wave * 0.28 - drift * 7, r * 0.75, 0, 6.2832); wc.fill();
+          wc.globalAlpha = 1;
         }
-        wc.stroke();
       });
     };
     new IntersectionObserver(function (es) { wvis = es[0].isIntersecting; }, { threshold: 0 }).observe(wv);
