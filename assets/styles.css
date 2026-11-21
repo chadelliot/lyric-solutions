@@ -605,3 +605,10 @@ html.loaded .promo{animation:promoIn .8s cubic-bezier(.2,.8,.2,1) .4s forwards}
 .hero-art .smoke.a{opacity:.3}
 .hero-art .smoke.b{opacity:.2}
 .hero-art .grunge{-webkit-mask-image:linear-gradient(to top,#000 0,rgba(0,0,0,.65) 24%,transparent 48%);mask-image:linear-gradient(to top,#000 0,rgba(0,0,0,.65) 24%,transparent 48%)}
+
+/* ================= round 13: partner badge in the spinning ring ================= */
+.badge{width:clamp(92px,7.8vw,122px) !important}
+.badge::after{display:none}
+.badge img{position:absolute;left:50%;top:50%;width:44%;height:auto;transform:translate(-50%,-50%);border-radius:5px;box-shadow:0 3px 10px rgba(11,15,26,.25)}
+.badge text{font-size:9.6px}
+.badge{top:72px !important;right:3.2% !important}

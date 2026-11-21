@@ -343,7 +343,7 @@ for n, (i, t, one, nk, li) in enumerate(SERVICES):
 cards = fan_items
 
 badge = ('<div class="badge" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="c" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs>'
-         '<text><textPath href="#c" textLength="236" lengthAdjust="spacing">THE ART OF IMPLEMENTATION · </textPath></text></svg></div>')
+         '<text><textPath href="#c" textLength="236" lengthAdjust="spacing">CERTIFIED SALESFORCE PARTNER · </textPath></text></svg><img src="assets/salesforce-partner.png" alt="" width="60" height="64"></div>')
 
 # Animated "strategy to launch" roadmap for the first stack card
 anim = """<svg class="roadmap" viewBox="0 0 400 300" aria-hidden="true">
@@ -396,10 +396,10 @@ HERO_EQ = f'<svg class="eq" viewBox="0 0 672 150" preserveAspectRatio="xMaxYMax 
 home = f"""
 <div class="hero-wrap">
 <section class="hero">
-  <div class="hero-art" aria-hidden="true">{HERO_REC}<i class="grunge"><i class="smoke a"></i><i class="smoke b"></i></i><i class="grain2"></i></div>
+  <div class="hero-art" aria-hidden="true"><i class="grunge"><i class="smoke a"></i><i class="smoke b"></i></i><i class="grain2"></i></div>
   <span class="sticker">CRM Tuned for Performance</span>
   <h1>Lyric Solutions</h1>
-  <div class="lede-row"><img class="sfp" src="assets/salesforce-partner.png" alt="Salesforce Partner" width="62" height="66"><p class="lede">Salesforce solutions that perform. Get out of spreadsheets and get in control of your business.</p></div>
+  <p class="lede">Salesforce solutions that perform. Get out of spreadsheets and get in control of your business.</p>
   <a class="pointer" href="what-we-do.html"><span>Flip through our catalog</span><svg viewBox="0 0 90 120" aria-hidden="true"><defs><filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs><g filter="url(#rough)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8C30 2 62 14 66 44C69 66 58 84 60 100" stroke-width="3.6"/><path d="M15 11C34 7 60 18 64 46C67 68 60 82 62 98" stroke-width="1.6" opacity=".55"/><path d="M42 84C50 90 56 98 61 108C67 98 74 90 82 82" stroke-width="3.6"/><path d="M44 87C51 92 57 100 62 106" stroke-width="1.5" opacity=".55"/></g></svg></a>
   {badge}
   <div class="fan">{cards}</div>
