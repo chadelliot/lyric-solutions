@@ -1,0 +1,5 @@
+Photos from Pexels (free for commercial use, no attribution required):
+  hc-doctors-laptop.jpg        pexels.com/photo/medical-professionals-using-a-laptop-7800551/
+  hc-doctors-devices.jpg       pexels.com/photo/medical-professionals-looking-at-the-screen-of-the-tablet-while-sitting-next-to-each-other-5327655/
+  ls-scientist-microscope.jpg  pexels.com/photo/scientist-in-lab-coat-using-microscope-and-laptop-8940359/ (id 8940359)
+  ls-scientists-computer.jpg   pexels.com/photo/two-scientists-in-lab-coats-working-on-a-computer-8532869/ (id 8532869; currently unused)

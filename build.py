@@ -63,7 +63,7 @@ def note_svg(kind, d="up", c=INK, c2=BLUE, style=""):
     return (f'<svg viewBox="-25 0 110 140" aria-hidden="true" style="{style}">'
             f'{note_inner(kind, d, c, c2)}</svg>')
 
-def art_notes(items, w=200, h=140, s=0.6):
+def art_notes(items, w=200, h=140, s=0.6, c2=BLUE):
     """Five staff lines with notes sitting on them. items: (kind, line 0-4, x fraction)."""
     ys = [h * (0.18 + 0.16 * i) for i in range(5)]
     ls = "".join(f'<line x1="0" x2="{w}" y1="{y:.0f}" y2="{y:.0f}" stroke="currentColor" stroke-width="1.4" opacity=".5"/>' for y in ys)
@@ -71,7 +71,7 @@ def art_notes(items, w=200, h=140, s=0.6):
     out = ""
     for kind, li, xf in items:
         d = "down" if li <= 2 else "up"
-        inner = note_inner(kind, d, "currentColor", BLUE)
+        inner = note_inner(kind, d, "currentColor", c2)
         out += (f'<svg x="{w*xf - wn/2:.0f}" y="{ys[li] - hn/2:.0f}" width="{wn:.0f}" height="{hn:.0f}" '
                 f'viewBox="-25 0 110 140" overflow="visible">{inner}</svg>')
     return f'<svg viewBox="0 0 {w} {h}" aria-hidden="true">{ls}{out}</svg>'
@@ -132,7 +132,70 @@ SERVICES = [
     ("analysis", "Business Analysis & Tech Evaluation", "Process analysis and tech evaluation", "pair", 2),
 ]
 
-def page(filename, title, desc, body, active=""):
+
+# Album-cover colours: break the brand palette on purpose and follow each service across the site.
+COLOR = {"implementation": "#F25C3B", "platform": "#7B5CF0", "training": "#1FB58F",
+         "managed": "#F2B632", "marketing": "#E8478B", "analysis": "#2F8BEA"}
+COVER_TITLE = {"implementation": "Implementation", "platform": "Platform Apps", "training": "Training",
+               "managed": "Managed Services", "marketing": "Marketing Automation", "analysis": "Business Analysis"}
+
+def shade(hex_, f):
+    r, g, b = (int(hex_[i:i + 2], 16) for i in (1, 3, 5))
+    if f <= 1:
+        r, g, b = (int(v * f) for v in (r, g, b))
+    else:
+        t = f - 1
+        r, g, b = (int(v + (255 - v) * t) for v in (r, g, b))
+    return f"#{r:02x}{g:02x}{b:02x}"
+
+def cover(n, sid, nk, li, color):
+    """A square 'album cover' for a service."""
+    dark, light = shade(color, .72), shade(color, 1.4)
+    decor = [
+        f'<circle cx="150" cy="150" r="84" fill="{dark}"/>',
+        "".join(f'<rect x="{-40+i*34}" y="-20" width="14" height="260" fill="{dark}" transform="rotate(25 100 100)"/>' for i in range(8)),
+        f'<path d="M20 112a80 80 0 0 1 160 0z" fill="{dark}"/>',
+        "".join(f'<circle cx="52" cy="160" r="{r}" fill="none" stroke="{dark}" stroke-width="12"/>' for r in (30, 56, 82, 108)),
+        "".join(f'<circle cx="{14+x*22}" cy="{14+y*22}" r="3" fill="{light}" opacity=".55"/>' for x in range(9) for y in range(9)),
+        f'<path d="M200 0V200H0z" fill="{dark}" opacity=".6"/>',
+    ][n % 6]
+    ys = [58 + 14 * k for k in range(5)]
+    lines = "".join(f'<line x1="0" x2="200" y1="{y}" y2="{y}" stroke="#fff" stroke-width="1.5" opacity=".6"/>' for y in ys)
+    d = "down" if li <= 2 else "up"
+    nt = (f'<svg x="56" y="{ys[li]-56}" width="88" height="112" viewBox="-25 0 110 140" overflow="visible">'
+          f'{note_inner(nk, d, "#ffffff", "#ffffff")}</svg>')
+    words = COVER_TITLE[sid].upper().split()
+    lines_t = [" ".join(words[:1]), " ".join(words[1:])] if len(words) > 1 else [words[0]]
+    ttl = "".join(f'<tspan x="14" y="{158 + 20*k}">{t}</tspan>' for k, t in enumerate(lines_t) if t)
+    return (f'<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="{color}"/>{decor}{lines}{nt}'
+            f'<text x="14" y="22" class="ct">LYRIC SOLUTIONS</text><text x="186" y="22" text-anchor="end" class="ct">0{n+1}</text>'
+            f'<text class="cn">{ttl}</text></svg>')
+
+def svc_anim(sid, color):
+    """Small, simple looping animation per service (colour comes from --c)."""
+    o = f'<svg class="an" style="--c:{color}" viewBox="0 0 320 220" aria-hidden="true">'
+    if sid == "implementation":
+        p = "M30 170C80 170 80 60 140 60S200 160 250 160S290 80 295 50"
+        nodes = "".join(f'<circle class="an-n n{k}" cx="{x}" cy="{y}" r="9"/>' for k, (x, y) in enumerate([(30, 170), (140, 60), (250, 160), (295, 50)]))
+        return (o + f'<path d="{p}" class="an-ghost"/><path id="p-{sid}" class="an-draw" pathLength="1" d="{p}"/>{nodes}'
+                f'<circle r="7" class="an-dot"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.75;1"><mpath href="#p-{sid}"/></animateMotion></circle></svg>')
+    if sid == "platform":
+        sq = "".join(f'<rect class="an-sq" style="animation-delay:{(i%3 + i//3)*.35:.2f}s" x="{80+(i%3)*62}" y="{28+(i//3)*58}" width="52" height="48" rx="10"/>' for i in range(9))
+        return o + sq + "</svg>"
+    if sid == "training":
+        people = "".join(f'<g class="an-p" style="animation-delay:{k*.5}s"><circle cx="{x}" cy="86" r="16"/><path d="M{x-26} 150a26 26 0 0 1 52 0z"/></g>' for k, x in enumerate((80, 160, 240)))
+        return o + '<circle class="an-ring" cx="160" cy="118" r="30"/><circle class="an-ring r2" cx="160" cy="118" r="30"/>' + people + "</svg>"
+    if sid == "managed":
+        return (o + '<circle class="an-spin" cx="160" cy="110" r="68"/><circle class="an-spin rev" cx="160" cy="110" r="44"/>'
+                '<path class="an-check" pathLength="1" d="M136 112l17 17 33-37"/></svg>')
+    if sid == "marketing":
+        dots = "".join(f'<circle class="an-fly" style="--dx:{dx}px;--dy:{dy}px;animation-delay:{k*.3}s" cx="160" cy="110" r="6"/>'
+                       for k, (dx, dy) in enumerate([(120, 0), (84, 84), (0, 96), (-84, 84), (-120, 0), (-84, -84), (0, -96), (84, -84)]))
+        return o + '<circle class="an-ring" cx="160" cy="110" r="26"/><circle class="an-ring r2" cx="160" cy="110" r="26"/>' + dots + '<circle class="an-core" cx="160" cy="110" r="22"/></svg>'
+    bars = "".join(f'<rect class="an-bar" style="animation-delay:{k*.2}s" x="{48+k*40}" y="{180-h}" width="26" height="{h}" rx="4"/>' for k, h in enumerate([50, 90, 70, 120, 100, 140]))
+    return o + bars + '<line x1="30" x2="290" y1="181" y2="181" class="an-ghost"/><rect class="an-scan" x="30" y="30" width="3" height="152"/></svg>'
+
+def page(filename, title, desc, body, active="", promo=True):
     nav = "".join(f'<a href="{h}" class="{"on" if h == active else ""}">{l}</a>' for h, l in NAV)
     nav += f'<a class="talk" href="{CAL}" target="_blank" rel="noopener">Let’s Talk</a>'
     foot_nav = "".join(f'<a href="{h}">{l}</a>' for h, l in NAV)
@@ -155,6 +218,7 @@ def page(filename, title, desc, body, active=""):
   <button class="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
 </header>
 <div class="piano" aria-hidden="true"></div>
+{PROMO if promo else ""}
 <main>
 {body}
 </main>
@@ -177,6 +241,11 @@ def page(filename, title, desc, body, active=""):
 </html>"""
     with open(os.path.join(ROOT, filename), "w") as f:
         f.write(html)
+
+PROMO = (f'<aside class="promo" id="promo" aria-label="Schedule an intro call"><button class="x" type="button" aria-label="Dismiss">×</button>'
+         f'<div class="pc">{cover(0, "implementation", "quarter", 2, COLOR["implementation"])}</div>'
+         f'<div class="pt"><p class="pe">Free intro call</p><h2>Let’s tune your Salesforce</h2>'
+         f'<a class="pcta" href="{CAL}" target="_blank" rel="noopener">Schedule time</a></div></aside>')
 
 def inline_cta(h="Looking for a Salesforce team that speaks your language?"):
     return f'<section class="cta-inline" data-dk><h2>{h}</h2><a class="btn" href="{CAL}" target="_blank" rel="noopener">Schedule time to talk</a></section>'
@@ -210,11 +279,15 @@ def video(name):
             f'<source src="assets/media/{name}.mp4" type="video/mp4"></video>')
 
 # ---------------------------------------------------------------- HOME ------
-card_x = {"quarter": .5, "eighth": .5, "half": .5, "whole": .5, "sixteenth": .5, "pair": .5}
-cards = "".join(
-    f'<a class="card" href="what-we-do.html#{i}"><div class="art">{art_notes([(nk, li, .5)])}</div>'
-    f'<span class="num">0{n}</span><h3>{t}</h3><p>{one}</p></a>'
-    for n, (i, t, one, nk, li) in enumerate(SERVICES, 1))
+import math
+fan_items = ""
+for n, (i, t, one, nk, li) in enumerate(SERVICES):
+    k = n - 2.5
+    x, y, r = k, (abs(k) ** 2) * 2.2, k * 8
+    z = 20 - int(abs(k) * 3)
+    fan_items += (f'<a class="cover" href="what-we-do.html#{i}" style="--x:{x:.2f};--y:{y:.1f};--r:{r:.1f}deg;z-index:{z}" aria-label="{t}">'
+                  f'{cover(n, i, nk, li, COLOR[i])}<span class="clbl">{t}</span></a>')
+cards = fan_items
 
 badge = ('<div class="badge" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="c" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs>'
          '<text><textPath href="#c" textLength="236" lengthAdjust="spacing">THE ART OF IMPLEMENTATION · </textPath></text></svg></div>')
@@ -261,11 +334,11 @@ home = f"""
 <div class="hero-wrap">
 <section class="hero">
   <span class="sticker">CRM Tuned for Performance</span>
-  <h1>Lyric Solutions</h1>
+  <h1 class="ol" aria-label="Lyric Solutions"><span class="fill">Lyric Solutions</span><span class="out" aria-hidden="true">Lyric Solutions</span></h1>
   <p class="lede">Salesforce solutions that perform. Get out of spreadsheets and get in control of your business.</p>
   <div class="btns"><a class="btn dark" href="{CAL}" target="_blank" rel="noopener">Schedule time to talk</a><a class="btn line" href="what-we-do.html">Explore our expertise</a></div>
   {badge}
-  <div class="cards">{cards}</div>
+  <div class="fan">{cards}</div>
 </section>
 <div class="tail"></div>
 </div>
@@ -281,7 +354,7 @@ home = f"""
   <article class="sc light">
     {bgnotes(INK, 23, 4)}{edge(2)}
     <div class="txt"><span class="lbl">Industry focus</span><h2>Built for healthcare and life sciences</h2><p>Complex relationships, regulated data and long cycles: Salesforce tuned for the people who run them.</p><a class="go" href="who-we-help.html">Who we help</a></div>
-    <div class="panel media">{ecg}{video("healthcare-life-sciences")}</div>
+    <div class="panel media"><img class="slide" src="assets/media/hc-doctors-devices.jpg" alt="Healthcare professionals collaborating on a laptop and tablet" loading="lazy"><img class="slide s2" src="assets/media/ls-scientist-microscope.jpg" alt="Scientist working at a microscope with a laptop beside her" loading="lazy">{video("healthcare-life-sciences")}</div>
   </article>
   <div class="gap"></div>
   <article class="sc blue" data-dk>
@@ -298,7 +371,7 @@ score_items = ""
 for n, (i, t, one, nk, li) in enumerate(SERVICES):
     d = "down" if li <= 2 else "up"
     score_items += (f'<a class="it" href="what-we-do.html#{i}" style="left:{n*100/6:.2f}%;top:{ln_y[li]-65}px" aria-label="{t}">'
-                    f'{note_svg(nk, d, INK, BLUE)}</a>')
+                    f'{note_svg(nk, d, COLOR[i], COLOR[i])}</a>')
 caps = "".join(f'<a href="what-we-do.html#{s[0]}">{s[1]}<small>{s[2]}</small></a>' for s in SERVICES)
 home += f"""
 <section class="score-sec">
@@ -321,8 +394,9 @@ DESC = {
  "marketing": ("Marketing Cloud Account Engagement", "Marketing Cloud Account Engagement to align marketing and sales on one view of the customer."),
  "analysis": ("Advisory", "Independent analysis of your processes and an honest evaluation of the technology options before you commit."),
 }
-rows = "".join(f"""<article class="svc" id="{i}"><div><span class="k">{n:02d}</span><span class="cat">{DESC[i][0]}</span></div>
-<div><h3 class="reveal">{t}</h3><p class="reveal">{DESC[i][1]}</p></div><div class="ill">{art_notes([(nk, li, .5)])}</div></article>"""
+rows = "".join(f"""<article class="svc" id="{i}" style="--sc:{COLOR[i]}"><div class="svc-l"><div class="svc-note">{art_notes([(nk, li, .5)], 200, 150, .75, "currentColor")}</div>
+<h3>{t}</h3><span class="cat">{DESC[i][0]}</span></div>
+<div class="svc-m"><p class="reveal">{DESC[i][1]}</p></div><div class="svc-r">{svc_anim(i, COLOR[i])}</div></article>"""
                for n, (i, t, _, nk, li) in enumerate(SERVICES, 1))
 wwd = f"""
 <section class="page-hero"><h1>What we do</h1><p>Change management and process automation, with Salesforce at the core.</p></section>
@@ -337,12 +411,12 @@ who = f"""
 <section class="industry" id="healthcare">
   <div><span class="k">01</span><h2>Healthcare</h2></div>
   <div><p>Clinics and healthcare organizations run on relationships, referrals and process. We tune Salesforce to the way care teams, front offices and growth teams actually work.</p><p class="todo">Content to be confirmed with Tony: healthcare use cases, outcomes and a client story.</p></div>
-  <div class="ill">{art_notes([("pair", 1, .3), ("quarter", 3, .7)])}</div>
+  <div class="ph"><img src="assets/media/hc-doctors-laptop.jpg" alt="Two healthcare professionals reviewing a record on a laptop" loading="lazy"></div>
 </section>
 <section class="industry alt" id="life-sciences" data-dk>
   <div><span class="k">02</span><h2>Life sciences</h2></div>
   <div><p>Life sciences companies need CRM that respects complex sales cycles, stakeholders and data. We build Salesforce around the way your products reach the people who need them.</p><p class="todo">Content to be confirmed with Tony: life sciences use cases, outcomes and a client story.</p></div>
-  <div class="ill">{art_notes([("half", 2, .3), ("eighth", 0, .7)])}</div>
+  <div class="ph"><img src="assets/media/ls-scientist-microscope.jpg" alt="Scientist at a microscope with a laptop showing sample data" loading="lazy"></div>
 </section>
 {clients_block()}
 {inline_cta()}
@@ -362,7 +436,7 @@ heads = "".join(f'<h3 class="{"on" if i == 0 else ""}">{a}</h3>' for i, (a, *_) 
 paras = "".join(f'<p class="{"on" if i == 0 else ""}"><strong style="display:block;color:#6e9be0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px">{b}</strong>{c}</p>' for i, (_, b, c, _) in enumerate(steps))
 appr = f"""
 <section class="page-hero"><h1>Our approach</h1><p>A good score is written with the whole ensemble in the room.</p></section>
-<section class="stepper" id="stepper" data-steps="4"><div class="pin" data-dk>
+<section class="stepper" id="stepper" data-steps="4"><div class="pin" data-dk><canvas class="wave" aria-hidden="true"></canvas>
   <div><div class="num"><div class="strip">{nums}</div></div><div class="shape">{shp}</div></div>
   <div class="body">{heads}{paras}<div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
 </div></section>
@@ -401,7 +475,7 @@ contact = f"""
   <h4>Follow</h4><a href="https://www.linkedin.com/company/lyricsolutions/" target="_blank" rel="noopener">LinkedIn</a><a href="https://twitter.com/Lyric_Solutions" target="_blank" rel="noopener">Twitter</a></div>
 </section>
 """
-page("contact.html", "Let’s Talk", "Schedule time with Lyric Solutions.", contact)
+page("contact.html", "Let’s Talk", "Schedule time with Lyric Solutions.", contact, promo=False)
 
 os.makedirs(os.path.join(ROOT, "assets/media"), exist_ok=True)
 os.makedirs(os.path.join(ROOT, "assets/clients"), exist_ok=True)

@@ -54,9 +54,68 @@
   window.addEventListener('resize', tint); tint();
 
   // piano stays clear of the last section (and therefore the footer's own keys)
-  var lastSec = main && main.lastElementChild, pnl = $('.piano');
-  if (lastSec && pnl) {
-    new IntersectionObserver(function (es) { pnl.classList.toggle('hide', es[0].isIntersecting); }, { threshold: 0 }).observe(lastSec);
+  var lastSec = main && main.lastElementChild, pnl = $('.piano'), promo = $('#promo');
+  if (lastSec && (pnl || promo)) {
+    new IntersectionObserver(function (es) {
+      if (pnl) pnl.classList.toggle('hide', es[0].isIntersecting);
+      if (promo) promo.classList.toggle('hide', es[0].isIntersecting);
+    }, { threshold: 0 }).observe(lastSec);
+  }
+
+  // CTA pop-up: dismissible for the session
+  if (promo) {
+    try { if (sessionStorage.getItem('promoX')) promo.classList.add('gone'); } catch (e) {}
+    var px = $('.x', promo);
+    if (px) px.addEventListener('click', function () {
+      promo.classList.add('gone'); try { sessionStorage.setItem('promoX', '1'); } catch (e) {}
+    });
+  }
+
+  // previous stack card's notes fade away as the next card slides in
+  var cardsAll = $$('.sc');
+  if (cardsAll.length > 1) {
+    var fade = function () {
+      var vh = window.innerHeight;
+      for (var i = 0; i < cardsAll.length - 1; i++) {
+        var top = cardsAll[i + 1].getBoundingClientRect().top;
+        var f = 1 - Math.min(Math.max((vh * 0.95 - top) / (vh * 0.6), 0), 1);
+        cardsAll[i].style.setProperty('--f', f.toFixed(3));
+      }
+    };
+    window.addEventListener('scroll', fade, { passive: true }); window.addEventListener('resize', fade); fade();
+  }
+
+  // Approach: layered sound wave behind the pinned stage
+  var wv = $('.pin .wave');
+  if (wv) {
+    var wc = wv.getContext('2d'), WW = 0, WH = 0, wdpr = Math.min(window.devicePixelRatio || 1, 2), wvis = true;
+    var layers = [
+      { a: 0.9, f: 0.0085, s: 0.0011, c: 'rgba(110,155,224,.52)', w: 1.8, p: 0 },
+      { a: 0.65, f: 0.0125, s: -0.0016, c: 'rgba(110,155,224,.34)', w: 1.4, p: 1.7 },
+      { a: 0.45, f: 0.019, s: 0.0021, c: 'rgba(160,190,240,.24)', w: 1.2, p: 3.1 },
+      { a: 0.3, f: 0.03, s: -0.0027, c: 'rgba(160,190,240,.16)', w: 1, p: 4.6 }
+    ];
+    var wsize = function () {
+      var r = wv.getBoundingClientRect(); WW = r.width; WH = r.height;
+      wv.width = WW * wdpr; wv.height = WH * wdpr; wc.setTransform(wdpr, 0, 0, wdpr, 0, 0); wdraw(0);
+    };
+    var wdraw = function (t) {
+      wc.clearRect(0, 0, WW, WH);
+      var mid = WH * 0.55, amp = WH * 0.16;
+      layers.forEach(function (L) {
+        wc.beginPath(); wc.lineWidth = L.w; wc.strokeStyle = L.c;
+        for (var x = 0; x <= WW; x += 6) {
+          var env = 0.35 + 0.65 * Math.abs(Math.sin(x * 0.0016 + t * 0.0004 + L.p));   // swelling envelope
+          var y = mid + Math.sin(x * L.f + t * L.s * 6 + L.p) * amp * L.a * env
+                      + Math.sin(x * L.f * 2.3 - t * 0.0009) * amp * 0.12 * L.a;
+          if (x === 0) wc.moveTo(x, y); else wc.lineTo(x, y);
+        }
+        wc.stroke();
+      });
+    };
+    new IntersectionObserver(function (es) { wvis = es[0].isIntersecting; }, { threshold: 0 }).observe(wv);
+    window.addEventListener('resize', wsize); wsize();
+    if (!reduce) (function wloop(now) { if (wvis) wdraw(now); requestAnimationFrame(wloop); })(0);
   }
 
   // ---------- playable piano ----------
