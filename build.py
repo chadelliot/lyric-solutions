@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Builds the static Lyric Solutions site. Run: python3 build.py  then  python3 -m http.server 8123"""
-import os, re, random
+import os, re, random, time
+VER = int(time.time())
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CAL = "https://calendly.com/lyricsolutions/introductions_and_salesforce_plans"
@@ -257,10 +258,12 @@ def page(filename, title, desc, body, active="", promo=True):
 <meta name="description" content="{desc}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css">
-<script defer src="assets/main.js"></script>
+<script>try{{if(sessionStorage.getItem("lsSeen"))document.documentElement.classList.add("no-loader")}}catch(e){{}}</script>
+<link rel="stylesheet" href="assets/styles.css?v={VER}">
+<script defer src="assets/main.js?v={VER}"></script>
 </head>
 <body>
+<div id="loader" aria-hidden="true"><div class="vinyl"><svg class="v-disc" viewBox="0 0 200 200"><circle cx="100" cy="100" r="99" fill="#0b0b10"/><circle cx="100" cy="100" r="34" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width=".7"/><circle cx="100" cy="100" r="38" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width=".7"/><circle cx="100" cy="100" r="42" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width=".7"/><circle cx="100" cy="100" r="46" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width=".7"/><circle cx="100" cy="100" r="50" fill="none" stroke="rgba(255,255,255,0.13)" stroke-width=".7"/><circle cx="100" cy="100" r="54" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width=".7"/><circle cx="100" cy="100" r="58" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width=".7"/><circle cx="100" cy="100" r="62" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width=".7"/><circle cx="100" cy="100" r="66" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width=".7"/><circle cx="100" cy="100" r="70" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width=".7"/><circle cx="100" cy="100" r="74" fill="none" stroke="rgba(255,255,255,0.13)" stroke-width=".7"/><circle cx="100" cy="100" r="78" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width=".7"/><circle cx="100" cy="100" r="82" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width=".7"/><circle cx="100" cy="100" r="86" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width=".7"/><circle cx="100" cy="100" r="90" fill="none" stroke="rgba(255,255,255,0.13)" stroke-width=".7"/><circle cx="100" cy="100" r="94" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width=".7"/><circle cx="100" cy="100" r="30" fill="#0d3f88"/><circle cx="100" cy="100" r="26" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".7"/><text x="100" y="97" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="900" font-size="7.5" fill="#fff">LYRIC</text><text x="100" y="106" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="900" font-size="7.5" fill="#fff">SOLUTIONS</text><circle cx="100" cy="100" r="2.6" fill="#0b0b10"/></svg><i class="v-sheen"></i></div><p class="pct"><span id="pct">0</span>%</p></div><noscript><style>#loader{{display:none}}</style></noscript>
 <header class="site-header">
   <a class="logo" href="index.html" aria-label="Lyric Solutions home"><img src="assets/logo.png" alt="Lyric Solutions — CRM Tuned for Performance"></a>
   <nav class="main-nav" id="nav">{nav}</nav>
@@ -381,9 +384,9 @@ home = f"""
 <div class="hero-wrap">
 <section class="hero">
   <span class="sticker">CRM Tuned for Performance</span>
-  <h1 class="ol" aria-label="Lyric Solutions"><span class="fill">Lyric Solutions</span><span class="out" aria-hidden="true">Lyric Solutions</span></h1>
+  <h1>Lyric Solutions</h1>
   <p class="lede">Salesforce solutions that perform. Get out of spreadsheets and get in control of your business.</p>
-  <div class="btns"><a class="btn dark" href="{CAL}" target="_blank" rel="noopener">Schedule time to talk</a><a class="btn line" href="what-we-do.html">Explore our expertise</a></div>
+  <a class="pointer" href="what-we-do.html"><span>Flip through our catalog</span><svg viewBox="0 0 80 110" aria-hidden="true"><path d="M14 6C46 8 72 38 62 92" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M47 76L62 96L76 74" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   {badge}
   <div class="fan">{cards}</div>
 </section>

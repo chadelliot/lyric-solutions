@@ -525,3 +525,29 @@ html{overflow-x:clip}
 .rel{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .rel span{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.03em}
 @media(max-width:899px){.svc-sec{grid-template-columns:1fr;gap:20px}}
+
+/* ================= round 9: catalog arrow, loader ================= */
+.pointer{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink)}
+.pointer:hover{color:var(--blue)}
+.pointer svg{width:50px;height:72px;animation:bob 2.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.pointer svg{animation:none}}
+/* promo appears right after the loader finishes */
+.promo{animation:none;transform:translateY(160%)}
+html.loaded .promo{animation:promoIn .8s cubic-bezier(.2,.8,.2,1) .4s forwards}
+/* vinyl loader */
+#loader{position:fixed;inset:0;z-index:200;background:#0b0f1a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;transition:opacity .7s ease,visibility .7s}
+#loader.done{opacity:0;visibility:hidden}
+.no-loader #loader{display:none}
+.vinyl{position:relative;width:min(210px,52vw);aspect-ratio:1;border-radius:50%;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.v-disc{display:block;width:100%;height:100%;animation:vspin 1.8s linear infinite}  /* 33⅓ rpm */
+@keyframes vspin{to{transform:rotate(360deg)}}
+.v-sheen{position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 15deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.16) 24deg,rgba(255,255,255,0) 58deg,rgba(255,255,255,0) 180deg,rgba(255,255,255,.12) 204deg,rgba(255,255,255,0) 238deg)}
+.pct{color:#fff;font:800 14px var(--font);letter-spacing:.24em}
+.vinyl{box-shadow:0 0 0 2px rgba(255,255,255,.12),0 0 0 8px rgba(255,255,255,.04),0 24px 60px rgba(0,0,0,.6)}
+#loader{background:#10141f}
+.promo{background:#fff;color:var(--ink);width:min(340px,calc(100vw - 32px));bottom:14px;box-shadow:0 14px 40px rgba(11,15,26,.35)}
+.promo .pe{color:#5b6377}
+.promo .pcta{background:var(--ink);color:#fff}.promo .pcta:hover{background:var(--blue);color:#fff}
+.promo .x{color:var(--ink)}

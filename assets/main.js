@@ -3,6 +3,41 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  // ---------- vinyl loader: spins at 33⅓ rpm until everything needed is loaded ----------
+  (function () {
+    var L = document.getElementById('loader'), root = document.documentElement;
+    if (!L) { root.classList.add('loaded'); return; }
+    if (root.classList.contains('no-loader')) { root.classList.add('loaded'); L.remove(); return; }
+    var pctEl = $('#pct'), t0 = performance.now(), MIN = 1900, done = 0, finished = false;
+    var imgs = $$('img').filter(function (i) { return i.loading !== 'lazy'; });
+    var total = imgs.length + 2;
+    function bump() { done++; }
+    imgs.forEach(function (img) {
+      if (img.complete) bump(); else { img.addEventListener('load', bump); img.addEventListener('error', bump); }
+    });
+    ((document.fonts && document.fonts.ready) || Promise.resolve()).then(bump);
+    if (document.readyState === 'complete') bump(); else window.addEventListener('load', bump);
+    function finish() {
+      if (finished) return; finished = true;
+      pctEl.textContent = '100';
+      setTimeout(function () {
+        L.classList.add('done'); root.classList.add('loaded');
+        try { sessionStorage.setItem('lsSeen', '1'); } catch (e) {}
+        setTimeout(function () { L.remove(); }, 900);
+      }, 300);
+    }
+    var shown = 0;
+    (function tick(now) {
+      var target = Math.min(done / total * 100, Math.min((now - t0) / MIN, 1) * 100);
+      shown += (target - shown) * 0.14;
+      if (target >= 100 && shown > 99.4) shown = 100;
+      pctEl.textContent = Math.round(shown);
+      if (shown >= 100) return finish();
+      requestAnimationFrame(tick);
+    })(t0);
+    setTimeout(finish, 9000);   // never trap a visitor behind the loader
+  })();
+
   // reveal on scroll
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
