@@ -220,32 +220,4 @@
     build(); window.addEventListener('resize', build);
   }
 
-
-  // ---------- about: floating tiles drift as you scroll ----------
-  (function () {
-    var secs = $$('.gx'); if (!secs.length || reduce) return;
-    var raf = 0;
-    var upd = function () {
-      raf = 0;
-      secs.forEach(function (sec) {
-        var r = sec.getBoundingClientRect(), vh = window.innerHeight;
-        if (r.bottom < -200 || r.top > vh + 200) return;
-        var p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
-        $$('.fl', sec).forEach(function (el) { el.style.setProperty('--ty', (-p * (+el.dataset.sp)).toFixed(1) + 'px'); });
-      });
-    };
-    var on = function () { if (!raf) raf = requestAnimationFrame(upd); };
-    window.addEventListener('scroll', on, { passive: true }); window.addEventListener('resize', on); upd();
-  })();
-
-  // ---------- card carousels ----------
-  $$('[data-car]').forEach(function (car) {
-    var tr = $('[data-car-track]', car), pv = $('[data-car-prev]', car), nx = $('[data-car-next]', car);
-    var step = function () { var c = tr.firstElementChild; return c ? c.getBoundingClientRect().width + 20 : 300; };
-    var sync = function () { pv.disabled = tr.scrollLeft < 4; nx.disabled = tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4; };
-    pv.addEventListener('click', function () { tr.scrollBy({ left: -step(), behavior: 'smooth' }); });
-    nx.addEventListener('click', function () { tr.scrollBy({ left: step(), behavior: 'smooth' }); });
-    tr.addEventListener('scroll', sync, { passive: true }); window.addEventListener('resize', sync); sync();
-  });
-
 })();
