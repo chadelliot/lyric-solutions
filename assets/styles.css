@@ -730,3 +730,18 @@ html.loaded .promo{animation:promoIn .8s cubic-bezier(.2,.8,.2,1) .4s forwards}
 .ah h1{position:relative;font-size:clamp(46px,9vw,150px);letter-spacing:-.07em;line-height:.9;text-transform:uppercase;max-width:1200px}
 .ah p{position:relative;margin-top:34px;max-width:560px;font-size:clamp(17px,1.6vw,22px);font-weight:500;color:#d4d9e6;line-height:1.45}
 @media(max-width:620px){.ah{padding-top:190px}.ah-hud{font-size:10.5px}.ah-1,.ah-2{top:96px}.ah-4{display:none}}
+
+/* About: one roaming spotlight across the hero and the gradient block */
+.ahw{position:relative;isolation:isolate;overflow:hidden}
+.ahw .ah{background:transparent}
+.ahw .ah::before,.ahw .gwrap::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none}
+.ahw .ah::before{background:var(--ink)}
+.ahw .gwrap{background:none}
+.ahw .gwrap::before{background:linear-gradient(180deg,var(--ink) 0%,var(--blue) 100%)}
+.ahw .ah-glow{position:absolute;z-index:-1;left:0;top:0;width:680px;height:680px;border-radius:50%;background:radial-gradient(circle,rgba(86,146,240,.42),rgba(40,100,200,.16) 45%,transparent 68%);transform:translate(-50%,-50%);pointer-events:none;filter:blur(8px);will-change:left,top}
+.ah-st{display:inline-flex;align-items:center;gap:9px;font-weight:600}
+.ah-dot{width:9px;height:9px;border-radius:50%;background:#7a8499;display:inline-block}
+.ah-st.on .ah-dot{background:#2fe27a;box-shadow:0 0 0 0 rgba(47,226,122,.6),0 0 10px rgba(47,226,122,.8);animation:ahp 2.4s ease-out infinite}
+.ah-st.off .ah-dot{background:#ff4d55;box-shadow:0 0 10px rgba(255,77,85,.8)}
+@keyframes ahp{0%{box-shadow:0 0 0 0 rgba(47,226,122,.55),0 0 10px rgba(47,226,122,.8)}70%,100%{box-shadow:0 0 0 9px rgba(47,226,122,0),0 0 10px rgba(47,226,122,.8)}}
+@media(prefers-reduced-motion:reduce){.ah-st.on .ah-dot{animation:none}}

@@ -594,8 +594,9 @@ def cert_fig(n, f):
     return f'<figure class="cert"><span class="cert-b{"" if has else " ph"}">{inner}</span><figcaption>Certified<br>{n}</figcaption></figure>'
 cert_row = "".join(cert_fig(n, f) for n, f in CERTS)
 about = f"""
-<section class="ah" data-dk><div class="ah-glow" aria-hidden="true"></div>
-<span class="ah-hud ah-1" aria-hidden="true">Our values<br><b data-val>01 · In harmony with you</b></span><span class="ah-hud ah-2" aria-hidden="true">Time in the room<br><b data-tc>00:00:00</b></span>
+<div class="ahw"><div class="ah-glow" aria-hidden="true"></div>
+<section class="ah" data-dk>
+<span class="ah-hud ah-1" aria-hidden="true">Our values<br><b data-val>01 · In harmony with you</b></span><span class="ah-hud ah-2" aria-hidden="true">Office hours · Mon–Fri 9–5 CT<br><b class="ah-st"><i class="ah-dot"></i><span data-hrs>Checking…</span></b></span>
 <h1>CRM tuned for performance.</h1><p>An independent Salesforce agency for growth-minded organizations.</p>
 <span class="ah-hud ah-3" aria-hidden="true">Independent Salesforce agency<br>Consulting on Salesforce since 2015</span><span class="ah-hud ah-4" aria-hidden="true">Chicago, IL<br><b data-chi>--:-- --</b></span></section>
 <div class="gwrap" data-dk><section class="ms"><div class="ms-sum"><h2 class="reveal">Lyric at a glance</h2><span class="ms-note" aria-hidden="true">{NOTE_A}</span><a class="btn line reveal" href="approach.html">Our approach</a></div>
@@ -610,7 +611,7 @@ about = f"""
   <div class="val"><span class="k">1</span><h3>In harmony with you</h3><p>We assume your business needs as our own.</p></div>
   <div class="val"><span class="k">2</span><h3>Craft over shortcuts</h3><p>Tuned, tested and trained, not just installed.</p></div>
   <div class="val"><span class="k">3</span><h3>Give back</h3><p>Through LyriCares we support causes our team believes in.</p></div>
-</div></section></div>
+</div></section></div></div>
 <section class="leader"><div class="leader-photo"><img src="assets/tony-bagdy.jpg" alt="Tony Bagdy, President of Lyric Solutions" width="400" height="400"></div>
 <div class="leader-bio"><p class="eyebrow-s">Leadership</p><h3>Tony Bagdy</h3><p class="role">President, Lyric Solutions</p>
 <p>Tony has led Lyric Solutions since 2019 and has been consulting on Salesforce since 2015. He is 4x Salesforce certified (Platform App Builder, User Experience Designer, Sales Cloud Consultant and Administrator), and he guides and executes Salesforce CRM and marketing automation programs for mid-sized organizations, always with growth and efficiency in mind.</p>

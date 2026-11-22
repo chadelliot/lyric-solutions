@@ -221,27 +221,49 @@
   }
 
 
-  // ---------- about hero: values, time in the room, Chicago clock, cursor glow ----------
+  // ---------- about hero: values, office-hours light, Chicago clock, roaming spotlight ----------
   (function () {
-    var h = $('.ah'); if (!h) return;
-    var tc = $('[data-tc]', h), vl = $('[data-val]', h), ch = $('[data-chi]', h), g = $('.ah-glow', h);
+    var h = $('.ah'), w = $('.ahw'); if (!h || !w) return;
+    var st = $('.ah-st', h), hr = $('[data-hrs]', h), vl = $('[data-val]', h), ch = $('[data-chi]', h), g = $('.ah-glow', w);
     var vals = ['01 · In harmony with you', '02 · Craft over shortcuts', '03 · Give back'];
-    var pad = function (n) { return String(n).padStart(2, '0'); };
-    var t0 = performance.now(), gx = 320, gy = 320, tx = 320, ty = 320, vi = 0, last = -1;
-    var fmt = null; try { fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }); } catch (e) {}
+    var fmt = null, parts = null;
+    try {
+      fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+      parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'short', hour: 'numeric', hourCycle: 'h23' });
+    } catch (e) {}
+    var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    var hours = function () {
+      if (!parts) return { on: false, txt: 'Mon–Fri 9–5 CT' };
+      var o = {}; parts.formatToParts(new Date()).forEach(function (p) { o[p.type] = p.value; });
+      var d = DAYS.indexOf(o.weekday), hh = +o.hour, wk = d >= 1 && d <= 5;
+      if (wk && hh >= 9 && hh < 17) return { on: true, txt: 'Online now' };
+      var next = (wk && hh < 9) ? 'today' : (d === 5 || d === 6 || d === 0) ? 'Monday' : 'tomorrow';
+      return { on: false, txt: 'Offline · back ' + next + ' 9 AM' };
+    };
+    var vi = -1, t0 = performance.now();
     var tick = function () {
-      var s = Math.floor((performance.now() - t0) / 1000);
-      tc.textContent = pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60);
+      var s = Math.floor((performance.now() - t0) / 1000), x = hours();
+      st.classList.toggle('on', x.on); st.classList.toggle('off', !x.on); hr.textContent = x.txt;
       if (fmt) ch.textContent = fmt.format(new Date());
       var k = Math.floor(s / 4) % vals.length;
-      if (k !== last) { last = k; vl.style.opacity = 0; setTimeout(function () { vl.textContent = vals[k]; vl.style.opacity = 1; }, last ? 250 : 0); }
+      if (k !== vi) { var first = vi < 0; vi = k; if (first) vl.textContent = vals[k]; else { vl.style.opacity = 0; setTimeout(function () { vl.textContent = vals[k]; vl.style.opacity = 1; }, 250); } }
     };
     vl.style.transition = 'opacity .25s';
-    g.style.left = gx + 'px'; g.style.top = gy + 'px';
-    if (reduce) { tc.textContent = '00:00:00'; if (fmt) ch.textContent = fmt.format(new Date()); return; }
-    tick(); setInterval(tick, 500);
-    h.addEventListener('pointermove', function (e) { var b = h.getBoundingClientRect(); tx = e.clientX - b.left; ty = e.clientY - b.top; });
-    (function loop() { gx += (tx - gx) * 0.08; gy += (ty - gy) * 0.08; g.style.left = gx + 'px'; g.style.top = gy + 'px'; requestAnimationFrame(loop); })();
+    tick();
+    if (reduce) { g.style.left = '30%'; g.style.top = '260px'; return; }
+    setInterval(tick, 500);
+    // spotlight: follows the pointer anywhere over the hero and the gradient block; roams on its own when idle
+    var gx = 320, gy = 320, tx = 320, ty = 320, last = 0, px = 0, py = 0, has = false;
+    var place = function () { var b = w.getBoundingClientRect(); tx = px - b.left; ty = py - b.top; };
+    w.addEventListener('pointermove', function (e) { px = e.clientX; py = e.clientY; has = true; last = performance.now(); place(); });
+    window.addEventListener('scroll', function () { if (has && performance.now() - last < 2500) place(); }, { passive: true });
+    (function loop(now) {
+      if (now - last > 2500) {
+        var b = w.getBoundingClientRect();
+        tx = b.width * (0.5 + 0.38 * Math.sin(now / 5200)); ty = b.height * (0.5 + 0.44 * Math.sin(now / 11000 + 1));
+      }
+      gx += (tx - gx) * 0.045; gy += (ty - gy) * 0.045; g.style.left = gx + 'px'; g.style.top = gy + 'px';
+      requestAnimationFrame(loop);
+    })(0);
   })();
-
 })();
