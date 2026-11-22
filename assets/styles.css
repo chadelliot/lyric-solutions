@@ -672,3 +672,16 @@ html.loaded .promo{animation:promoIn .8s cubic-bezier(.2,.8,.2,1) .4s forwards}
 
 .gwrap{background:linear-gradient(180deg,var(--ink) 0%,var(--blue) 100%)}
 .gwrap .values{background:transparent}
+
+/* About: quiet monochrome notes in open space */
+.nt-w{position:absolute;pointer-events:none;color:var(--ink);opacity:.07;z-index:0;animation:ntf 9s ease-in-out infinite}
+.nt{display:block;width:100%;height:auto}
+.n1{right:5%;top:90px;width:clamp(140px,22vw,320px);transform:rotate(8deg)}
+.n2{right:26%;bottom:20px;width:clamp(50px,7vw,100px);transform:rotate(-10deg);animation-delay:-3s}
+.n3{right:6%;top:50px;width:clamp(70px,10vw,150px);transform:rotate(12deg);animation-delay:-5s}
+.n4{right:5%;top:40px;width:clamp(90px,13vw,200px);transform:rotate(-8deg);animation-delay:-2s}
+.leader,.clients{position:relative}
+.leader>*:not(.nt-w),.clients>*:not(.nt-w),.page-hero>*:not(.nt-w){position:relative;z-index:1}
+@keyframes ntf{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@media(prefers-reduced-motion:reduce){.nt-w{animation:none}}
+@media(max-width:620px){.n1{top:70px;opacity:.06}.n3,.n4{opacity:.05}}

@@ -583,13 +583,15 @@ causes = [("Pledge 1 Percent", "https://pledge1percent.org/"), ("Refugee One", "
           ("Lakeview Pantry", "https://www.lakeviewpantry.org/"), ("Windy City Blues Society", "https://windycityblues.org/"),
           ("Bears Ears Partnership", "https://bearsearspartnership.org/")]
 cause_tiles = "".join(f'<a class="logo-tile" href="{u}" target="_blank" rel="noopener"><span>{n}</span></a>' for n, u in causes)
+NOTE_A = '<svg class="nt" viewBox="0 0 120 120" aria-hidden="true"><g fill="currentColor"><ellipse cx="30" cy="92" rx="16" ry="11" transform="rotate(-20 30 92)"/><ellipse cx="92" cy="78" rx="16" ry="11" transform="rotate(-20 92 78)"/><rect x="43" y="24" width="5" height="70"/><rect x="105" y="10" width="5" height="70"/><polygon points="43,24 110,10 110,28 43,42"/></g></svg>'
+NOTE_B = '<svg class="nt" viewBox="0 0 100 110" aria-hidden="true"><g fill="currentColor"><ellipse cx="34" cy="88" rx="20" ry="14" transform="rotate(-20 34 88)"/><rect x="50" y="12" width="6" height="76"/><path d="M56 12C80 28 92 44 84 72C82 52 72 42 56 36z"/></g></svg>'
 about = f"""
-<section class="page-hero"><h1>About Lyric</h1><p>An independent Salesforce agency for healthcare and life sciences.</p></section>
+<section class="page-hero"><span class="nt-w n1">{NOTE_A}</span><span class="nt-w n2">{NOTE_B}</span><h1>About Lyric</h1><p>An independent Salesforce agency for healthcare and life sciences.</p></section>
 <div class="gwrap" data-dk><section class="ms"><div class="ms-sum"><h2 class="reveal">Lyric at a glance</h2><a class="btn line reveal" href="approach.html">Our approach</a></div>
 <div class="ms-det"><div class="ms-head"><h3>Lyric Solutions</h3><span>Independent Salesforce agency</span></div>
 <div class="ms-body reveal"><span class="ms-val">2015</span><span class="ms-unit">Consulting on Salesforce since</span></div>
-<dl class="ms-foot"><div><dt>Led by Tony since</dt><dd>2019</dd></div><div><dt>Services</dt><dd>6</dd></div><div><dt>Salesforce certifications</dt><dd>4x</dd></div><div><dt>Based in</dt><dd>Chicago</dd></div></dl>
-<p class="todo">Figures come from Tony’s bio. Confirm before launch.</p></div></section>
+<dl class="ms-foot"><div><dt>Salesforce certifications</dt><dd>4x</dd></div><div><dt>Services</dt><dd>6</dd></div><div><dt>Led by Tony since</dt><dd>2019</dd></div><div><dt>Based in</dt><dd>Chicago</dd></div></dl>
+<p class="todo">Consulting since 2015, the 4 Salesforce certifications and Chicago are confirmed on Tony’s LinkedIn. Tony to confirm the 2019 start at Lyric.</p></div></section>
 <section class="statement"><h2>There is an art to Salesforce, and we have mastered it.</h2>
 <p>Lyric roadmaps and executes the Salesforce component of your growth plan. Our Salesforce-certified business management professionals sculpt the platform to engage your audiences, sell your products and services, and support your customers.</p></section>
 <section class="values" data-dk><h2>Our values</h2><div class="val-grid">
@@ -597,12 +599,12 @@ about = f"""
   <div class="val"><span class="k">2</span><h3>Craft over shortcuts</h3><p>Tuned, tested and trained, not just installed.</p></div>
   <div class="val"><span class="k">3</span><h3>Give back</h3><p>Through LyriCares we support causes our team believes in.</p></div>
 </div></section></div>
-<section class="leader"><div class="leader-photo"><img src="assets/tony-bagdy.jpg" alt="Tony Bagdy, President of Lyric Solutions" width="400" height="400"></div>
+<section class="leader"><span class="nt-w n3">{NOTE_B}</span><div class="leader-photo"><img src="assets/tony-bagdy.jpg" alt="Tony Bagdy, President of Lyric Solutions" width="400" height="400"></div>
 <div class="leader-bio"><p class="eyebrow-s">Leadership</p><h3>Tony Bagdy</h3><p class="role">President, Lyric Solutions</p>
-<p>Tony has led Lyric Solutions since 2019 and has been consulting on Salesforce since 2015. He is 4x Salesforce certified, and he guides and executes Salesforce CRM and marketing automation programs for mid-sized organizations, always with growth and efficiency in mind.</p>
-<p>Before Lyric, Tony was Chief Marketing Officer at Zacks Investment Management, where he led B2B marketing with a focus on Salesforce strategy and execution. Earlier he led digital strategy at Feeding America. He is based in Chicago and studied at Dickinson College.</p>
+<p>Tony has led Lyric Solutions since 2019 and has been consulting on Salesforce since 2015. He is 4x Salesforce certified (Platform App Builder, User Experience Designer, Sales Cloud Consultant and Administrator), and he guides and executes Salesforce CRM and marketing automation programs for mid-sized organizations, always with growth and efficiency in mind.</p>
+<p>Before Lyric, Tony was Chief Marketing Officer at Zacks Investment Management, where he led B2B marketing with a focus on Salesforce strategy and execution. Earlier he led digital strategy at Feeding America. He has been a guest lecturer in digital marketing and new media at Northwestern University since 2015. He is based in Chicago and studied at Dickinson College.</p>
 <p><a class="more" href="https://www.linkedin.com/in/tonybagdy" target="_blank" rel="noopener">Connect with Tony on LinkedIn</a></p></div></section>
-<section class="clients" id="lyricares"><h2>LyriCares</h2><p class="sub">Causes we support.</p><div class="logo-grid">{cause_tiles}</div></section>
+<section class="clients" id="lyricares"><span class="nt-w n4">{NOTE_A}</span><h2>LyriCares</h2><p class="sub">Causes we support.</p><div class="logo-grid">{cause_tiles}</div></section>
 """
 page("about.html", "About Lyric", "Lyric Solutions is an independent Salesforce agency serving healthcare and life sciences.", about, "about.html")
 
