@@ -221,21 +221,25 @@
   }
 
 
-  // ---------- about hero: timecode, BPM that follows the scroll, cursor glow ----------
+  // ---------- about hero: values, time in the room, Chicago clock, cursor glow ----------
   (function () {
     var h = $('.ah'); if (!h) return;
-    var tc = $('[data-tc]', h), bp = $('[data-bpm]', h), g = $('.ah-glow', h);
-    var pad = function (n, l) { return String(n).padStart(l, '0'); };
-    var t0 = performance.now(), gx = 320, gy = 320, tx = 320, ty = 320;
+    var tc = $('[data-tc]', h), vl = $('[data-val]', h), ch = $('[data-chi]', h), g = $('.ah-glow', h);
+    var vals = ['01 · In harmony with you', '02 · Craft over shortcuts', '03 · Give back'];
+    var pad = function (n) { return String(n).padStart(2, '0'); };
+    var t0 = performance.now(), gx = 320, gy = 320, tx = 320, ty = 320, vi = 0, last = -1;
+    var fmt = null; try { fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }); } catch (e) {}
     var tick = function () {
-      var t = performance.now() - t0, s = Math.floor(t / 1000);
-      tc.textContent = '00:' + pad(Math.floor(s / 60) % 60, 2) + ':' + pad(s % 60, 2) + ':' + pad(Math.floor(t % 1000), 3);
-      var room = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      bp.textContent = 72 + Math.round(Math.min(1, window.scrollY / room) * 48);
+      var s = Math.floor((performance.now() - t0) / 1000);
+      tc.textContent = pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60);
+      if (fmt) ch.textContent = fmt.format(new Date());
+      var k = Math.floor(s / 4) % vals.length;
+      if (k !== last) { last = k; vl.style.opacity = 0; setTimeout(function () { vl.textContent = vals[k]; vl.style.opacity = 1; }, last ? 250 : 0); }
     };
+    vl.style.transition = 'opacity .25s';
     g.style.left = gx + 'px'; g.style.top = gy + 'px';
-    if (reduce) { tick(); return; }
-    setInterval(tick, 60);
+    if (reduce) { tc.textContent = '00:00:00'; if (fmt) ch.textContent = fmt.format(new Date()); return; }
+    tick(); setInterval(tick, 500);
     h.addEventListener('pointermove', function (e) { var b = h.getBoundingClientRect(); tx = e.clientX - b.left; ty = e.clientY - b.top; });
     (function loop() { gx += (tx - gx) * 0.08; gy += (ty - gy) * 0.08; g.style.left = gx + 'px'; g.style.top = gy + 'px'; requestAnimationFrame(loop); })();
   })();

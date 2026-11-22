@@ -595,9 +595,9 @@ def cert_fig(n, f):
 cert_row = "".join(cert_fig(n, f) for n, f in CERTS)
 about = f"""
 <section class="ah" data-dk><div class="ah-glow" aria-hidden="true"></div>
-<span class="ah-hud ah-1" aria-hidden="true">Track 01<br>Independent Salesforce agency</span><span class="ah-hud ah-2" aria-hidden="true"><b data-tc>00:00:000</b><br><b data-bpm>72</b> BPM</span>
+<span class="ah-hud ah-1" aria-hidden="true">Our values<br><b data-val>01 · In harmony with you</b></span><span class="ah-hud ah-2" aria-hidden="true">Time in the room<br><b data-tc>00:00:00</b></span>
 <h1>CRM tuned for performance.</h1><p>An independent Salesforce agency for growth-minded organizations.</p>
-<span class="ah-hud ah-3" aria-hidden="true">Section · About Lyric</span><span class="ah-hud ah-4" aria-hidden="true">440 Hz · A</span></section>
+<span class="ah-hud ah-3" aria-hidden="true">Independent Salesforce agency<br>Consulting on Salesforce since 2015</span><span class="ah-hud ah-4" aria-hidden="true">Chicago, IL<br><b data-chi>--:-- --</b></span></section>
 <div class="gwrap" data-dk><section class="ms"><div class="ms-sum"><h2 class="reveal">Lyric at a glance</h2><span class="ms-note" aria-hidden="true">{NOTE_A}</span><a class="btn line reveal" href="approach.html">Our approach</a></div>
 <div class="ms-det"><div class="ms-head"><h3>Lyric Solutions</h3><span>Independent Salesforce agency</span></div>
 <div class="certs">{cert_row}</div>
