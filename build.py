@@ -594,7 +594,10 @@ def cert_fig(n, f):
     return f'<figure class="cert"><span class="cert-b{"" if has else " ph"}">{inner}</span><figcaption>Certified<br>{n}</figcaption></figure>'
 cert_row = "".join(cert_fig(n, f) for n, f in CERTS)
 about = f"""
-<section class="page-hero"><h1>About Lyric</h1><p>An independent Salesforce agency for healthcare and life sciences.</p></section>
+<section class="ah" data-dk><div class="ah-glow" aria-hidden="true"></div>
+<span class="ah-hud ah-1" aria-hidden="true">Track 01<br>Independent Salesforce agency</span><span class="ah-hud ah-2" aria-hidden="true"><b data-tc>00:00:000</b><br><b data-bpm>72</b> BPM</span>
+<h1>CRM tuned for performance.</h1><p>An independent Salesforce agency for growth-minded organizations.</p>
+<span class="ah-hud ah-3" aria-hidden="true">Section · About Lyric</span><span class="ah-hud ah-4" aria-hidden="true">440 Hz · A</span></section>
 <div class="gwrap" data-dk><section class="ms"><div class="ms-sum"><h2 class="reveal">Lyric at a glance</h2><span class="ms-note" aria-hidden="true">{NOTE_A}</span><a class="btn line reveal" href="approach.html">Our approach</a></div>
 <div class="ms-det"><div class="ms-head"><h3>Lyric Solutions</h3><span>Independent Salesforce agency</span></div>
 <div class="certs">{cert_row}</div>
@@ -615,7 +618,7 @@ about = f"""
 <p><a class="more" href="https://www.linkedin.com/in/tonybagdy" target="_blank" rel="noopener">Connect with Tony on LinkedIn</a></p></div></section>
 <section class="clients" id="lyricares"><h2>LyriCares</h2><p class="sub">Causes we support.</p><div class="logo-grid">{cause_tiles}</div></section>
 """
-page("about.html", "About Lyric", "Lyric Solutions is an independent Salesforce agency serving healthcare and life sciences.", about, "about.html")
+page("about.html", "About Lyric", "Lyric Solutions is an independent Salesforce agency for growth-minded organizations.", about, "about.html")
 
 # ----------------------------------------------------------------- CONTACT --
 contact = f"""

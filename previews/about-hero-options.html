@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About hero options | Lyric Solutions (preview)</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0f1a;--blue:#0d3f88;--soft:#f3f4f8;--font:'Figtree',system-ui,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+.tag{position:fixed;z-index:50;left:14px;bottom:14px;background:var(--ink);color:#fff;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:999px}
+.opt{position:relative;min-height:100vh;padding:120px clamp(20px,4vw,56px) 80px;overflow:hidden}
+.lab{position:absolute;top:22px;left:clamp(20px,4vw,56px);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+.rule{height:8px;background:linear-gradient(90deg,var(--ink),var(--blue))}
+/* 1 -- wordmark + reading bio */
+.o1{background:var(--soft)}
+.o1 .about{font-size:13px;font-weight:700;font-style:italic;letter-spacing:.04em;margin-bottom:6px}
+.o1 .wm{font-weight:900;text-transform:uppercase;letter-spacing:-.075em;line-height:.8;white-space:nowrap;display:block;width:100%}
+.o1 .tc{position:absolute;top:22px;right:clamp(20px,4vw,56px);font:600 12px var(--mono);letter-spacing:.08em;opacity:.6;font-variant-numeric:tabular-nums}
+.o1 .bio{max-width:1000px;margin-top:clamp(50px,9vh,110px);font-size:clamp(24px,3.4vw,50px);font-weight:700;letter-spacing:-.025em;line-height:1.15;margin-left:clamp(0px,12vw,200px)}
+.o1 .bio span{color:#c3c8d6;transition:color .25s}.o1 .bio span.on{color:var(--ink)}
+/* 2 -- instrument readout */
+.o2{background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:center}
+.o2 .glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(13,63,136,.65),transparent 65%);left:0;top:0;transform:translate(-50%,-50%);pointer-events:none;filter:blur(10px)}
+.o2 .hud{position:absolute;font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#9fb4dc;font-variant-numeric:tabular-nums}
+.o2 .h1{top:90px;left:clamp(20px,4vw,56px)}.o2 .h2{top:90px;right:clamp(20px,4vw,56px);text-align:right}
+.o2 .h3{bottom:34px;left:clamp(20px,4vw,56px)}.o2 .h4{bottom:34px;right:clamp(20px,4vw,56px);text-align:right}
+.o2 h1{position:relative;font-size:clamp(46px,9vw,150px);font-weight:900;letter-spacing:-.07em;line-height:.9;text-transform:uppercase;max-width:1200px}
+.o2 p{position:relative;margin-top:34px;max-width:560px;font-size:clamp(17px,1.6vw,22px);font-weight:500;color:#d4d9e6;line-height:1.45}
+/* 3 -- waveform headline */
+.o3{background:var(--blue);color:#fff;display:flex;flex-direction:column;justify-content:center}
+.o3 h1{position:relative;z-index:2;font-size:clamp(46px,9vw,150px);font-weight:900;letter-spacing:-.07em;line-height:.9;text-transform:uppercase;max-width:1200px}
+.o3 canvas{position:absolute;left:0;right:0;top:50%;width:100%;height:240px;transform:translateY(-50%);z-index:1;opacity:.9}
+.o3 p{position:relative;z-index:2;margin-top:34px;max-width:520px;font-size:clamp(17px,1.6vw,22px);font-weight:500;color:#dbe5f7;line-height:1.45}
+.o3 button{position:relative;z-index:3;margin-top:28px;align-self:flex-start;background:#fff;color:var(--ink);border:0;border-radius:999px;padding:13px 26px;font:800 13px var(--font);letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.o3 .note{position:relative;z-index:2;margin-top:12px;font-size:12px;opacity:.7}
+</style></head>
+<body>
+<div class="tag" id="tag">Option 1</div>
+
+<section class="opt o1" data-n="1"><span class="lab">Option 1 · Wordmark + reading bio</span><span class="tc" id="tc1">00:00:00 · 72 BPM</span>
+  <span class="about">About</span><span class="wm" id="wm">Lyric Solutions</span>
+  <p class="bio" id="bio">Lyric roadmaps and executes the Salesforce component of your growth plan. Our Salesforce-certified business management professionals sculpt the platform to engage your audiences, sell your products and services, and support your customers.</p>
+</section>
+<div class="rule"></div>
+
+<section class="opt o2" data-n="2"><span class="lab" style="color:#fff">Option 2 · Instrument readout</span>
+  <div class="glow" id="glow"></div>
+  <span class="hud h1">Track 01<br>Healthcare &amp; life sciences</span>
+  <span class="hud h2" id="t2">00:00:000<br>72 BPM</span>
+  <h1>CRM tuned for performance.</h1>
+  <p>An independent Salesforce agency for healthcare and life sciences. We roadmap and execute the Salesforce component of your growth plan.</p>
+  <span class="hud h3" id="h3">Section · About</span><span class="hud h4" id="h4">440 Hz · A</span>
+</section>
+<div class="rule"></div>
+
+<section class="opt o3" data-n="3"><span class="lab" style="color:#fff">Option 3 · Waveform headline</span>
+  <canvas id="wave"></canvas>
+  <h1>There is an art to Salesforce.</h1>
+  <p>Press play and the line responds. Paused, it rests flat, like a track waiting for its cue.</p>
+  <button id="play" type="button">▶ Play</button><span class="note">Visual only in this preview. A real version could use a short tone or stay silent.</span>
+</section>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // option 1: fit wordmark to full width
+  var wm=document.getElementById('wm');
+  function fit(){wm.style.fontSize='100px';var w=wm.scrollWidth,cw=wm.parentElement.clientWidth-parseFloat(getComputedStyle(wm.parentElement).paddingLeft)*2;
+    var r=document.createRange();r.selectNodeContents(wm);var tw=r.getBoundingClientRect().width;wm.style.fontSize=(100*cw/tw)+'px'}
+  document.fonts.ready.then(fit);addEventListener('resize',fit);fit();
+  // option 1: scroll-read bio
+  var bio=document.getElementById('bio');bio.innerHTML=bio.textContent.split(' ').map(function(w){return '<span>'+w+'</span>'}).join(' ');
+  var ws=[].slice.call(bio.children);
+  function read(){var r=bio.getBoundingClientRect(),vh=innerHeight;var p=(vh*.85-r.top)/(vh*.55);p=Math.max(0,Math.min(1,p));if(reduce)p=1;
+    var n=Math.round(p*ws.length);ws.forEach(function(s,i){s.classList.toggle('on',i<n)})}
+  addEventListener('scroll',read,{passive:true});read();
+  // timecodes
+  var t0=performance.now();
+  function pad(n,l){return String(n).padStart(l,'0')}
+  setInterval(function(){var t=performance.now()-t0,s=Math.floor(t/1000),m=Math.floor(s/60);
+    document.getElementById('tc1').textContent='00:'+pad(m,2)+':'+pad(s%60,2)+' · 72 BPM';
+    var bpm=72+Math.round((scrollY/Math.max(1,document.body.scrollHeight-innerHeight))*48);
+    document.getElementById('t2').innerHTML='00:'+pad(m,2)+':'+pad(s%60,2)+':'+pad(Math.floor(t%1000),3)+'<br>'+bpm+' BPM';},60);
+  // option 2: glow follows cursor
+  var o2=document.querySelector('.o2'),g=document.getElementById('glow'),gx=300,gy=300,tx=300,ty=300;
+  o2.addEventListener('pointermove',function(e){var b=o2.getBoundingClientRect();tx=e.clientX-b.left;ty=e.clientY-b.top});
+  (function loop(){gx+=(tx-gx)*.08;gy+=(ty-gy)*.08;g.style.left=gx+'px';g.style.top=gy+'px';requestAnimationFrame(loop)})();
+  // option 3: waveform
+  var cv=document.getElementById('wave'),cx=cv.getContext('2d'),playing=false,amp=0,t=0;
+  function size(){var d=devicePixelRatio||1;cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;cx.setTransform(d,0,0,d,0,0)}
+  addEventListener('resize',size);size();
+  document.getElementById('play').addEventListener('click',function(){playing=!playing;this.textContent=playing?'❚❚ Pause':'▶ Play'});
+  (function draw(){requestAnimationFrame(draw);var w=cv.clientWidth,h=cv.clientHeight;amp+=((playing&&!reduce?1:0)-amp)*.05;t+=.03*(playing?1:.2);
+    cx.clearRect(0,0,w,h);[[1,.9,'rgba(255,255,255,.9)'],[.6,1.7,'rgba(255,255,255,.4)'],[.35,2.6,'rgba(255,255,255,.22)']].forEach(function(L){
+      cx.beginPath();for(var x=0;x<=w;x+=3){var u=x/w,env=Math.sin(Math.PI*u),y=h/2+Math.sin(u*14*L[1]+t*L[1]*2)*Math.sin(u*5+t)*h*.42*L[0]*amp*env;x?cx.lineTo(x,y):cx.moveTo(x,y)}
+      cx.strokeStyle=L[2];cx.lineWidth=2;cx.stroke()})})();
+  // label of option in view
+  var secs=[].slice.call(document.querySelectorAll('.opt'));
+  addEventListener('scroll',function(){secs.forEach(function(s){var r=s.getBoundingClientRect();if(r.top<innerHeight*.5&&r.bottom>innerHeight*.5)document.getElementById('tag').textContent='Option '+s.dataset.n})},{passive:true});
+})();
+</script>
+</body></html>

@@ -719,3 +719,14 @@ html.loaded .promo{animation:promoIn .8s cubic-bezier(.2,.8,.2,1) .4s forwards}
 .certs{grid-template-columns:repeat(4,minmax(0,130px));justify-content:start;gap:clamp(14px,3vw,36px)}
 @media(max-width:899px){.certs{grid-template-columns:repeat(4,minmax(0,130px))}}
 @media(max-width:560px){.certs{grid-template-columns:repeat(2,minmax(0,130px))}}
+
+/* About hero: instrument readout */
+.ah{position:relative;min-height:92vh;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:150px clamp(20px,4vw,56px) 110px;border-bottom:1px solid #1a2238}
+.ah-glow{position:absolute;left:0;top:0;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(13,63,136,.65),transparent 65%);transform:translate(-50%,-50%);pointer-events:none;filter:blur(10px)}
+.ah-hud{position:absolute;font:600 12px ui-monospace,'SF Mono',Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:#a9bde3;font-variant-numeric:tabular-nums;line-height:1.7}
+.ah-hud b{font-weight:600}
+.ah-1{top:110px;left:clamp(20px,4vw,56px)}.ah-2{top:110px;right:clamp(20px,4vw,56px);text-align:right}
+.ah-3{bottom:36px;left:clamp(20px,4vw,56px)}.ah-4{bottom:36px;right:clamp(20px,4vw,56px)}
+.ah h1{position:relative;font-size:clamp(46px,9vw,150px);letter-spacing:-.07em;line-height:.9;text-transform:uppercase;max-width:1200px}
+.ah p{position:relative;margin-top:34px;max-width:560px;font-size:clamp(17px,1.6vw,22px);font-weight:500;color:#d4d9e6;line-height:1.45}
+@media(max-width:620px){.ah{padding-top:190px}.ah-hud{font-size:10.5px}.ah-1,.ah-2{top:96px}.ah-4{display:none}}

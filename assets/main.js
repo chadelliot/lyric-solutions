@@ -220,4 +220,24 @@
     build(); window.addEventListener('resize', build);
   }
 
+
+  // ---------- about hero: timecode, BPM that follows the scroll, cursor glow ----------
+  (function () {
+    var h = $('.ah'); if (!h) return;
+    var tc = $('[data-tc]', h), bp = $('[data-bpm]', h), g = $('.ah-glow', h);
+    var pad = function (n, l) { return String(n).padStart(l, '0'); };
+    var t0 = performance.now(), gx = 320, gy = 320, tx = 320, ty = 320;
+    var tick = function () {
+      var t = performance.now() - t0, s = Math.floor(t / 1000);
+      tc.textContent = '00:' + pad(Math.floor(s / 60) % 60, 2) + ':' + pad(s % 60, 2) + ':' + pad(Math.floor(t % 1000), 3);
+      var room = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      bp.textContent = 72 + Math.round(Math.min(1, window.scrollY / room) * 48);
+    };
+    g.style.left = gx + 'px'; g.style.top = gy + 'px';
+    if (reduce) { tick(); return; }
+    setInterval(tick, 60);
+    h.addEventListener('pointermove', function (e) { var b = h.getBoundingClientRect(); tx = e.clientX - b.left; ty = e.clientY - b.top; });
+    (function loop() { gx += (tx - gx) * 0.08; gy += (ty - gy) * 0.08; g.style.left = gx + 'px'; g.style.top = gy + 'px'; requestAnimationFrame(loop); })();
+  })();
+
 })();
