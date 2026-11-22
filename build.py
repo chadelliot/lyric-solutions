@@ -587,17 +587,22 @@ NOTE_A = '<svg class="nt" viewBox="0 0 120 120" aria-hidden="true"><g fill="curr
 NOTE_B = '<svg class="nt" viewBox="0 0 100 110" aria-hidden="true"><g fill="currentColor"><ellipse cx="34" cy="88" rx="20" ry="14" transform="rotate(-20 34 88)"/><rect x="50" y="12" width="6" height="76"/><path d="M56 12C80 28 92 44 84 72C82 52 72 42 56 36z"/></g></svg>'
 CERTS = [("Platform App Builder", "platform-app-builder"), ("User Experience Designer", "ux-designer"),
          ("Sales Cloud Consultant", "sales-cloud-consultant"), ("Administrator", "administrator")]
-cert_row = "".join(f'<figure class="cert"><span class="cert-b"><img src="assets/certs/{f}.png" alt="Salesforce Certified {n}" onerror="this.remove()"><b>Salesforce</b></span><figcaption>Certified<br>{n}</figcaption></figure>' for n, f in CERTS)
+import os
+def cert_fig(n, f):
+    has = os.path.exists(f"assets/certs/{f}.png")
+    inner = (f'<img src="assets/certs/{f}.png" alt="Salesforce Certified {n}" loading="lazy">' if has else '<b>Salesforce</b>')
+    return f'<figure class="cert"><span class="cert-b{"" if has else " ph"}">{inner}</span><figcaption>Certified<br>{n}</figcaption></figure>'
+cert_row = "".join(cert_fig(n, f) for n, f in CERTS)
 about = f"""
 <section class="page-hero"><h1>About Lyric</h1><p>An independent Salesforce agency for healthcare and life sciences.</p></section>
-<div class="gwrap" data-dk><span class="nt-w n1">{NOTE_A}</span><span class="nt-w n2">{NOTE_B}</span><span class="nt-w n3">{NOTE_A}</span><span class="nt-w n4">{NOTE_B}</span><section class="ms"><div class="ms-sum"><h2 class="reveal">Lyric at a glance</h2><a class="btn line reveal" href="approach.html">Our approach</a></div>
+<div class="gwrap" data-dk><section class="ms"><div class="ms-sum"><h2 class="reveal">Lyric at a glance</h2><span class="ms-note" aria-hidden="true">{NOTE_A}</span><a class="btn line reveal" href="approach.html">Our approach</a></div>
 <div class="ms-det"><div class="ms-head"><h3>Lyric Solutions</h3><span>Independent Salesforce agency</span></div>
 <div class="certs">{cert_row}</div>
 <div class="ms-body reveal"><span class="ms-val">2015</span><span class="ms-unit">Consulting on Salesforce since</span></div>
 <dl class="ms-foot"><div><dt>Salesforce certifications</dt><dd>4x</dd></div><div><dt>Services</dt><dd>6</dd></div><div><dt>Led by Tony since</dt><dd>2019</dd></div><div><dt>Based in</dt><dd>Chicago</dd></div></dl>
-<p class="todo">Consulting since 2015, the 4 Salesforce certifications and Chicago are confirmed on Tony’s LinkedIn. Tony to confirm the 2019 start at Lyric.</p></div></section>
+</div></section>
 <section class="statement"><h2>There is an art to Salesforce, and we have mastered it.</h2>
-<p>Lyric roadmaps and executes the Salesforce component of your growth plan. Our Salesforce-certified business management professionals sculpt the platform to engage your audiences, sell your products and services, and support your customers.</p></section>
+<div class="st-r"><span class="st-note" aria-hidden="true">{NOTE_B}</span><p>Lyric roadmaps and executes the Salesforce component of your growth plan. Our Salesforce-certified business management professionals sculpt the platform to engage your audiences, sell your products and services, and support your customers.</p></div></section>
 <section class="values" data-dk><h2>Our values</h2><div class="val-grid">
   <div class="val"><span class="k">1</span><h3>In harmony with you</h3><p>We assume your business needs as our own.</p><p class="todo">Placeholder: replace with copy from lyricsolutions.com/values.</p></div>
   <div class="val"><span class="k">2</span><h3>Craft over shortcuts</h3><p>Tuned, tested and trained, not just installed.</p></div>

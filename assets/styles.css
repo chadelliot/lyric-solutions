@@ -703,3 +703,19 @@ html.loaded .promo{animation:promoIn .8s cubic-bezier(.2,.8,.2,1) .4s forwards}
 .n3{left:44%;right:auto;top:auto;bottom:6%;width:clamp(60px,8vw,110px)}
 .n4{right:5%;top:auto;bottom:4%;width:clamp(80px,10vw,150px)}
 @media(max-width:899px){.certs{grid-template-columns:repeat(2,1fr)}.gwrap .nt-w{opacity:.06}}
+
+/* About: notes live only in empty, in-flow slots (never over text) */
+.gwrap>.nt-w{display:none}
+.ms-note{flex:1;display:flex;align-items:center;justify-content:center;width:100%;min-height:90px;color:#fff;opacity:.1}
+.ms-note .nt{width:clamp(70px,9vw,130px)}
+.st-r{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;gap:24px}
+.st-note{color:#fff;opacity:.1;width:clamp(60px,7vw,100px)}.st-note .nt{width:100%}
+.st-r p{align-self:stretch}
+@media(max-width:899px){.ms-note{display:none}.st-r{align-items:flex-start}.st-note{display:none}}
+
+.cert-b{border:0;background:none;max-width:120px;aspect-ratio:1;overflow:visible}
+.cert-b img{position:static;width:100%;height:100%;padding:0;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.cert-b.ph{border:1.5px dashed #5b7fb8;border-radius:14px;background:rgba(255,255,255,.04)}
+.certs{grid-template-columns:repeat(4,minmax(0,130px));justify-content:start;gap:clamp(14px,3vw,36px)}
+@media(max-width:899px){.certs{grid-template-columns:repeat(4,minmax(0,130px))}}
+@media(max-width:560px){.certs{grid-template-columns:repeat(2,minmax(0,130px))}}
