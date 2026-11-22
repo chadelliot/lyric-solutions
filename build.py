@@ -585,7 +585,7 @@ causes = [("Pledge 1 Percent", "https://pledge1percent.org/"), ("Refugee One", "
 cause_tiles = "".join(f'<a class="logo-tile" href="{u}" target="_blank" rel="noopener"><span>{n}</span></a>' for n, u in causes)
 about = f"""
 <section class="page-hero"><h1>About Lyric</h1><p>An independent Salesforce agency for healthcare and life sciences.</p></section>
-<section class="ms"><div class="ms-sum"><h2 class="reveal">Lyric at a glance</h2><a class="btn line reveal" href="approach.html">Our approach</a></div>
+<section class="ms" data-dk><div class="ms-sum"><h2 class="reveal">Lyric at a glance</h2><a class="btn line reveal" href="approach.html">Our approach</a></div>
 <div class="ms-det"><div class="ms-head"><h3>Lyric Solutions</h3><span>Independent Salesforce agency</span></div>
 <div class="ms-body reveal"><span class="ms-val">2015</span><span class="ms-unit">Consulting on Salesforce since</span></div>
 <dl class="ms-foot"><div><dt>Led by Tony since</dt><dd>2019</dd></div><div><dt>Services</dt><dd>6</dd></div><div><dt>Salesforce certifications</dt><dd>4x</dd></div><div><dt>Based in</dt><dd>Chicago</dd></div></dl>

@@ -659,3 +659,8 @@ html.loaded .promo{animation:promoIn .8s cubic-bezier(.2,.8,.2,1) .4s forwards}
 .ms-foot dt{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#5b6377;margin-bottom:8px}.ms-foot dd{font-size:clamp(22px,2.4vw,34px);font-weight:800;letter-spacing:-.03em}
 .ms-det .todo{margin-top:22px}
 @media(max-width:899px){.ms{grid-template-columns:1fr}.ms-foot{grid-template-columns:1fr 1fr}}
+
+.ms{background:var(--ink);color:#fff}
+.ms-head{border-color:#2a3248}.ms-head span,.ms-unit,.ms-foot dt{color:#6e9be0}.ms-foot{border-color:#2a3248}
+.ms .btn.line{border-color:#fff;color:#fff}.ms .btn.line:hover{background:#fff;color:var(--ink)}
+.ms .todo{color:#aab3c8;border-color:#3a4560}
