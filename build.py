@@ -604,7 +604,7 @@ about = f"""
 <section class="statement"><h2>There is an art to Salesforce, and we have mastered it.</h2>
 <div class="st-r"><span class="st-note" aria-hidden="true">{NOTE_B}</span><p>Lyric roadmaps and executes the Salesforce component of your growth plan. Our Salesforce-certified business management professionals sculpt the platform to engage your audiences, sell your products and services, and support your customers.</p></div></section>
 <section class="values" data-dk><h2>Our values</h2><div class="val-grid">
-  <div class="val"><span class="k">1</span><h3>In harmony with you</h3><p>We assume your business needs as our own.</p><p class="todo">Placeholder: replace with copy from lyricsolutions.com/values.</p></div>
+  <div class="val"><span class="k">1</span><h3>In harmony with you</h3><p>We assume your business needs as our own.</p></div>
   <div class="val"><span class="k">2</span><h3>Craft over shortcuts</h3><p>Tuned, tested and trained, not just installed.</p></div>
   <div class="val"><span class="k">3</span><h3>Give back</h3><p>Through LyriCares we support causes our team believes in.</p></div>
 </div></section></div>
