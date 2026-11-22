@@ -664,3 +664,8 @@ html.loaded .promo{animation:promoIn .8s cubic-bezier(.2,.8,.2,1) .4s forwards}
 .ms-head{border-color:#2a3248}.ms-head span,.ms-unit,.ms-foot dt{color:#6e9be0}.ms-foot{border-color:#2a3248}
 .ms .btn.line{border-color:#fff;color:#fff}.ms .btn.line:hover{background:#fff;color:var(--ink)}
 .ms .todo{color:#aab3c8;border-color:#3a4560}
+
+.gwrap{background:linear-gradient(180deg,var(--ink) 0%,#0a2a5c 55%,var(--blue) 100%);color:#fff}
+.gwrap .ms{background:transparent}
+.gwrap .statement{background:transparent;color:#fff}
+.gwrap .statement h2{color:#fff}.gwrap .statement p{color:#dbe5f7}
