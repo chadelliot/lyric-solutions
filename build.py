@@ -537,6 +537,32 @@ for n, (i, t, one, nk, li) in enumerate(SERVICES):
     page(f"service-{i}.html", t, one + ". " + pg["intro"][:110], body, "what-we-do.html")
 
 
+# ---- What We Do (new layout): crate of spines + sticky cover frame ---------------------------
+DISC = ('<svg class="wd-disc" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="#0b0f1a" stroke="#2a3248"/>'
+        + "".join(f'<circle cx="100" cy="100" r="{r}" fill="none" stroke="#1b2236" stroke-width=".8"/>' for r in range(40, 98, 5))
+        + '<path d="M100 100L196 70A100 100 0 0 1 196 130z" fill="#fff" opacity=".06"/><path d="M100 100L4 130A100 100 0 0 1 4 70z" fill="#fff" opacity=".06"/>'
+        + f'<circle cx="100" cy="100" r="30" fill="{BLUE}"/><circle cx="100" cy="100" r="4" fill="#0b0f1a"/></svg>')
+spines = "".join(f'<a class="spine" href="#wd-{i}" style="--c:{COLOR[i]}"><span class="sp-n">0{n+1}</span><span class="sp-t">{COVER_TITLE[i]}</span></a>' for n, (i, *_r) in enumerate(SERVICES))
+covers = "".join(f'<div class="wd-cover{" on" if n == 0 else ""}" data-i="{n}"><div class="wd-sq">{cover_sleeve(n, i)}</div></div>' for n, (i, *_r) in enumerate(SERVICES))
+secs = ""
+for n, (i, t, one, nk, li) in enumerate(SERVICES):
+    bl = "".join(f"<li>{x}</li>" for x in PAGES[i]["inc"][:4])
+    secs += (f'<article class="wd-sec" id="wd-{i}" data-i="{n}"><div class="wd-m"><div class="wd-sq">{cover_sleeve(n, i)}</div></div>'
+             f'<span class="wd-no">0{n+1} <i>/ 06</i></span><h2><a href="service-{i}.html">{t}</a></h2><span class="wd-cat">{DESC[i][0]}</span>'
+             f'<p>{DESC[i][1]}</p><ul class="ticks">{bl}</ul><a class="more" href="service-{i}.html">Learn more</a></article>')
+ticks = "".join(f'<i{" class=on" if n == 0 else ""}></i>' for n in range(len(SERVICES)))
+names = " ".join(f"<span>{COVER_TITLE[i]}</span>" for i, *_r in SERVICES)
+wdn = f"""
+<section class="wd-hero"><p class="crumb">What we do</p><h1>Six ways we tune your Salesforce.</h1><p class="wd-lede">Change management and process automation, with Salesforce at the core. Pick a record from the crate, or scroll the full set.</p>
+<nav class="crate" aria-label="Services">{spines}</nav></section>
+<section class="wd"><div class="wd-text">{secs}</div>
+<aside class="wd-frame" aria-hidden="true"><div class="wd-stage">{DISC}{covers}</div>
+<div class="wd-meta"><span class="wd-side">Side A · <b data-wdn>01</b> / 06</span><span class="wd-bar">{ticks}</span></div></aside></section>
+<section class="wd-mq" aria-hidden="true"><div class="wd-track"><div>{names} {names}</div><div>{names} {names}</div></div></section>
+{inline_cta("Not sure which service fits? Start with a conversation.")}
+"""
+page("what-we-do-new.html", "What We Do", "Salesforce implementation, platform app development, training, managed services, marketing automation and business analysis.", wdn, "what-we-do.html")
+
 # ------------------------------------------------------------ WHO WE HELP ---
 who = f"""
 <section class="page-hero"><h1>Who we help</h1><p>Partner with the Salesforce team that speaks your language.</p></section>
