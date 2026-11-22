@@ -583,21 +583,42 @@ causes = [("Pledge 1 Percent", "https://pledge1percent.org/"), ("Refugee One", "
           ("Lakeview Pantry", "https://www.lakeviewpantry.org/"), ("Windy City Blues Society", "https://windycityblues.org/"),
           ("Bears Ears Partnership", "https://bearsearspartnership.org/")]
 cause_tiles = "".join(f'<a class="logo-tile" href="{u}" target="_blank" rel="noopener"><span>{n}</span></a>' for n, u in causes)
+FL = [(3, 9, "c", 0, 1.0, .55, 60), (17, 64, "p", "hc-doctors-devices", .85, .55, -80), (80, 7, "c", 1, 1.1, 0, -50),
+      (89, 56, "p", "ls-scientist-microscope", .9, .3, 90), (8, 84, "c", 2, .75, .6, 40), (71, 82, "c", 3, 1.15, 0, -110),
+      (36, 5, "p", "hc-doctors-laptop", .65, .6, 70), (60, 14, "c", 4, .8, .5, -40), (92, 30, "p", "ls-scientists-computer", 1.0, .2, 60),
+      (47, 87, "c", 5, .9, .4, -70)]
+def fl_item(x, y, kind, ref, sc, op, sp):
+    inner = cover_sleeve(ref, SERVICES[ref][0]) if kind == "c" else f'<img src="assets/media/{ref}.jpg" alt="" loading="lazy">'
+    return (f'<div class="fl {"fc" if kind == "c" else "fp"}" data-sp="{sp}" style="left:{x}%;top:{y}%;--s:{sc};--o:{op}" aria-hidden="true">{inner}</div>')
+floats = "".join(fl_item(*t) for t in FL)
+
+vals = [("In harmony with you", "We assume your business needs as our own.", 0, '<p class="todo">Placeholder: replace with copy from lyricsolutions.com/values.</p>'),
+        ("Craft over shortcuts", "Tuned, tested and trained, not just installed.", 1, ""),
+        ("Give back", "Through LyriCares we support causes our team believes in.", 2, "")]
+val_cards = "".join(f'<article class="cc-card"><div class="cc-img"><div class="cc-sq">{cover_sleeve(n, SERVICES[n][0])}</div></div><span class="cc-eb">0{n+1} · {t}</span><h3>{d}</h3>{x}</article>' for t, d, n, x in vals)
+
 about = f"""
 <section class="page-hero"><h1>About Lyric</h1><p>An independent Salesforce agency for healthcare and life sciences.</p></section>
-<section class="statement"><h2>There is an art to Salesforce, and we have mastered it.</h2>
-<p>Lyric roadmaps and executes the Salesforce component of your growth plan. Our Salesforce-certified business management professionals sculpt the platform to engage your audiences, sell your products and services, and support your customers.</p></section>
-<section class="values" data-dk><h2>Our values</h2><div class="val-grid">
-  <div class="val"><span class="k">1</span><h3>In harmony with you</h3><p>We assume your business needs as our own.</p><p class="todo">Placeholder: replace with copy from lyricsolutions.com/values.</p></div>
-  <div class="val"><span class="k">2</span><h3>Craft over shortcuts</h3><p>Tuned, tested and trained, not just installed.</p></div>
-  <div class="val"><span class="k">3</span><h3>Give back</h3><p>Through LyriCares we support causes our team believes in.</p></div>
-</div></section>
-<section class="leader"><div class="leader-photo"><img src="assets/tony-bagdy.jpg" alt="Tony Bagdy, President of Lyric Solutions" width="400" height="400"></div>
-<div class="leader-bio"><p class="eyebrow-s">Leadership</p><h3>Tony Bagdy</h3><p class="role">President, Lyric Solutions</p>
-<p>Tony has led Lyric Solutions since 2019 and has been consulting on Salesforce since 2015. He is 4x Salesforce certified, and he guides and executes Salesforce CRM and marketing automation programs for mid-sized organizations, always with growth and efficiency in mind.</p>
-<p>Before Lyric, Tony was Chief Marketing Officer at Zacks Investment Management, where he led B2B marketing with a focus on Salesforce strategy and execution. Earlier he led digital strategy at Feeding America. He is based in Chicago and studied at Dickinson College.</p>
-<p><a class="more" href="https://www.linkedin.com/in/tonybagdy" target="_blank" rel="noopener">Connect with Tony on LinkedIn</a></p></div></section>
+<section class="tc"><h2 class="reveal">There is an art to Salesforce, and we have mastered it.</h2>
+<div class="tc-r"><p class="reveal" style="transition-delay:.15s">Lyric roadmaps and executes the Salesforce component of your growth plan. Our Salesforce-certified business management professionals sculpt the platform to engage your audiences, sell your products and services, and support your customers.</p>
+<a class="btn dark reveal" style="transition-delay:.25s" href="{CAL}" target="_blank" rel="noopener">Schedule time to talk</a></div></section>
+<section class="gx"><div class="gx-in"><h2><span class="reveal">CRM tuned</span><span class="reveal" style="transition-delay:.12s">for healthcare</span><span class="reveal" style="transition-delay:.24s">and life sciences.</span></h2>
+<a class="btn dark gx-btn reveal" style="transition-delay:.36s" href="what-we-do.html">Explore our services</a></div>{floats}</section>
+<section class="lc-wrap"><div class="lc"><div class="lc-img"><img src="assets/tony-bagdy.jpg" alt="Tony Bagdy, President of Lyric Solutions" width="400" height="400"></div>
+<div class="lc-body"><div><p class="lc-eb">Leadership</p><h2>Tony Bagdy</h2><p class="lc-role">President, Lyric Solutions</p></div>
+<div class="lc-text"><p>Tony has led Lyric Solutions since 2019 and has been consulting on Salesforce since 2015. He is 4x Salesforce certified, and he guides and executes Salesforce CRM and marketing automation programs for mid-sized organizations, always with growth and efficiency in mind.</p>
+<p>Before Lyric, Tony was Chief Marketing Officer at Zacks Investment Management, where he led B2B marketing with a focus on Salesforce strategy and execution. Earlier he led digital strategy at Feeding America. He is based in Chicago and studied at Dickinson College.</p></div>
+<a class="lc-tile" href="https://www.linkedin.com/in/tonybagdy" target="_blank" rel="noopener"><span class="lc-lab">LinkedIn</span><span class="lc-row"><b>Connect with Tony</b><i>↗</i></span></a></div></div></section>
+<section class="ms"><div class="ms-sum"><h2 class="reveal">Lyric at a glance</h2><a class="btn line reveal" href="approach.html">Our approach</a></div>
+<div class="ms-det"><div class="ms-head"><h3>Lyric Solutions</h3><span>Independent Salesforce agency</span></div>
+<div class="ms-body reveal"><span class="ms-val">2015</span><span class="ms-unit">Consulting on Salesforce since</span></div>
+<dl class="ms-foot"><div><dt>Led by Tony since</dt><dd>2019</dd></div><div><dt>Services</dt><dd>6</dd></div><div><dt>Salesforce certifications</dt><dd>4x</dd></div><div><dt>Based in</dt><dd>Chicago</dd></div></dl>
+<p class="todo">Figures come from Tony’s bio. Confirm before launch.</p></div></section>
+<section class="cc" data-car><div class="cc-head"><h2>Our values</h2><div class="cc-nav"><button type="button" data-car-prev>Prev.</button><button type="button" data-car-next>Next</button></div></div>
+<div class="cc-track" data-car-track>{val_cards}</div></section>
 <section class="clients" id="lyricares"><h2>LyriCares</h2><p class="sub">Causes we support.</p><div class="logo-grid">{cause_tiles}</div></section>
+<section class="ps" data-dk><h2><span>Let’s</span><span>talk about</span><span>your Salesforce.</span></h2><p>Looking for a Salesforce team that speaks your language?</p>
+<a class="btn" href="{CAL}" target="_blank" rel="noopener">Schedule time to talk</a></section>
 """
 page("about.html", "About Lyric", "Lyric Solutions is an independent Salesforce agency serving healthcare and life sciences.", about, "about.html")
 
