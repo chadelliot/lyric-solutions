@@ -591,12 +591,12 @@ about = f"""
 <dl class="ms-foot"><div><dt>Led by Tony since</dt><dd>2019</dd></div><div><dt>Services</dt><dd>6</dd></div><div><dt>Salesforce certifications</dt><dd>4x</dd></div><div><dt>Based in</dt><dd>Chicago</dd></div></dl>
 <p class="todo">Figures come from Tony’s bio. Confirm before launch.</p></div></section>
 <section class="statement"><h2>There is an art to Salesforce, and we have mastered it.</h2>
-<p>Lyric roadmaps and executes the Salesforce component of your growth plan. Our Salesforce-certified business management professionals sculpt the platform to engage your audiences, sell your products and services, and support your customers.</p></section></div>
+<p>Lyric roadmaps and executes the Salesforce component of your growth plan. Our Salesforce-certified business management professionals sculpt the platform to engage your audiences, sell your products and services, and support your customers.</p></section>
 <section class="values" data-dk><h2>Our values</h2><div class="val-grid">
   <div class="val"><span class="k">1</span><h3>In harmony with you</h3><p>We assume your business needs as our own.</p><p class="todo">Placeholder: replace with copy from lyricsolutions.com/values.</p></div>
   <div class="val"><span class="k">2</span><h3>Craft over shortcuts</h3><p>Tuned, tested and trained, not just installed.</p></div>
   <div class="val"><span class="k">3</span><h3>Give back</h3><p>Through LyriCares we support causes our team believes in.</p></div>
-</div></section>
+</div></section></div>
 <section class="leader"><div class="leader-photo"><img src="assets/tony-bagdy.jpg" alt="Tony Bagdy, President of Lyric Solutions" width="400" height="400"></div>
 <div class="leader-bio"><p class="eyebrow-s">Leadership</p><h3>Tony Bagdy</h3><p class="role">President, Lyric Solutions</p>
 <p>Tony has led Lyric Solutions since 2019 and has been consulting on Salesforce since 2015. He is 4x Salesforce certified, and he guides and executes Salesforce CRM and marketing automation programs for mid-sized organizations, always with growth and efficiency in mind.</p>

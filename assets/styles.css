@@ -669,3 +669,6 @@ html.loaded .promo{animation:promoIn .8s cubic-bezier(.2,.8,.2,1) .4s forwards}
 .gwrap .ms{background:transparent}
 .gwrap .statement{background:transparent;color:#fff}
 .gwrap .statement h2{color:#fff}.gwrap .statement p{color:#dbe5f7}
+
+.gwrap{background:linear-gradient(180deg,var(--ink) 0%,var(--blue) 100%)}
+.gwrap .values{background:transparent}
