@@ -624,8 +624,8 @@ html.loaded .promo{animation:promoIn .8s cubic-bezier(.2,.8,.2,1) .4s forwards}
 .proc .col{border:1px solid #2a3248;border-radius:14px;padding:22px;background:rgba(11,15,26,.72);backdrop-filter:blur(4px);transition:border-color .3s,transform .3s}
 .proc .col:hover{border-color:#6e9be0;transform:translateY(-4px)}
 .proc .col .n{font-size:13px;font-weight:800;letter-spacing:.14em;color:#6e9be0}
-.proc .gfx{aspect-ratio:4/3;margin:16px 0 20px;border-radius:10px;border:1px solid #232b40;background-image:radial-gradient(#3a4560 1px,transparent 1.2px);background-size:14px 14px;display:grid;place-items:center}
-.proc .gfx svg{width:78%;height:auto;overflow:visible}
+.proc .gfx{aspect-ratio:4/3;overflow:hidden;margin:16px 0 20px;border-radius:10px;border:1px solid #232b40;background-image:radial-gradient(#3a4560 1px,transparent 1.2px);background-size:14px 14px;display:grid;place-items:center}
+.proc .gfx svg{width:100%;height:auto;display:block}
 .proc h3{font-size:clamp(26px,2.6vw,38px);margin-bottom:6px}
 .proc .sub2{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#6e9be0;margin-bottom:12px}
 .proc p.d{font-size:15px;font-weight:500;color:#d4d9e6;line-height:1.5}
@@ -633,5 +633,15 @@ html.loaded .promo{animation:promoIn .8s cubic-bezier(.2,.8,.2,1) .4s forwards}
 .proc .gfx .pulse.b{animation-delay:1.2s}.proc .gfx .pulse.c{animation-delay:2.4s}
 @keyframes pr{0%,100%{opacity:.25}50%{opacity:1}}
 @media(max-width:1099px){.proc .cols{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:620px){.proc{padding-bottom:260px}.proc .wave{height:260px}.proc .cols{grid-template-columns:1fr}.proc .gfx{aspect-ratio:16/8}.proc .gfx svg{width:50%}}
+@media(max-width:620px){.proc{padding-bottom:260px}.proc .wave{height:260px}.proc .cols{grid-template-columns:1fr}.proc .gfx{aspect-ratio:16/8}.proc .gfx svg{width:auto;height:100%}}
 @media(prefers-reduced-motion:reduce){.proc .gfx .pulse{animation:none;opacity:1}}
+
+.proc .gfx .eq{transform-box:fill-box;transform-origin:bottom;animation:eq 1.6s ease-in-out infinite}
+@keyframes eq{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1.2)}}
+.proc .gfx .fd{animation:fd 3.2s ease-in-out infinite}
+@keyframes fd{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
+.proc .gfx .bu{transform-box:fill-box;transform-origin:bottom;animation:bu 4s ease-in-out infinite}
+@keyframes bu{0%,100%{transform:scaleY(.8)}50%{transform:scaleY(1)}}
+.proc .gfx .dash{stroke-dasharray:4 4;animation:dsh 2.4s linear infinite}
+@keyframes dsh{to{stroke-dashoffset:-16}}
+@media(prefers-reduced-motion:reduce){.proc .gfx .eq,.proc .gfx .fd,.proc .gfx .bu,.proc .gfx .dash{animation:none}}
