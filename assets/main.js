@@ -143,7 +143,7 @@
   }
 
   // Approach: point-cloud landscape that swells like slow sound waves
-  var wv = $('.pin .wave');
+  var wv = $('.proc .wave');
   if (wv) {
     var wc = wv.getContext('2d'), WW = 0, WH = 0, wdpr = Math.min(window.devicePixelRatio || 1, 2), wvis = true;
     var COLS = 110, ROWS = 36;
@@ -220,20 +220,4 @@
     build(); window.addEventListener('resize', build);
   }
 
-  // ---------- approach pinned stepper ----------
-  var st = $('#stepper');
-  if (st) {
-    var n2 = +st.dataset.steps, cur = -1;
-    var strip = $('.strip', st), shapes = $$('.shape svg', st), hs = $$('.body h3', st), ps = $$('.body p', st), dots = $$('.dots i', st);
-    var step = function (i) {
-      if (i === cur) return; cur = i;
-      strip.style.transform = 'translateY(-' + (i * 0.8) + 'em)';
-      [shapes, hs, ps, dots].forEach(function (list) { list.forEach(function (el, k) { el.classList.toggle('on', k === i); }); });
-    };
-    var onS = function () {
-      var r = st.getBoundingClientRect(), total = r.height - window.innerHeight;
-      step(Math.floor(Math.min(Math.max(-r.top / total, 0), 0.999) * n2));
-    };
-    window.addEventListener('scroll', onS, { passive: true }); window.addEventListener('resize', onS); onS();
-  }
 })();

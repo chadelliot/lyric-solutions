@@ -562,16 +562,16 @@ steps = [
     ("Compose", "Build, automate, train", "We configure and extend Salesforce around your process, then train teams and admins so everyone plays from the same sheet.", "stripes"),
     ("Perform", "Launch & ongoing improvement", "Go-live is the first performance, not the last. Managed services keep Salesforce tuned as your business changes.", "half"),
 ]
-nums = "".join(f"<span>{i}</span>" for i in range(1, 5))
-shp = "".join(f'<svg class="{"on" if i == 0 else ""}" viewBox="0 0 80 80">{inner(shape(k, "#ffffff", "#6e9be0"))}</svg>' for i, (*_, k) in enumerate(steps))
-heads = "".join(f'<h3 class="{"on" if i == 0 else ""}">{a}</h3>' for i, (a, *_) in enumerate(steps))
-paras = "".join(f'<p class="{"on" if i == 0 else ""}"><strong style="display:block;color:#6e9be0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px">{b}</strong>{c}</p>' for i, (_, b, c, _) in enumerate(steps))
+GFX = {
+ "Listen": '<svg viewBox="0 0 120 80"><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M10 40h10M30 30v20M40 22v36M50 32v16M60 14v52M70 28v24M80 36v8M90 24v32M100 34v12M110 40h0"/></g><circle cx="60" cy="40" r="34" fill="none" stroke="#6e9be0" stroke-width="1.5" class="pulse"/><circle cx="60" cy="40" r="26" fill="none" stroke="#6e9be0" stroke-width="1.5" class="pulse b"/></svg>',
+ "Blueprint": '<svg viewBox="0 0 120 80"><g stroke="#6e9be0" stroke-width="1.5"><path d="M8 20h104M8 32h104M8 44h104M8 56h104M8 68h104" opacity=".5"/></g><g fill="#fff"><ellipse cx="30" cy="56" rx="6" ry="4.5"/><ellipse cx="58" cy="38" rx="6" ry="4.5"/><ellipse cx="86" cy="26" rx="6" ry="4.5"/></g><path d="M36 56V26M64 38V12M92 26V6" stroke="#fff" stroke-width="2"/></svg>',
+ "Compose": '<svg viewBox="0 0 120 80"><g fill="#fff"><rect x="12" y="46" width="20" height="24" rx="2"/><rect x="38" y="30" width="20" height="40" rx="2"/><rect x="64" y="14" width="20" height="56" rx="2" fill="#6e9be0"/><rect x="90" y="38" width="20" height="32" rx="2"/></g><path d="M8 74h104" stroke="#fff" stroke-width="2"/></svg>',
+ "Perform": '<svg viewBox="0 0 120 80"><path d="M8 62C28 62 36 44 54 44S84 20 112 12" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><g fill="#6e9be0"><circle cx="8" cy="62" r="4"/><circle cx="54" cy="44" r="4"/><circle cx="112" cy="12" r="5"/></g><path d="M8 72h104" stroke="#3a4560" stroke-width="1.5"/></svg>',
+}
+cols = "".join(f'<article class="col reveal" style="transition-delay:{i*0.12:.2f}s"><span class="n">0{i+1}</span><div class="gfx">{GFX[a]}</div><h3>{a}</h3><p class="sub2">{b}</p><p class="d">{c}</p></article>' for i, (a, b, c, _) in enumerate(steps))
 appr = f"""
 <section class="page-hero"><h1>Our approach</h1><p>A good score is written with the whole ensemble in the room.</p></section>
-<section class="stepper" id="stepper" data-steps="4"><div class="pin" data-dk><canvas class="wave" aria-hidden="true"></canvas>
-  <div><div class="num"><div class="strip">{nums}</div></div><div class="shape">{shp}</div></div>
-  <div class="body">{heads}{paras}<div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
-</div></section>
+<section class="proc" data-dk><div class="cols">{cols}</div><canvas class="wave" aria-hidden="true"></canvas></section>
 <section class="statement"><h2>Collaboration, demonstration and training come standard.</h2>
 <p>Clients see working Salesforce early and often, shape it with us, and leave with teams trained to run it. After launch, managed services keep improving it.</p></section>
 {inline_cta()}
