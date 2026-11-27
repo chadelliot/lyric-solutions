@@ -262,6 +262,9 @@ def page(filename, title, desc, body, active="", promo=True):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&family=DM+Serif+Display&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <script>try{{if(sessionStorage.getItem("lsSeen"))document.documentElement.classList.add("no-loader")}}catch(e){{}}</script>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/styles.css?v={VER}">
 <script defer src="assets/main.js?v={VER}"></script>
 </head>
