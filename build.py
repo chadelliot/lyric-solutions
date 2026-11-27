@@ -564,22 +564,67 @@ wdn = f"""
 page("what-we-do-new.html", "What We Do", "Salesforce implementation, platform app development, training, managed services, marketing automation and business analysis.", wdn, "what-we-do.html")
 
 # ------------------------------------------------------------ WHO WE HELP ---
+IND = [
+    ("healthcare", "Healthcare", "photo:hc-doctors-laptop",
+     "Clinics and healthcare organizations run on relationships, referrals and process. We tune Salesforce to the way care teams, front offices and growth teams actually work.",
+     ["Eon Clinics"], ["implementation", "managed", "training"]),
+    ("life-sciences", "Life sciences", "photo:ls-scientist-microscope",
+     "Life sciences companies need CRM that respects complex sales cycles, stakeholders and data. We build Salesforce around the way your products reach the people who need them.",
+     [], ["analysis", "implementation", "marketing"]),
+    ("higher-education", "Higher education", "cover:2",
+     "Admissions, advancement and student-facing teams each tend to keep their own lists. We tune Salesforce so those teams share one view of the people and partners they serve.",
+     ["University of Southern California"], ["training", "marketing", "platform"]),
+    ("commercial-real-estate", "Commercial real estate", "cover:5",
+     "Deals depend on relationships, timing and a lot of follow-up. We shape Salesforce around how your teams track contacts, properties and opportunities.",
+     ["ACO"], ["implementation", "platform", "analysis"]),
+    ("professional-services", "Professional services", "cover:0",
+     "Firms live on relationships and repeatable delivery. We shape Salesforce around how you win work, deliver it and keep clients informed.",
+     ["W8LESS", "goodcounsel", "Mediamint", "Cogknition"], ["analysis", "implementation", "managed"]),
+    ("manufacturing-distribution", "Manufacturing & distribution", "cover:1",
+     "Catalogs, accounts, orders and long customer relationships all need to line up. We shape Salesforce around how your sales and service teams work with customers.",
+     ["Purdy Products", "Twenty & Oak"], ["platform", "implementation", "managed"]),
+    ("events-exhibitions", "Events & exhibitions", "cover:4",
+     "Exhibitors, partners and organizers move through long planning cycles with many hand-offs. We tune Salesforce so every conversation and commitment lives in one place.",
+     ["GES"], ["marketing", "platform", "implementation"]),
+]
+SVC_BY = {i: (t, one) for i, t, one, *_r in SERVICES}
+
+def ind_thumb(spec):
+    kind, ref = spec.split(":")
+    if kind == "photo":
+        return f'<img src="assets/media/{ref}.jpg" alt="" loading="lazy">'
+    n = int(ref)
+    return f'<div class="th-sq">{cover_sleeve(n, SERVICES[n][0])}</div>'
+
+pl_rows = ""
+for n, (sid, name, th, blurb, cl, svcs) in enumerate(IND):
+    chips = "".join(f'<span class="chip">{c}</span>' for c in cl)
+    sv = "".join(f'<li><a href="service-{x}.html"><b>{COVER_TITLE[x]}</b><span>{SVC_BY[x][1]}</span></a></li>' for x in svcs)
+    meta = f'Track {n+1:02d}' + (f' · {len(cl)} client{"s" if len(cl) != 1 else ""}' if cl else '')
+    pl_rows += f"""<article class="pl-item" id="{sid}">
+<h2><button type="button" class="pl-row" aria-expanded="false" aria-controls="p-{sid}"><span class="pl-th">{ind_thumb(th)}</span><span class="pl-name">{name}</span><sup>{meta}</sup><span class="pl-arr" aria-hidden="true">→</span></button></h2>
+<div class="pl-panel" id="p-{sid}" role="region" aria-label="{name}"><div class="pl-inner"><div class="pl-cols">
+<div class="pl-c1"><p>{blurb}</p><a class="btn pl-btn" href="{CAL}" target="_blank" rel="noopener">Talk about {name.lower()}</a></div>
+<div class="pl-c2"><span class="pl-lab">Services to explore</span><ul class="pl-svc">{sv}</ul></div>
+<div class="pl-c3">{"<span class='pl-lab'>Worked with</span><div class='chips'>" + chips + "</div>" if cl else "<span class='pl-lab'>Your team</span><p class='pl-note'>Tell us how you work and we will tune Salesforce around it.</p>"}</div>
+</div></div></div></article>
+"""
+
+steps4 = "".join(f'<li><span class="k">0{n+1}</span><b>{a}</b><p>{b2}</p></li>' for n, (a, b2) in enumerate(STEPS))
+covers_row = "".join(f'<a class="album sm" href="service-{i}.html" style="--r:{TILT[n]}deg" aria-label="{COVER_TITLE[i]}"><span class="tilt">{cover_sleeve(n, i)}</span></a>' for n, (i, *_r) in enumerate(SERVICES))
+
 who = f"""
-<section class="page-hero"><h1>Who we help</h1><p>Partner with the Salesforce team that speaks your language.</p></section>
-<section class="industry" id="healthcare">
-  <div><span class="k">01</span><h2>Healthcare</h2></div>
-  <div><p>Clinics and healthcare organizations run on relationships, referrals and process. We tune Salesforce to the way care teams, front offices and growth teams actually work.</p><p class="todo">Content to be confirmed with Tony: healthcare use cases, outcomes and a client story.</p></div>
-  <div class="ph"><img src="assets/media/hc-doctors-laptop.jpg" alt="Two healthcare professionals reviewing a record on a laptop" loading="lazy"></div>
+<section class="pl" data-dk>
+<div class="pl-head"><h1>Who we help</h1>
+<div class="pl-intro"><span class="pl-count">{len(IND):02d} industries</span><p>Partner with the Salesforce team that speaks your language. Choose an industry to see how we help.</p></div></div>
+<div class="pl-list">{pl_rows}<a class="pl-item pl-more" href="{CAL}" target="_blank" rel="noopener"><span class="pl-row"><span class="pl-th pl-q">?</span><span class="pl-name">Your industry</span><sup>Not listed? Let’s talk</sup><span class="pl-arr" aria-hidden="true">→</span></span></a></div>
 </section>
-<section class="industry alt" id="life-sciences" data-dk>
-  <div><span class="k">02</span><h2>Life sciences</h2></div>
-  <div><p>Life sciences companies need CRM that respects complex sales cycles, stakeholders and data. We build Salesforce around the way your products reach the people who need them.</p><p class="todo">Content to be confirmed with Tony: life sciences use cases, outcomes and a client story.</p></div>
-  <div class="ph"><img src="assets/media/ls-scientist-microscope.jpg" alt="Scientist at a microscope with a laptop showing sample data" loading="lazy"></div>
-</section>
+<section class="wh-how"><h2 class="reveal">The same approach, in any industry.</h2><ol class="wh-steps">{steps4}</ol><a class="more" href="approach.html">See our approach</a></section>
+<section class="wh-svc"><h2 class="reveal">Services we bring to every team.</h2><div class="wh-covers">{covers_row}</div><a class="more" href="what-we-do.html">See everything we do</a></section>
 {clients_block()}
 {inline_cta()}
 """
-page("who-we-help.html", "Who We Help", "Salesforce consulting for healthcare and life sciences organizations.", who, "who-we-help.html")
+page("who-we-help.html", "Who We Help", "Salesforce consulting for healthcare, life sciences, higher education, real estate, professional services, manufacturing and events organizations.", who, "who-we-help.html")
 
 # ---------------------------------------------------------------- APPROACH --
 steps = [

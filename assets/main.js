@@ -283,4 +283,23 @@
     secs.forEach(function (s) { io.observe(s); });
   })();
 
+
+  // ---------- who we help: playlist accordion ----------
+  (function () {
+    var items = $$('.pl-item[id]'); if (!items.length) return;
+    var set = function (it, on) {
+      if (on) it.setAttribute('data-open', ''); else it.removeAttribute('data-open');
+      $('.pl-row', it).setAttribute('aria-expanded', on ? 'true' : 'false');
+    };
+    var open = function (it, scroll) {
+      items.forEach(function (o) { set(o, o === it && !it.hasAttribute('data-open')); });
+      var isOpen = it.hasAttribute('data-open');
+      try { history.replaceState(null, '', isOpen ? '#' + it.id : location.pathname); } catch (e) {}
+      if (isOpen && scroll) setTimeout(function () { it.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }, 120);
+    };
+    items.forEach(function (it) { $('.pl-row', it).addEventListener('click', function () { open(it, true); }); });
+    var h = location.hash.slice(1), first = h && document.getElementById(h);
+    if (first && first.classList.contains('pl-item')) { set(first, true); }
+  })();
+
 })();
