@@ -468,7 +468,6 @@ wwd = f"""
 {rows}
 {inline_cta("Not sure which service fits? Start with a conversation.")}
 """
-page("what-we-do.html", "What We Do", "Salesforce implementation, platform app development, training, managed services, marketing automation and business analysis.", wwd, "what-we-do.html")
 
 # ---- one full page per service ------------------------------------------------------------
 PAGES = {
@@ -561,7 +560,7 @@ wdn = f"""
 <section class="wd-mq" aria-hidden="true"><div class="wd-track"><div>{names} {names}</div><div>{names} {names}</div></div></section>
 {inline_cta("Not sure which service fits? Start with a conversation.")}
 """
-page("what-we-do-new.html", "What We Do", "Salesforce implementation, platform app development, training, managed services, marketing automation and business analysis.", wdn, "what-we-do.html")
+page("what-we-do.html", "What We Do", "Salesforce implementation, platform app development, training, managed services, marketing automation and business analysis.", wdn, "what-we-do.html")
 
 # ------------------------------------------------------------ WHO WE HELP ---
 IND = [
