@@ -267,23 +267,6 @@
     })(0);
   })();
 
-  // ---------- what we do (new): sticky cover frame follows the text ----------
-  (function () {
-    var secs = $$('.wd-sec'), cov = $$('.wd-cover'), bar = $$('.wd-bar i'), num = $('[data-wdn]');
-    if (!secs.length || !('IntersectionObserver' in window)) return;
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var n = +e.target.dataset.i;
-        cov.forEach(function (c, k) { c.classList.toggle('on', k === n); });
-        bar.forEach(function (b, k) { b.classList.toggle('on', k === n); });
-        if (num) num.textContent = '0' + (n + 1);
-      });
-    }, { rootMargin: '-45% 0px -45% 0px' });
-    secs.forEach(function (s) { io.observe(s); });
-  })();
-
-
   // ---------- who we help: playlist accordion ----------
   (function () {
     var items = $$('.pl-item[id]'); if (!items.length) return;

@@ -536,31 +536,6 @@ for n, (i, t, one, nk, li) in enumerate(SERVICES):
     page(f"service-{i}.html", t, one + ". " + pg["intro"][:110], body, "what-we-do.html")
 
 
-# ---- What We Do (new layout): crate of spines + sticky cover frame ---------------------------
-DISC = ('<svg class="wd-disc" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99" fill="#0b0f1a" stroke="#2a3248"/>'
-        + "".join(f'<circle cx="100" cy="100" r="{r}" fill="none" stroke="#1b2236" stroke-width=".8"/>' for r in range(40, 98, 5))
-        + '<path d="M100 100L196 70A100 100 0 0 1 196 130z" fill="#fff" opacity=".06"/><path d="M100 100L4 130A100 100 0 0 1 4 70z" fill="#fff" opacity=".06"/>'
-        + f'<circle cx="100" cy="100" r="30" fill="{BLUE}"/><circle cx="100" cy="100" r="4" fill="#0b0f1a"/></svg>')
-spines = "".join(f'<a class="spine" href="#wd-{i}" style="--c:{COLOR[i]}"><span class="sp-n">0{n+1}</span><span class="sp-t">{COVER_TITLE[i]}</span></a>' for n, (i, *_r) in enumerate(SERVICES))
-covers = "".join(f'<div class="wd-cover{" on" if n == 0 else ""}" data-i="{n}"><div class="wd-sq">{cover_sleeve(n, i)}</div></div>' for n, (i, *_r) in enumerate(SERVICES))
-secs = ""
-for n, (i, t, one, nk, li) in enumerate(SERVICES):
-    bl = "".join(f"<li>{x}</li>" for x in PAGES[i]["inc"][:4])
-    secs += (f'<article class="wd-sec" id="wd-{i}" data-i="{n}"><div class="wd-m"><div class="wd-sq">{cover_sleeve(n, i)}</div></div>'
-             f'<span class="wd-no">0{n+1} <i>/ 06</i></span><h2><a href="service-{i}.html">{t}</a></h2><span class="wd-cat">{DESC[i][0]}</span>'
-             f'<p>{DESC[i][1]}</p><ul class="ticks">{bl}</ul><a class="more" href="service-{i}.html">Learn more</a></article>')
-ticks = "".join(f'<i{" class=on" if n == 0 else ""}></i>' for n in range(len(SERVICES)))
-names = " ".join(f"<span>{COVER_TITLE[i]}</span>" for i, *_r in SERVICES)
-wdn = f"""
-<section class="wd-hero"><p class="crumb">What we do</p><h1>Six ways we tune your Salesforce.</h1><p class="wd-lede">Change management and process automation, with Salesforce at the core. Pick a record from the crate, or scroll the full set.</p>
-<nav class="crate" aria-label="Services">{spines}</nav></section>
-<section class="wd"><div class="wd-text">{secs}</div>
-<aside class="wd-frame" aria-hidden="true"><div class="wd-stage">{DISC}{covers}</div>
-<div class="wd-meta"><span class="wd-side">Side A · <b data-wdn>01</b> / 06</span><span class="wd-bar">{ticks}</span></div></aside></section>
-<section class="wd-mq" aria-hidden="true"><div class="wd-track"><div>{names} {names}</div><div>{names} {names}</div></div></section>
-{inline_cta("Not sure which service fits? Start with a conversation.")}
-"""
-page("what-we-do.html", "What We Do", "Salesforce implementation, platform app development, training, managed services, marketing automation and business analysis.", wdn, "what-we-do.html")
 
 # ------------------------------------------------------------ WHO WE HELP ---
 IND = [
@@ -624,6 +599,35 @@ who = f"""
 {inline_cta()}
 """
 page("who-we-help.html", "Who We Help", "Salesforce consulting for healthcare, life sciences, higher education, real estate, professional services, manufacturing and events organizations.", who, "who-we-help.html")
+
+# ---- What We Do: same playlist selector as Who We Help, with its own twist -----------------------------
+wd_rows = ""
+for n, (sid, t, one, nk, li) in enumerate(SERVICES):
+    pg = PAGES[sid]
+    inc = "".join(f"<li>{x}</li>" for x in pg["inc"][:4])
+    fitl = "".join(f"<li>{x}</li>" for x in pg["fit"])
+    wd_rows += f"""<article class="pl-item" id="{sid}">
+<h2><button type="button" class="pl-row" aria-expanded="false" aria-controls="p-{sid}"><span class="pl-no">0{n+1}</span><span class="pl-th"><span class="th-sq">{cover_sleeve(n, sid)}</span></span><span class="pl-name">{COVER_TITLE[sid]}</span><sup>{one}</sup><span class="pl-arr" aria-hidden="true">→</span></button></h2>
+<div class="pl-panel" id="p-{sid}" role="region" aria-label="{t}"><div class="pl-inner"><div class="pl-cols wd-cols">
+<div class="wd-cv"><a class="album" href="service-{sid}.html" style="--r:{TILT[n]}deg" aria-label="{COVER_TITLE[sid]}"><span class="tilt">{cover_sleeve(n, sid)}</span></a></div>
+<div class="pl-c1"><span class="pl-lab">{pg["tag"]}</span><p>{pg["intro"]}</p><div class="pl-btns"><a class="btn pl-btn" href="service-{sid}.html">Learn more</a><a class="btn pl-btn ghost" href="{CAL}" target="_blank" rel="noopener">Schedule time</a></div></div>
+<div class="pl-c2"><span class="pl-lab">What’s included</span><ul class="ticks">{inc}</ul></div>
+<div class="pl-c3"><span class="pl-lab">A good fit when</span><ul class="ticks">{fitl}</ul></div>
+</div></div></div></article>
+"""
+ind_chips = "".join(f'<a class="chip" href="who-we-help.html#{x[0]}">{x[1]}</a>' for x in IND)
+steps_w = "".join(f'<li><span class="k">0{n+1}</span><b>{a2}</b><p>{b2}</p></li>' for n, (a2, b2) in enumerate(STEPS))
+wdn = f"""
+<section class="pl pl-wd" data-dk>
+<div class="pl-head"><h1>What we do</h1>
+<div class="pl-intro"><span class="pl-count">{len(SERVICES):02d} services · Side A</span><p>Change management and process automation, with Salesforce at the core. Choose a service to see what is included and when it fits.</p></div></div>
+<div class="pl-list">{wd_rows}<a class="pl-item pl-more" href="{CAL}" target="_blank" rel="noopener"><span class="pl-row"><span class="pl-no">+</span><span class="pl-th pl-q">?</span><span class="pl-name">Not sure yet</span><sup>Start with a conversation</sup><span class="pl-arr" aria-hidden="true">→</span></span></a></div>
+</section>
+<section class="wh-how"><h2 class="reveal">How every project plays out.</h2><ol class="wh-steps">{steps_w}</ol><a class="more" href="approach.html">See our approach</a></section>
+<section class="wh-svc wd-ind"><h2 class="reveal">Built for the teams we help.</h2><div class="chips big">{ind_chips}</div><a class="more" href="who-we-help.html">See who we help</a></section>
+{inline_cta("Not sure which service fits? Start with a conversation.")}
+"""
+page("what-we-do.html", "What We Do", "Salesforce implementation, platform app development, training, managed services, marketing automation and business analysis.", wdn, "what-we-do.html")
 
 # ---------------------------------------------------------------- APPROACH --
 steps = [
