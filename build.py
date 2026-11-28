@@ -9,7 +9,7 @@ PHONE = "1-312-971-2225"
 BLUE, INK = "#0d3f88", "#0b0f1a"
 
 NAV = [("what-we-do.html", "What We Do"), ("who-we-help.html", "Who We Help"),
-       ("approach.html", "Our Approach"), ("about.html", "About")]
+       ("approach.html", "How We Work"), ("about.html", "About")]
 
 # ---- real music notation ------------------------------------------------------
 # Each note is drawn in a 110x140 box (viewBox -25 0 110 140) with the notehead centred on (30,70).
@@ -140,8 +140,8 @@ SERVICES = [
 # Album-cover colours: break the brand palette on purpose and follow each service across the site.
 COLOR = {"implementation": "#F25C3B", "platform": "#7B5CF0", "training": "#1FB58F",
          "managed": "#F2B632", "marketing": "#E8478B", "analysis": "#2F8BEA"}
-COVER_TITLE = {"implementation": "Implementation", "platform": "Platform Apps", "training": "Training",
-               "managed": "Managed Services", "marketing": "Marketing Automation", "analysis": "Business Analysis"}
+COVER_TITLE = {"implementation": "Salesforce Implementation", "platform": "Salesforce App Development", "training": "Salesforce Training",
+               "managed": "Managed Services", "marketing": "Marketing Automation", "analysis": "Business & Technology Consulting"}
 
 def shade(hex_, f):
     r, g, b = (int(hex_[i:i + 2], 16) for i in (1, 3, 5))
@@ -182,20 +182,21 @@ def cover_sleeve(n, sid):
         grade = "background:#e8832a;mix-blend-mode:color;opacity:.9"
         slot = ('<rect x="46" y="9" width="116" height="15" rx="7.5" fill="FILL" stroke="rgba(255,255,255,.3)" stroke-width=".8"/>'
                 '<circle cx="198" cy="16" r="13" fill="FILL" stroke="rgba(255,255,255,.3)" stroke-width=".8"/>')
-        sz = fit(30, 164, title, .47)
-        typ = credit(14, 44, CREAM) + T(188, 188, title, sz, "osw b", CREAM, "end")
+        sz = fit(34, 164, max(l1, l2, key=len), .5)
+        typ = credit(14, 44, CREAM) + T(188, 162, l1, sz, "osw b", CREAM, "end") + T(188, 162 + sz + 3, l2, sz, "osw b", CREAM, "end")
         return sleeve(n, base, grade, "tex-paper", cutout(n, slot), typ)
     if n == 1:   # two-tone blocks
         v = "#7B5CF0"
         base = (f'<svg class="cbase" viewBox="0 0 200 200" preserveAspectRatio="none"><rect width="200" height="200" fill="{v}"/>'
                 f'<rect width="200" height="136" fill="#ece6d6"/></svg>')
-        sz = fit(46, 168, l1, .5)
+        sz = fit(46, 168, max(l1, l2, key=len), .5)
         typ = (credit(16, 24, INK_) + T(16, 80, l1, sz, "osw b", INK_) + T(16, 80 + sz + 4, l2, sz, "osw b", INK_))
         return sleeve(n, base, "background:transparent", "tex-linen", "", typ)
     if n == 2:   # green: studio microphone photograph
         base = '<img class="cimg raw" src="assets/covers/mic.jpg" alt="" loading="lazy">'
         grade = "background:#1FB58F;mix-blend-mode:color;opacity:.95"
-        typ = credit(14, 22, "#d9f5e8") + T(14, 186, title, fit(40, 172, title, .6), "ser", "#d9f5e8")
+        sz = fit(34, 172, max(l1, l2, key=len), .6)
+        typ = credit(14, 22, "#d9f5e8") + T(14, 160, l1, sz, "ser", "#d9f5e8") + T(14, 160 + sz + 3, l2, sz, "ser", "#d9f5e8")
         return sleeve(n, base, grade, "tex-paper", "", typ)
     if n == 3:   # moody turntable photograph, thumb notch cut into the top edge
         base = '<img class="cimg raw" src="assets/covers/vinyl.jpg" alt="" loading="lazy">'
@@ -218,8 +219,9 @@ def cover_sleeve(n, sid):
     base = '<img class="cimg raw muted" src="assets/covers/console.jpg" alt="" loading="lazy">'
     grade = "background:#244f8f;mix-blend-mode:color;opacity:.92"
     tape = '<g transform="rotate(-38 22 14)"><rect x="-14" y="2" width="70" height="24" fill="#e9dfc2" opacity=".82"/><rect x="-14" y="2" width="70" height="24" fill="none" stroke="rgba(0,0,0,.12)"/></g>'
-    sz = fit(50, 178, l1, .5)
-    typ = (credit(186, 18, CREAM, "end") + T(10, 150, l1, sz, "osw b", CREAM) + T(10, 150 + sz + 2, l2, fit(50, 178, l2, .5), "osw b", CREAM) + tape)
+    ls = ["BUSINESS &", "TECHNOLOGY", "CONSULTING"]
+    sz = fit(34, 178, "TECHNOLOGY", .5)
+    typ = (credit(186, 18, CREAM, "end") + "".join(T(10, 122 + k * (sz + 2), x, sz, "osw b", CREAM) for k, x in enumerate(ls)) + tape)
     shade_ = ('<defs><linearGradient id="shd5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06142c" stop-opacity="0"/>'
               '<stop offset="1" stop-color="#06142c" stop-opacity=".85"/></linearGradient></defs><rect y="70" width="200" height="130" fill="url(#shd5)"/>')
     return sleeve(n, base, grade, "tex-paper", shade_, typ)
@@ -402,9 +404,10 @@ home = f"""
   <div class="hero-art" aria-hidden="true"><i class="grunge"><i class="smoke a"></i><i class="smoke b"></i></i><i class="grain2"></i></div>
   <span class="sticker">CRM Tuned for Performance</span>
   <h1>Lyric Solutions</h1>
-  <p class="lede">Salesforce solutions that perform. We’ve mastered the art of tuning your business, so every team plays in harmony.</p>
-  <a class="pointer" href="what-we-do.html"><span>Flip through our catalog</span><svg viewBox="0 0 90 120" aria-hidden="true"><defs><filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs><g filter="url(#rough)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8C30 2 62 14 66 44C69 66 58 84 60 100" stroke-width="3.6"/><path d="M15 11C34 7 60 18 64 46C67 68 60 82 62 98" stroke-width="1.6" opacity=".55"/><path d="M42 84C50 90 56 98 61 108C67 98 74 90 82 82" stroke-width="3.6"/><path d="M44 87C51 92 57 100 62 106" stroke-width="1.5" opacity=".55"/></g></svg></a>
-  {badge}
+  <p class="lede">Salesforce solutions built around how your business really works.<br>Practical thinking, straight answers, and the experience to get the work done right.</p>
+  <ul class="triad"><li>Straight answers.</li><li>Practical solutions.</li><li>Built to work.</li></ul>
+  <a class="pointer" href="what-we-do.html"><span>Explore our services</span><svg viewBox="0 0 90 120" aria-hidden="true"><defs><filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs><g filter="url(#rough)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8C30 2 62 14 66 44C69 66 58 84 60 100" stroke-width="3.6"/><path d="M15 11C34 7 60 18 64 46C67 68 60 82 62 98" stroke-width="1.6" opacity=".55"/><path d="M42 84C50 90 56 98 61 108C67 98 74 90 82 82" stroke-width="3.6"/><path d="M44 87C51 92 57 100 62 106" stroke-width="1.5" opacity=".55"/></g></svg></a>
+  <div class="sfp"><img src="assets/salesforce-partner.png" alt="" width="60" height="64"><span>Salesforce<br>Partner</span></div>
   <div class="fan">{cards}</div>
 </section>
 </div>
