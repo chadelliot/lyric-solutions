@@ -418,7 +418,7 @@ home = f"""
   <div class="gap"></div>
   <article class="sc light">
     {bgnotes(INK, 23, 4)}{edge(2)}
-    <div class="txt"><span class="lbl">Industry focus</span><h2>Built for healthcare and life sciences</h2><p>Complex relationships, regulated data and long cycles: Salesforce tuned for the people who run them.</p><a class="go" href="who-we-help.html">Who we help</a></div>
+    <div class="txt"><span class="lbl">Industry focus</span><h2>Built to perform across industries</h2><p>From complex relationships to regulated data and long sales cycles, we tune Salesforce to fit the way your industry works.</p><a class="go" href="who-we-help.html">Who we help</a></div>
     <div class="panel media"><img class="slide s0" src="assets/media/hc-doctors-devices.jpg" alt="" loading="lazy"><div class="vlist" aria-label="Healthcare and life sciences at work"><video muted playsinline preload="metadata" src="assets/media/video/doctor-laptop.mp4"></video><video muted playsinline preload="metadata" src="assets/media/video/medical-team.mp4"></video><video muted playsinline preload="metadata" src="assets/media/video/scientist-microscope.mp4"></video><video muted playsinline preload="metadata" src="assets/media/video/pharmacy-lab.mp4"></video><video muted playsinline preload="metadata" src="assets/media/video/researcher-lab.mp4"></video></div></div>
   </article>
   <div class="gap"></div>
@@ -432,23 +432,23 @@ home = f"""
 
 ln_y = [50, 110, 170, 230, 290]
 score_lines = "".join(f'<span class="ln" style="top:{y}px"></span>' for y in ln_y)
-score_items = ""
+score_items = '<svg viewBox="0 0 44 240" aria-hidden="true" style="position:absolute;left:2px;top:50px;width:44px;height:240px;pointer-events:none"><g fill="#0b0f1a" font-family="Georgia,serif" font-size="78" font-weight="bold" text-anchor="middle" dominant-baseline="central"><text x="22" y="60">6</text><text x="22" y="180">8</text></g></svg><span aria-hidden="true" style="position:absolute;right:0;top:50px;height:242px;width:3px;background:#0b0f1a;pointer-events:none"></span>'
 for n, (i, t, one, nk, li) in enumerate(SERVICES):
     d = "down" if li <= 2 else "up"
     score_items += (f'<a class="it" href="service-{i}.html" style="left:{n*100/6:.2f}%;top:{ln_y[li]-65}px" aria-label="{t}">'
-                    f'{note_svg(nk, d, INK, BLUE)}</a>')
+                    f'{note_svg("eighth", d, INK, BLUE)}</a>')
 caps = "".join(f'<a href="service-{s[0]}.html">{s[1]}<small>{s[2]}</small></a>' for s in SERVICES)
 home += f"""
 <section class="score-sec">
   <h2 class="reveal">One score, six movements</h2>
   <p class="sub reveal">Everything we do is written to play together.</p>
-  <div class="scroller"><div class="score">{score_lines}{score_items}</div>
+  <div class="scroller"><div class="score" role="group" aria-label="One measure in 6/8 time, six eighth notes, one per service">{score_lines}{score_items}</div>
   <div class="caps">{caps}</div></div>
 </section>
 
 {clients_block()}
 """
-page("index.html", "Salesforce Consulting", "Independent Salesforce agency for healthcare and life sciences. CRM Tuned for Performance.", home)
+page("index.html", "Salesforce Consulting", "Independent Salesforce agency serving organizations across industries. CRM Tuned for Performance.", home)
 
 # ------------------------------------------------------------- WHAT WE DO ---
 DESC = {
