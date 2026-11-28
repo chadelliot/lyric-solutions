@@ -172,6 +172,11 @@ def sleeve(n, base, grade, tex, cuts, typ):
 ART = "LYRIC SOLUTIONS"
 
 def cover_sleeve(n, sid):
+    """Tony's cover art (cropped from his mock-up): titles and the Lyric Solutions credit are part of the image."""
+    return (f'<span class="sleeve s{n}"><img class="cimg tony" src="assets/covers/tony-{n+1}.jpg" alt="{COVER_TITLE[sid]}" loading="lazy">'
+            '<i class="cgloss"></i></span>')
+
+def cover_sleeve_old(n, sid):
     """Six different albums. The 'LYRIC SOLUTIONS' credit is always small; the service title is the hero."""
     title = COVER_TITLE[sid].upper()
     words = title.split()
