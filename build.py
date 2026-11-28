@@ -125,15 +125,15 @@ def shape(kind, c1=INK, c2=BLUE):                # simple shapes kept for the Ap
 def inner(svg):
     return svg.split(">", 1)[1].rsplit("</svg>", 1)[0]
 
-# One note per service; it follows that service everywhere.
-# (id, title, one-liner, note, staff line used on the homepage score)
+# Service metadata; staff position is only used in the homepage score.
+# (id, title, one-liner, staff line used on the homepage score)
 SERVICES = [
-    ("implementation", "Salesforce Implementation", "Roadmapped around your growth plan", "quarter", 2),
-    ("platform", "Platform App Development", "Custom apps on the Salesforce platform", "eighth", 0),
-    ("training", "Training for Teams and Admins", "For teams and admins", "half", 3),
-    ("managed", "Managed Services", "Ongoing admin and improvement", "whole", 1),
-    ("marketing", "Marketing Automation", "Marketing Cloud Account Engagement", "sixteenth", 4),
-    ("analysis", "Business Analysis & Tech Evaluation", "Process analysis and tech evaluation", "pair", 2),
+    ("implementation", "Salesforce Implementation", "Roadmapped around your growth plan", 2),
+    ("platform", "Platform App Development", "Custom apps on the Salesforce platform", 0),
+    ("training", "Training for Teams and Admins", "For teams and admins", 3),
+    ("managed", "Managed Services", "Ongoing admin and improvement", 1),
+    ("marketing", "Marketing Automation", "Marketing Cloud Account Engagement", 4),
+    ("analysis", "Business Analysis & Tech Evaluation", "Process analysis and tech evaluation", 2),
 ]
 
 
@@ -340,7 +340,7 @@ def video(name):
 import math
 fan_items = ""
 TILT = [-4, 3, -2, 4, -3, 2]
-for n, (i, t, one, nk, li) in enumerate(SERVICES):
+for n, (i, t, one, li) in enumerate(SERVICES):
     fan_items += (f'<a class="cover" href="service-{i}.html" style="--x:{n-2.5:.2f};--r:{TILT[n]}deg" aria-label="{t}">'
                   f'<span class="tilt">{cover_sleeve(n, i)}</span><span class="clbl">{COVER_TITLE[i]}</span></a>')
 cards = fan_items
@@ -432,8 +432,8 @@ home = f"""
 
 ln_y = [50, 110, 170, 230, 290]
 score_lines = "".join(f'<span class="ln" style="top:{y}px"></span>' for y in ln_y)
-score_items = '<svg viewBox="0 0 44 240" aria-hidden="true" style="position:absolute;left:2px;top:50px;width:44px;height:240px;pointer-events:none"><g fill="#0b0f1a" font-family="Georgia,serif" font-size="78" font-weight="bold" text-anchor="middle" dominant-baseline="central"><text x="22" y="60">6</text><text x="22" y="180">8</text></g></svg><span aria-hidden="true" style="position:absolute;right:0;top:50px;height:242px;width:3px;background:#0b0f1a;pointer-events:none"></span>'
-for n, (i, t, one, nk, li) in enumerate(SERVICES):
+score_items = '<span aria-hidden="true" style="position:absolute;left:0;top:50px;height:242px;width:3px;background:#0b0f1a;pointer-events:none"></span><span aria-hidden="true" style="position:absolute;right:0;top:50px;height:242px;width:3px;background:#0b0f1a;pointer-events:none"></span>'
+for n, (i, t, one, li) in enumerate(SERVICES):
     d = "down" if li <= 2 else "up"
     score_items += (f'<a class="it" href="service-{i}.html" style="left:{n*100/6:.2f}%;top:{ln_y[li]-65}px" aria-label="{t}">'
                     f'{note_svg("eighth", d, INK, BLUE)}</a>')
@@ -465,7 +465,7 @@ def album(n, sid, cls=""):
 
 rows = "".join(f"""<article class="svc" id="{i}"><div class="svc-l"><h3><a href="service-{i}.html">{t}</a></h3><span class="cat">{DESC[i][0]}</span></div>
 <div class="svc-m"><p class="reveal">{DESC[i][1]}</p><a class="more" href="service-{i}.html">Learn more</a></div><div class="svc-r">{album(n, i)}</div></article>"""
-               for n, (i, t, _, nk, li) in enumerate(SERVICES))
+               for n, (i, t, _, li) in enumerate(SERVICES))
 wwd = f"""
 <section class="page-hero"><h1>What we do</h1><p>Change management and process automation, with Salesforce at the core.</p></section>
 {rows}
@@ -514,7 +514,7 @@ PAGES = {
 STEPS = [("Listen", "We learn how your people actually work."), ("Blueprint", "We design the approach with your team and review it together."),
          ("Compose", "We build and automate, then show you working results early."), ("Perform", "We launch, train and keep improving.")]
 
-for n, (i, t, one, nk, li) in enumerate(SERVICES):
+for n, (i, t, one, li) in enumerate(SERVICES):
     pg = PAGES[i]
     li_inc = "".join(f"<li>{x}</li>" for x in pg["inc"])
     li_fit = "".join(f"<li>{x}</li>" for x in pg["fit"])
@@ -605,7 +605,7 @@ page("who-we-help.html", "Who We Help", "Salesforce consulting for healthcare, l
 
 # ---- What We Do: same playlist selector as Who We Help, with its own twist -----------------------------
 wd_rows = ""
-for n, (sid, t, one, nk, li) in enumerate(SERVICES):
+for n, (sid, t, one, li) in enumerate(SERVICES):
     pg = PAGES[sid]
     inc = "".join(f"<li>{x}</li>" for x in pg["inc"][:4])
     fitl = "".join(f"<li>{x}</li>" for x in pg["fit"])
