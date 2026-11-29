@@ -434,8 +434,8 @@ HW = [("navy", "Straight answers.", "Clear recommendations. Honest guidance.", "
 hw = "".join(f'<article class="hw-c {c} reveal"><i class="hw-bar" aria-hidden="true"></i><h3>{t}</h3><p class="hw-s">{sub}</p><p class="hw-b">{b}</p></article>' for c, t, sub, b in HW)
 
 VIDS = [("real-estate", "Real Estate &amp; Land", "assets/media/who/real-estate.jpg", "Two property professionals reviewing a land map in a field"),
-        ("financial-services", "Financial Services", "assets/media/who/financial-services.svg", "An advisor reviewing a plan with two clients"),
-        ("manufacturing", "Manufacturing", "assets/media/who/manufacturing.svg", "An operations lead and an employee reviewing production information")]
+        ("financial-services", "Financial Services", "assets/media/who/financial-services.jpg", "An advisor reviewing a plan with two clients"),
+        ("manufacturing", "Manufacturing", "assets/media/who/manufacturing.jpg", "An operations lead and an employee reviewing production information")]
 vstage = "".join(
     f'<video class="wv" data-i="{i}" muted loop playsinline preload="{"auto" if i == 0 else "none"}" poster="{p}" aria-label="{al}" tabindex="-1">'
     f'<source data-src="assets/media/who/{k}.mp4" type="video/mp4"></video>' for i, (k, l, p, al) in enumerate(VIDS))
