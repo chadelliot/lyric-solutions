@@ -285,4 +285,34 @@
     if (first && first.classList.contains('pl-item')) { set(first, true); }
   })();
 
+
+  // ---------- home: who we help video component ----------
+  (function () {
+    var stage = document.querySelector('.wv-stage'); if (!stage) return;
+    var vids = [].slice.call(stage.querySelectorAll('.wv')), tabs = [].slice.call(document.querySelectorAll('.wv-tabs button')),
+        pp = stage.querySelector('.wv-pp'), reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var cur = 0, paused = reduce, auto = !reduce, timer = null;
+    function load(v) { var s = v.querySelector('source'); if (s && !s.src && s.dataset.src) { s.src = s.dataset.src; v.load(); } }
+    function play(v) { if (paused) return; var p = v.play && v.play(); if (p && p.catch) p.catch(function () {}); }
+    function show(i) {
+      cur = i;
+      vids.forEach(function (v, k) { var on = k === i; v.classList.toggle('on', on); if (on) { load(v); v.currentTime = 0; play(v); } else v.pause(); });
+      tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; });
+      var nx = vids[(i + 1) % vids.length]; if (nx) load(nx);
+    }
+    function sched() { clearTimeout(timer); if (auto && !paused) timer = setTimeout(function () { show((cur + 1) % vids.length); sched(); }, 7000); }
+    tabs.forEach(function (t, k) {
+      t.addEventListener('click', function () { auto = false; clearTimeout(timer); show(k); });
+      t.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+        e.preventDefault(); var k2 = (k + d + tabs.length) % tabs.length; auto = false; clearTimeout(timer); show(k2); tabs[k2].focus();
+      });
+    });
+    function setPaused(p) {
+      paused = p; pp.setAttribute('aria-pressed', p ? 'true' : 'false'); pp.setAttribute('aria-label', p ? 'Play videos' : 'Pause videos');
+      if (p) { vids.forEach(function (v) { v.pause(); }); clearTimeout(timer); } else { play(vids[cur]); sched(); }
+    }
+    pp.addEventListener('click', function () { setPaused(!paused); });
+    setPaused(reduce); show(0); sched();
+  })();
 })();

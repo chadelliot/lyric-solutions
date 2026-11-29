@@ -5,6 +5,8 @@ VER = int(time.time())
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CAL = "https://calendly.com/lyricsolutions/introductions_and_salesforce_plans"
+FOOT_ORDER = ["implementation", "analysis", "platform", "marketing", "training", "managed"]
+REVIEWS_URL = "https://appexchange.salesforce.com/consulting"  # TODO(Tony): replace with the Lyric Solutions AgentExchange listing URL
 PHONE = "1-312-971-2225"
 BLUE, INK = "#0d3f88", "#0b0f1a"
 
@@ -259,6 +261,7 @@ def page(filename, title, desc, body, active="", promo=True):
     nav = "".join(f'<a href="{h}" class="{"on" if h == active else ""}">{l}</a>' for h, l in NAV)
     nav += f'<a class="talk" href="{CAL}" target="_blank" rel="noopener">Let’s Talk</a>'
     foot_nav = "".join(f'<a href="{h}">{l}</a>' for h, l in NAV)
+    foot_svc = "".join(f'<a href="service-{sid}.html">{COVER_TITLE[sid]}</a>' for sid in FOOT_ORDER)
     html = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -288,16 +291,19 @@ def page(filename, title, desc, body, active="", promo=True):
 {body}
 </main>
 <footer class="foot" data-dk>
-  <div>
-    <a class="foot-big" href="{CAL}" target="_blank" rel="noopener">Let’s talk</a>
-    <div class="foot-pills"><a class="pill solid" href="{CAL}" target="_blank" rel="noopener">Schedule time</a><a class="pill" href="tel:{PHONE.replace('-', '')}">{PHONE}</a></div>
+  <div class="foot-top">
+    <span class="foot-bar" aria-hidden="true"></span>
+    <h2 class="foot-big">Let’s talk.</h2>
+    <p class="foot-sub">Tell us what you’re trying to solve.</p>
+    <p class="foot-body">We’ll talk through your goals, share our perspective, and figure out the right next step together.</p>
+    <div class="foot-pills"><a class="pill solid" href="{CAL}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" stroke-width="2.6"/></svg>Schedule a time</a><span class="foot-call">Prefer to call? <a href="tel:+13129712225">{PHONE}</a></span></div>
+  </div>
+  <div class="foot-bot">
     <div class="foot-cols">
       <div><h4>Explore</h4>{foot_nav}</div>
-      <div><h4>Services</h4><a href="service-implementation.html">Implementation</a><a href="service-managed.html">Managed Services</a><a href="service-marketing.html">Marketing Automation</a></div>
-      <div><h4>Follow</h4><a href="https://www.linkedin.com/company/lyricsolutions/" target="_blank" rel="noopener">LinkedIn</a><a href="https://twitter.com/Lyric_Solutions" target="_blank" rel="noopener">Twitter</a></div>
+      <div><h4>Services</h4>{foot_svc}</div>
+      <div><h4>Follow</h4><a href="https://www.linkedin.com/company/lyricsolutions/" target="_blank" rel="noopener">LinkedIn</a></div>
     </div>
-  </div>
-  <div>
     <div class="foot-small"><span>© 2026 Lyric Data Solutions LLC</span><span>CRM Tuned for Performance</span></div>
     <div class="piano-strip" aria-hidden="true"></div>
   </div>
@@ -403,58 +409,95 @@ _bars = "".join(
     for i, h in enumerate(18 + 112 * abs(math.sin(i * .41) * math.cos(i * .13 + 1) * .7 + math.sin(i * .9) * .3) for i in range(56)))
 HERO_EQ = f'<svg class="eq" viewBox="0 0 672 150" preserveAspectRatio="xMaxYMax slice" fill="currentColor">{_bars}</svg>'
 
+# ---- homepage, per Tony's Nov 28 direction: Hero, What We Do, How We Work, Who We Help, Client Experience ----
+WWD = [("implementation", "Built around your growth plan"),
+       ("analysis", "Clarify needs to choose best-fit solutions"),
+       ("platform", "Custom solutions for unique business needs"),
+       ("marketing", "Salesforce marketing automation for stronger engagement"),
+       ("training", "Practical training for teams and admins"),
+       ("managed", "Keep Salesforce aligned with your evolving needs")]
+# Convention: noteheads below the middle line take stems up, above it stems down. Rows (0 = top line):
+WWD_HEAD = {"up": [3, 4, 3], "down": [1, 0, 1]}
+wwd = ""
+for n, (sid, desc) in enumerate(WWD):
+    d = "up" if n % 2 == 0 else "down"
+    li = WWD_HEAD[d][n // 2]
+    wwd += (f'<li class="mv {d}" style="--n:{n};--hl:{li}"><a class="mv-t" href="service-{sid}.html"><span class="mv-k">0{n+1}</span>'
+            f'<b>{COVER_TITLE[sid]}</b><span class="mv-d">{desc}</span></a>'
+            f'<i class="mv-line" aria-hidden="true"></i><i class="mv-dot" aria-hidden="true"></i>'
+            f'<span class="mv-note" aria-hidden="true">{note_svg("eighth", d, "#0d3f88", "#0d3f88")}</span></li>')
+staff_lines = "".join(f'<i style="--l:{k}"></i>' for k in range(5))
+
+HW = [("navy", "Straight answers.", "Clear recommendations. Honest guidance.", "We tell you what we recommend and why—including when there’s a simpler or better way."),
+      ("green", "Practical solutions.", "Shaped around your business.", "We ask the right questions, work through what’s missing, and involve you in the decisions that matter."),
+      ("brick", "Built to work.", "Ownership through the finish line.", "We handle the details, test the solution, and help your team put it to work.")]
+hw = "".join(f'<article class="hw-c {c} reveal"><i class="hw-bar" aria-hidden="true"></i><h3>{t}</h3><p class="hw-s">{sub}</p><p class="hw-b">{b}</p></article>' for c, t, sub, b in HW)
+
+VIDS = [("real-estate", "Real Estate &amp; Land", "assets/media/who/real-estate.jpg", "Two property professionals reviewing a land map in a field"),
+        ("financial-services", "Financial Services", "assets/media/who/financial-services.svg", "An advisor reviewing a plan with two clients"),
+        ("manufacturing", "Manufacturing", "assets/media/who/manufacturing.svg", "An operations lead and an employee reviewing production information")]
+vstage = "".join(
+    f'<video class="wv" data-i="{i}" muted loop playsinline preload="{"auto" if i == 0 else "none"}" poster="{p}" aria-label="{al}" tabindex="-1">'
+    f'<source data-src="assets/media/who/{k}.mp4" type="video/mp4"></video>' for i, (k, l, p, al) in enumerate(VIDS))
+vtabs = "".join(f'<button type="button" role="tab" id="wt{i}" aria-selected="{"true" if i == 0 else "false"}" data-i="{i}" tabindex="{0 if i == 0 else -1}">{l}</button>' for i, (k, l, p, al) in enumerate(VIDS))
+
+TEST = [("Real Estate &amp; Land", "Business understanding", "They considered our business process and recommended a user experience we hadn’t thought of that really made sense", "Molli Hagge", "Peoples Company"),
+        ("Financial Services", "Human + technology", "…guided us through a particularly challenging problem that required as much understanding of our human needs as our technology needs", "Jamie Osborn", "Co-Founder • Financial Services"),
+        ("Manufacturing", "Proactive approach", "They always ask questions to make sure they fully understand our needs and propose new solutions/functions we did not know were possible.", "Marissa Olliges", "Account Manager • Manufacturing")]
+tcards = "".join(
+    f'<figure class="ce-c reveal"><figcaption class="ce-i">{ind}<i aria-hidden="true"></i></figcaption><p class="ce-t">{th}</p>'
+    f'<blockquote><span class="ce-q" aria-hidden="true">“</span><p>{q}</p></blockquote><div class="ce-a"><b>{nm}</b><span>{ro}</span></div>'
+    f'<p class="ce-s">Verified Salesforce AgentExchange review</p></figure>' for ind, th, q, nm, ro in TEST)
+
 home = f"""
 <div class="hero-wrap">
-<section class="hero">
-  <div class="hero-art" aria-hidden="true"><i class="grunge"><i class="smoke a"></i><i class="smoke b"></i></i><i class="grain2"></i></div>
+<section class="hero sky" id="top">
+  <div class="sky-art" aria-hidden="true"><i class="cl a"></i><i class="cl b"></i><i class="sun"></i></div>
   <span class="sticker">CRM Tuned for Performance</span>
   <h1>Lyric Solutions</h1>
   <p class="lede">Salesforce solutions built around how your business really works.<br>Practical thinking, straight answers, and the experience to get the work done right.</p>
   <ul class="triad"><li>Straight answers.</li><li>Practical solutions.</li><li>Built to work.</li></ul>
-  <a class="pointer" href="what-we-do.html"><span>Explore our services</span><svg viewBox="0 0 90 120" aria-hidden="true"><defs><filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs><g filter="url(#rough)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8C30 2 62 14 66 44C69 66 58 84 60 100" stroke-width="3.6"/><path d="M15 11C34 7 60 18 64 46C67 68 60 82 62 98" stroke-width="1.6" opacity=".55"/><path d="M42 84C50 90 56 98 61 108C67 98 74 90 82 82" stroke-width="3.6"/><path d="M44 87C51 92 57 100 62 106" stroke-width="1.5" opacity=".55"/></g></svg></a>
+  <a class="pointer" href="#what-we-do"><span>See What We Do</span><svg viewBox="0 0 90 120" aria-hidden="true"><defs><filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs><g filter="url(#rough)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8C30 2 62 14 66 44C69 66 58 84 60 100" stroke-width="3.6"/><path d="M15 11C34 7 60 18 64 46C67 68 60 82 62 98" stroke-width="1.6" opacity=".55"/><path d="M42 84C50 90 56 98 61 108C67 98 74 90 82 82" stroke-width="3.6"/><path d="M44 87C51 92 57 100 62 106" stroke-width="1.5" opacity=".55"/></g></svg></a>
   <div class="sfp"><img src="assets/salesforce-partner.png" alt="" width="60" height="64"><span>Salesforce<br>Partner</span></div>
-  <div class="fan">{cards}</div>
 </section>
 </div>
 
-<section class="stack">
-  <article class="sc dark first" data-dk>
-    <div class="bg"></div>{bgnotes("#fff", 11, 4)}{edge(1)}
-    <div class="txt"><span class="lbl">Salesforce Implementation</span><h2>Where strategy meets Salesforce: the art of implementation</h2><p>We roadmap and execute the Salesforce piece of your growth plan, shaped around how your business really operates.</p><a class="go" href="service-implementation.html">See implementation</a></div>
-    <div class="panel">{anim}</div>
-  </article>
-  <div class="gap"></div>
-  <article class="sc light">
-    {bgnotes(INK, 23, 4)}{edge(2)}
-    <div class="txt"><span class="lbl">Industry focus</span><h2>Built to perform across industries</h2><p>From complex relationships to regulated data and long sales cycles, we tune Salesforce to fit the way your industry works.</p><a class="go" href="who-we-help.html">Who we help</a></div>
-    <div class="panel media"><img class="slide s0" src="assets/media/hc-doctors-devices.jpg" alt="" loading="lazy"><div class="vlist" aria-label="Healthcare and life sciences at work"><video muted playsinline preload="metadata" src="assets/media/video/doctor-laptop.mp4"></video><video muted playsinline preload="metadata" src="assets/media/video/medical-team.mp4"></video><video muted playsinline preload="metadata" src="assets/media/video/scientist-microscope.mp4"></video><video muted playsinline preload="metadata" src="assets/media/video/pharmacy-lab.mp4"></video><video muted playsinline preload="metadata" src="assets/media/video/researcher-lab.mp4"></video></div></div>
-  </article>
-  <div class="gap"></div>
-  <article class="sc blue" data-dk>
-    {bgnotes("#fff", 37, 4)}{edge(3)}
-    <div class="txt"><span class="lbl">Managed services</span><h2>Keep Salesforce in tune after launch</h2><p>Ongoing administration, support and improvement as your business changes.</p><a class="go" href="service-managed.html">See managed services</a></div>
-    <div class="panel media">{dash}{video("managed-services")}</div>
-  </article>
-</section>
-"""
-
-ln_y = [50, 110, 170, 230, 290]
-score_lines = "".join(f'<span class="ln" style="top:{y}px"></span>' for y in ln_y)
-score_items = '<span aria-hidden="true" style="position:absolute;left:0;top:50px;height:242px;width:3px;background:#0b0f1a;pointer-events:none"></span><span aria-hidden="true" style="position:absolute;right:0;top:50px;height:242px;width:3px;background:#0b0f1a;pointer-events:none"></span>'
-for n, (i, t, one, li) in enumerate(SERVICES):
-    d = "down" if li <= 2 else "up"
-    score_items += (f'<a class="it" href="service-{i}.html" style="left:{n*100/6:.2f}%;top:{ln_y[li]-65}px" aria-label="{t}">'
-                    f'{note_svg("eighth", d, INK, BLUE)}</a>')
-caps = "".join(f'<a href="service-{s[0]}.html">{s[1]}<small>{s[2]}</small></a>' for s in SERVICES)
-home += f"""
-<section class="score-sec">
+<section class="wwd" id="what-we-do">
+  <p class="eyebrow reveal">What we do</p>
   <h2 class="reveal">One score, six movements</h2>
-  <p class="sub reveal">Everything we do is written to play together.</p>
-  <div class="scroller"><div class="score" role="group" aria-label="One measure in 6/8 time, six eighth notes, one per service">{score_lines}{score_items}</div>
-  <div class="caps">{caps}</div></div>
+  <p class="wwd-sub reveal">Six capabilities that work together around your business.</p>
+  <div class="wwd-score"><div class="wwd-staff" aria-hidden="true">{staff_lines}<b class="bar l"></b><b class="bar r"></b></div>
+  <ol class="mvs" aria-label="Six services, one measure of six eighth notes">{wwd}</ol></div>
 </section>
 
-{clients_block()}
+<section class="hww" id="how-we-work">
+  <p class="eyebrow reveal">How we work</p>
+  <h2 class="reveal">Straight answers. Practical solutions. Built to work.</h2>
+  <p class="hww-sub reveal">Clear guidance, shared decisions, and ownership of the details.</p>
+  <div class="hw-cards">{hw}</div>
+  <a class="btn-out" href="approach.html">More about how we work <span aria-hidden="true">→</span></a>
+</section>
+
+<section class="whw" id="who-we-help">
+  <div class="whw-box">
+    <div class="whw-l"><p class="eyebrow">Who we help</p>
+      <h2>Experience across industries. Solutions built for your business.</h2>
+      <p>Different industries bring different processes, relationships and requirements. We bring broad Salesforce experience, then take the time to understand how your business actually works.</p>
+      <a class="btn-out" href="who-we-help.html">Who we help</a></div>
+    <div class="whw-r">
+      <div class="wv-stage">{vstage}<button type="button" class="wv-pp" aria-label="Pause videos" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="ic-pause"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></g><path class="ic-play" d="M8 5l11 7-11 7z"/></svg></button></div>
+      <div class="wv-tabs" role="tablist" aria-label="Industries">{vtabs}</div>
+    </div>
+  </div>
+</section>
+
+<section class="ce" id="client-experience">
+  <p class="eyebrow reveal">Client experience</p>
+  <h2 class="reveal">The work, in our clients’ words.</h2>
+  <p class="hww-sub reveal">Straight from the people we’ve worked with.</p>
+  <div class="ce-grid">{tcards}</div>
+  <a class="btn-out" href="{REVIEWS_URL}" target="_blank" rel="noopener">Read our verified AgentExchange reviews <span aria-hidden="true">↗</span></a>
+</section>
 """
 page("index.html", "Salesforce Consulting", "Independent Salesforce agency serving organizations across industries. CRM Tuned for Performance.", home)
 
